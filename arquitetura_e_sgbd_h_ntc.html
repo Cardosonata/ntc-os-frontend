@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H_NTC // Engenharia de Software & SGBD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            background-color: #fcfbf9; 
+            color: #2d3142; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 500px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 260px; 
+            max-height: 280px; 
+        }
+        .page-node {
+            transition: all 0.2s ease-in-out;
+        }
+        .page-node:hover {
+            border-color: #ef8354;
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .active-node {
+            border-color: #ef8354 !important;
+            background-color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(239, 131, 84, 0.15);
+        }
+        .tab-btn {
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #ef8354;
+            color: #ef8354;
+            font-weight: 700;
+        }
+        .hidden-section {
+            display: none;
+        }
+        .console-log {
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            background-color: #1a1c23;
+            color: #a7f3d0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Chosen Palette: Warm Neutrals & Terracotta (#fcfbf9, #2d3142, #ef8354, #4f5d75, #10b981) -->
+    <!-- Application Structure Plan: O aplicativo de engenharia H_NTC foi desenhado para expor e testar a arquitetura técnica em 4 abas estruturadas: (1) Páginas & Rotas, demonstrando o fluxo físico das páginas (index, dashboard, atendimento, checkout) e quais classes de usuário possuem permissões de acesso (RBAC); (2) Modelagem SGBD, exibindo as tabelas PostgreSQL/Supabase com suas chaves, tipos de dados e triggers da ONI sys; (3) Simulador Conversacional, que simula o fluxo do PD (atendimento por áudio de delivery) em tempo real atualizando a base de dados; e (4) Console Follow-up (CRM), permitindo o acompanhamento de leads prospectados e o disparo simulado de áudios de qualificação baseados em score de IA. -->
+    <!-- Visualization & Content Choices:
+         - Gráfico de Barras Horizontal (Chart.js): Exibe a taxa de conversão simulada por canal/perfil de atendimento.
+         - Diagrama de Esquema de Banco de Dados: Tabelas interativas em HTML/CSS que mostram colunas, tipos e relacionamentos de integridade referencial.
+         - Terminal de Banco de Dados (Console Log): Simula transações PostgreSQL (INSERT/UPDATE) em tempo real conforme as ações de simulação ocorrem na tela. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Principal -->
+    <header class="bg-white border-b border-gray-100 py-6 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#ef8354] bg-[#ef8354]/10 px-3 py-1 rounded-full">H_NTC ARCHITECTURE ENGINE</span>
+                <h1 class="text-3xl font-bold tracking-tight text-[#2d3142] mt-2">Arquitetura de Sistemas & Modelagem SGBD</h1>
+                <p class="text-sm text-gray-500 mt-1">Manual interativo de rotas, permissões RBAC, schemas PostgreSQL e funil de prospecção do PD.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-right text-gray-400 block font-semibold uppercase">Ambiente SGBD:<br><strong class="text-emerald-500">Supabase / PostgreSQL</strong></span>
+                <span class="text-3xl text-[#ef8354] font-bold">&#x1F4C4;</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegação por Abas -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 flex space-x-6 overflow-x-auto">
+            <button onclick="switchTab('pages')" id="btn-pages" class="tab-btn active py-4 px-2 text-sm text-gray-600 hover:text-[#ef8354] whitespace-nowrap">&#x1F310; Páginas & Acessos (RBAC)</button>
+            <button onclick="switchTab('sgbd')" id="btn-sgbd" class="tab-btn py-4 px-2 text-sm text-gray-600 hover:text-[#ef8354] whitespace-nowrap">&#x1F4D8; Modelagem SGBD (Postgres)</button>
+            <button onclick="switchTab('simulator')" id="btn-simulator" class="tab-btn py-4 px-2 text-sm text-gray-600 hover:text-[#ef8354] whitespace-nowrap">&#x1F680; Simulador Conversacional PD</button>
+            <button onclick="switchTab('followup')" id="btn-followup" class="tab-btn py-4 px-2 text-sm text-gray-600 hover:text-[#ef8354] whitespace-nowrap">&#x1F4AC; CRM & Follow-up de Voz</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-8">
+
+        <!-- TAB 1: PÁGINAS & ACESSOS (RBAC) -->
+        <section id="sec-pages" class="space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">Estrutura de Páginas e Controle de Acesso Baseado em Funções (RBAC)</h2>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Para implementar a transição de arquivos no seu VSCode, você precisa entender o fluxo de rotas e quem possui autorização para acessar cada recurso. Abaixo, mapeamos as páginas cruciais do ecossistema e as quatro classes de usuários estruturadas para o ambiente de produção.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Mapa de Páginas e Rotas -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-7 space-y-4">
+                    <h3 class="text-base font-bold text-[#2d3142] border-b pb-2">&#x1F50D; Mapa de Páginas Ativas no Ecossistema</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Página 1 -->
+                        <div class="page-node p-4 rounded-xl border border-gray-200 cursor-pointer" onclick="showRouteDetails('landing')">
+                            <span class="text-[9px] font-bold text-[#ef8354] bg-[#ef8354]/10 px-2 py-0.5 rounded-full uppercase">Pública</span>
+                            <h4 class="font-bold text-xs text-[#2d3142] mt-2">/public/index.html (Natec Ingest)</h4>
+                            <p class="text-[10px] text-gray-500 mt-1">Página de captação de leads. Onde o cliente ouve o pitch do PD ou envia o seu primeiro áudio bruto.</p>
+                        </div>
+
+                        <!-- Página 2 -->
+                        <div class="page-node p-4 rounded-xl border border-gray-200 cursor-pointer" onclick="showRouteDetails('admin')">
+                            <span class="text-[9px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full uppercase">Restrito: Admin</span>
+                            <h4 class="font-bold text-xs text-[#2d3142] mt-2">/admin/dashboard.html (Hub Console)</h4>
+                            <p class="text-[10px] text-gray-500 mt-1">O cockpit do ecossistema H_NTC. Controle de transações de comissão, performance do NACK e gerenciamento de banco.</p>
+                        </div>
+
+                        <!-- Página 3 -->
+                        <div class="page-node p-4 rounded-xl border border-gray-200 cursor-pointer" onclick="showRouteDetails('operator')">
+                            <span class="text-[9px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full uppercase">Restrito: Operador</span>
+                            <h4 class="font-bold text-xs text-[#2d3142] mt-2">/operator/atendimento.html (Painel PD)</h4>
+                            <p class="text-[10px] text-gray-500 mt-1">Tela de trabalho dos atendentes e vendedores. Dashboard de CRM focado em follow-up conversacional por áudio.</p>
+                        </div>
+
+                        <!-- Página 4 -->
+                        <div class="page-node p-4 rounded-xl border border-gray-200 cursor-pointer" onclick="showRouteDetails('checkout')">
+                            <span class="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full uppercase">Pública/Cliente</span>
+                            <h4 class="font-bold text-xs text-[#2d3142] mt-2">/checkout.html (Fatura NACK)</h4>
+                            <p class="text-[10px] text-gray-500 mt-1">Tela de conversão dinâmica. Onde o cliente revisa seu pedido em áudio, valida com as mídias e aprova o pagamento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalhamento de Acesso e Direitos (RBAC) -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-[#2d3142] border-b pb-2">&#x1F511; Controle de Permissões (RBAC)</h3>
+                        <div id="rbac-detail-box" class="mt-4 space-y-3 text-xs text-gray-700">
+                            <p class="italic">Selecione uma das páginas ao lado para ver as classes de usuário autorizadas e o fluxo de dados em tempo real.</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#2d3142] text-white p-4 rounded-xl text-xs mt-4">
+                        <strong>💡 Dica para VSCode:</strong> Configure o middleware de autenticação (JWT) do Supabase Auth para validar se o `user_metadata.role` condiz com a restrição da página.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: MODELAGEM SGBD (POSTGRESQL) -->
+        <section id="sec-sgbd" class="hidden-section space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">Arquitetura Relacional do SGBD (Supabase / PostgreSQL)</h2>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Para garantir que o seu banco de dados não sofra com redundância de dados que estão sendo materializados, cada entidade foi encapsulada com chaves estrangeiras restritas e triggers de automação executados pela ONI sys.
+                </p>
+            </div>
+
+            <!-- Visualizador das Tabelas de Banco de Dados -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Tabelas do SGBD -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-8 space-y-6">
+                    <h3 class="text-base font-bold text-[#2d3142] border-b pb-2">&#x1F4D1; Tabelas de Produção no Supabase</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Tabela 1: clientes -->
+                        <div class="bg-[#fcfbf9] border border-gray-200 rounded-xl overflow-hidden shadow-2xs">
+                            <div class="bg-gray-800 text-white p-3 text-xs font-bold flex justify-between">
+                                <span>public.clientes</span>
+                                <span class="text-emerald-400">PK: id</span>
+                            </div>
+                            <table class="w-full text-[10px] text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-100 border-b border-gray-200">
+                                        <th class="p-2">Coluna</th>
+                                        <th class="p-2">Tipo</th>
+                                        <th class="p-2">Atributo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono font-semibold">id</td><td class="p-2">uuid</td><td class="p-2 text-gray-500">DEFAULT gen_random_uuid()</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">nome</td><td class="p-2">varchar(100)</td><td class="p-2 text-gray-500">NOT NULL</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">telefone</td><td class="p-2">varchar(20)</td><td class="p-2 text-gray-500">UNIQUE</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">preferencias</td><td class="p-2">jsonb</td><td class="p-2 text-gray-500">NULL</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Tabela 2: leads_prospect -->
+                        <div class="bg-[#fcfbf9] border border-gray-200 rounded-xl overflow-hidden shadow-2xs">
+                            <div class="bg-gray-800 text-white p-3 text-xs font-bold flex justify-between">
+                                <span>public.leads_prospect</span>
+                                <span class="text-emerald-400">PK: id</span>
+                            </div>
+                            <table class="w-full text-[10px] text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-100 border-b border-gray-200">
+                                        <th class="p-2">Coluna</th>
+                                        <th class="p-2">Tipo</th>
+                                        <th class="p-2">Atributo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono font-semibold">id</td><td class="p-2">uuid</td><td class="p-2 text-gray-500">PK</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">canal</td><td class="p-2">varchar(50)</td><td class="p-2 text-gray-500">WhatsApp / Web</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">status_funil</td><td class="p-2">varchar(30)</td><td class="p-2 text-gray-500">DEFAULT 'Fria'</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">score_ia</td><td class="p-2">numeric(3,2)</td><td class="p-2 text-gray-500">NULL</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Tabela 3: pedidos_pd -->
+                        <div class="bg-[#fcfbf9] border border-gray-200 rounded-xl overflow-hidden shadow-2xs">
+                            <div class="bg-gray-800 text-white p-3 text-xs font-bold flex justify-between">
+                                <span>public.pedidos_pd</span>
+                                <span class="text-[#ef8354]">FK: cliente_id</span>
+                            </div>
+                            <table class="w-full text-[10px] text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-100 border-b border-gray-200">
+                                        <th class="p-2">Coluna</th>
+                                        <th class="p-2">Tipo</th>
+                                        <th class="p-2">Atributo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono font-semibold">id</td><td class="p-2">uuid</td><td class="p-2 text-gray-500">PK</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">cliente_id</td><td class="p-2">uuid</td><td class="p-2 text-blue-600">FK -> clientes.id</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">itens</td><td class="p-2">jsonb</td><td class="p-2 text-gray-500">NOT NULL</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">valor_total</td><td class="p-2">numeric(10,2)</td><td class="p-2 text-gray-500">NOT NULL</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Tabela 4: comissoes_nack -->
+                        <div class="bg-[#fcfbf9] border border-gray-200 rounded-xl overflow-hidden shadow-2xs">
+                            <div class="bg-gray-800 text-white p-3 text-xs font-bold flex justify-between">
+                                <span>public.comissoes_nack</span>
+                                <span class="text-emerald-400">PK: id</span>
+                            </div>
+                            <table class="w-full text-[10px] text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-100 border-b border-gray-200">
+                                        <th class="p-2">Coluna</th>
+                                        <th class="p-2">Tipo</th>
+                                        <th class="p-2">Atributo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono font-semibold">id</td><td class="p-2">uuid</td><td class="p-2 text-gray-500">PK</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">fornecedor_id</td><td class="p-2">uuid</td><td class="p-2 text-gray-500">NOT NULL</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">giro_total</td><td class="p-2">numeric(12,2)</td><td class="p-2 text-gray-500">NOT NULL</td></tr>
+                                    <tr class="border-b border-gray-100"><td class="p-2 font-mono">comissao_fee</td><td class="p-2">numeric(4,2)</td><td class="p-2 text-gray-500">NOT NULL</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalhador SQL & Triggers -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-4 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-[#2d3142] border-b pb-2">&#x2699; Script de Trigger Supabase (DDL)</h3>
+                        <p class="text-[10px] text-gray-500 mt-2 leading-relaxed">
+                            Abaixo está o script PL/pgSQL que automatiza a higienização de ruídos (remoção de tarefas do tipo "garagens") toda vez que uma nova transcrição brute é salva no Supabase.
+                        </p>
+                        <div class="mt-4 p-3 console-log rounded-xl text-[9px] overflow-x-auto leading-relaxed">
+<pre>
+CREATE OR REPLACE FUNCTION clean_garbage()
+RETURNS TRIGGER AS $$
+BEGIN
+  -- Remove referências a garagens e limpezas
+  NEW.transcription := regexp_replace(
+    NEW.transcription,
+    'arrumar as garagens|limpar pia',
+    '', 'gi'
+  );
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER on_audio_ingest
+BEFORE INSERT ON public.leads_prospect
+FOR EACH ROW EXECUTE FUNCTION clean_garbage();
+</pre>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-emerald-600 font-bold block border-t pt-3 mt-4">Integridade Referencial Ativa</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SIMULADOR CONVERSACIONAL PD -->
+        <section id="sec-simulator" class="hidden-section space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">Simulador de Atendimento e Prospecção (PD)</h2>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Rode testes operacionais simulando o envio de áudio bruto de leads reais para o WhatsApp do delivery. A ONI sys realiza a transcrição, remove as garagens, avalia o score de IA e executa a transação SQL em tempo real no terminal de logs localizado na base do painel.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Seletor de Perfis de Clientes (Prospects) -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-4 space-y-4">
+                    <h3 class="text-base font-bold text-[#2d3142] border-b pb-2">&#x1F4AC; Escolha o Perfil do Lead</h3>
+                    
+                    <div class="space-y-3">
+                        <button onclick="loadLeadSimulator('curioso')" class="w-full p-4 rounded-xl border border-gray-200 text-left hover:border-[#ef8354] transition flex justify-between items-start">
+                            <div>
+                                <span class="font-bold text-xs block">Lead 1: Curioso do Ads</span>
+                                <span class="text-[10px] text-gray-500">"Quero entender como funciona o serviço... ah, e preciso arrumar as garagens no final de semana."</span>
+                            </div>
+                            <span class="text-[9px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">Fria</span>
+                        </button>
+
+                        <button onclick="loadLeadSimulator('fiel')" class="w-full p-4 rounded-xl border border-gray-200 text-left hover:border-[#ef8354] transition flex justify-between items-start">
+                            <div>
+                                <span class="font-bold text-xs block">Lead 2: Cliente Recorrente</span>
+                                <span class="text-[10px] text-gray-500">"Quero aquela pizza de calabresa de sempre sem cebola... entrega aqui em casa, por favor."</span>
+                            </div>
+                            <span class="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Quente</span>
+                        </button>
+
+                        <button onclick="loadLeadSimulator('b2b')" class="w-full p-4 rounded-xl border border-gray-200 text-left hover:border-[#ef8354] transition flex justify-between items-start">
+                            <div>
+                                <span class="font-bold text-xs block">Lead 3: Parceiro B2B NACK</span>
+                                <span class="text-[10px] text-gray-500">"Quero assinar o contrato de supply com volume de R$ 45k e fechar comissões no Stripe."</span>
+                            </div>
+                            <span class="text-[9px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">B2B</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Execução de Transação e Visualização em Tempo Real -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-8 flex flex-col justify-between gap-6">
+                    <div>
+                        <h3 class="text-base font-bold text-[#2d3142] border-b pb-2">&#x1F916; Motor de Ingestão de Transações</h3>
+                        
+                        <!-- Pipeline do Atendimento -->
+                        <div class="grid grid-cols-5 gap-1 text-center mt-3 text-[8px] font-bold text-gray-400" id="sim-pipeline">
+                            <div class="p-1.5 rounded bg-gray-100" id="s-step-1">1. ENTRADA DE VOZ</div>
+                            <div class="p-1.5 rounded bg-gray-100" id="s-step-2">2. WHISPER ONI</div>
+                            <div class="p-1.5 rounded bg-gray-100" id="s-step-3">3. FILTRO DE RUÍDO</div>
+                            <div class="p-1.5 rounded bg-gray-100" id="s-step-4">4. ATUALIZAR SGBD</div>
+                            <div class="p-1.5 rounded bg-gray-100" id="s-step-5">5. SÍNTESE TTS</div>
+                        </div>
+
+                        <!-- Detalhamento de Transação SGBD -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 text-xs">
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                <strong class="text-[9px] font-bold text-gray-400 uppercase tracking-wider block">Transcrição Processada</strong>
+                                <p id="sim-transcription" class="mt-2 text-gray-700 italic">"Selecione um perfil de lead à esquerda para iniciar..."</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                <strong class="text-[9px] font-bold text-emerald-600 uppercase tracking-wider block">Status do Registro (SQL Payload)</strong>
+                                <div id="sim-sql-payload" class="mt-2 text-[9px] font-mono text-gray-600">
+                                    -- Aguardando transação...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botão de Ingestão -->
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] text-gray-400 font-bold uppercase" id="sim-status-lbl">IDLE</span>
+                        <button onclick="executeIngestTransaction()" id="btn-ingest-run" class="px-6 py-2.5 bg-[#2d3142] text-white text-xs font-bold rounded-xl hover:bg-gray-800 transition shadow-xs">
+                            Iniciar Ingestão no Supabase
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terminal do SGBD (PostgreSQL Console) -->
+            <div class="bg-[#1a1c23] p-4 rounded-xl border border-gray-800 shadow-inner space-y-2">
+                <span class="text-[9px] font-bold text-emerald-400 uppercase tracking-widest font-mono block">&#x203A;_ Supabase Transactions Log (Postgres Output)</span>
+                <div class="console-log p-3 rounded-lg text-[10px] h-32 overflow-y-auto space-y-1" id="postgres-log">
+                    <p class="text-gray-500">H_NTC SGBD conectado com sucesso. Aguardando query...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: CRM & FOLLOW-UP DE VOZ -->
+        <section id="sec-followup" class="hidden-section space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">Console de Acompanhamento e Follow-up do Operador</h2>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Os leads prospectados na Natec e armazenados nas tabelas do Supabase são exibidos abaixo. O operador sênior (você) pode monitorar os scores de IA de cada usuário em tempo real e disparar áudios de qualificação baseados em propostas dinâmicas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Tabela de Controle de Leads e CRM -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-8 space-y-4">
+                    <h3 class="text-base font-bold text-[#2d3142] border-b pb-2">&#x1F4CB; Tabela de Leads Prospectados (Real-time Sync)</h3>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200">
+                                    <th class="p-3 font-bold text-xs uppercase tracking-wider text-gray-500">Nome/Telefone</th>
+                                    <th class="p-3 font-bold text-xs uppercase tracking-wider text-gray-500">Status</th>
+                                    <th class="p-3 font-bold text-xs uppercase tracking-wider text-gray-500">Score IA</th>
+                                    <th class="p-3 font-bold text-xs uppercase tracking-wider text-gray-500">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-xs" id="crm-table-body">
+                                <!-- Preenchido dinamicamente via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Performance do Funil Conversacional -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-4 flex flex-col justify-center">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-[#2d3142] text-center mb-4">Taxa de Conversão por Canal (Prospecção)</h4>
+                    <div class="chart-container">
+                        <canvas id="conversionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-[#2d3142] text-white py-8 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-2 text-xs">
+            <p class="font-bold text-[#ef8354]">ONI sys & N_TECH // Engenharia de Dados Cognitivos</p>
+            <p class="opacity-40">&copy; 2026 H_NTC Corporation. Todos os direitos reservados para autonomia de sistemas.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts de Controle de Estado e Interações -->
+    <script>
+        // Dados de Detalhamento das Rotas e Páginas (Tab 1)
+        const routesData = {
+            landing: {
+                title: "/public/index.html (Natec Ingest)",
+                badge: "Pública",
+                details: "<strong>Propósito:</strong> Porta de entrada de novos leads e mídias brutas do ecossistema. Permite a coleta descentralizada de áudios sem fricção de texto.<br><br><strong>Autorizações de Classe (RBAC):</strong><br>&#x2714; Cliente Final (Envio de notas e mídias)<br>&#x2714; Fornecedores (Contato inicial)<br>&#x2714; Administrador"
+            },
+            admin: {
+                title: "/admin/dashboard.html (Hub Console)",
+                badge: "Restrito: Administrador",
+                details: "<strong>Propósito:</strong> Dashboard gerencial de faturamento do ecossistema. Monitora o giro de supply da NACK e exibe auditoria em tempo real das métricas comerciais do PD.<br><br><strong>Autorizações de Classe (RBAC):</strong><br>&#x2714; Administrador (Você - Natã)<br>&#x2718; Operadores/Vendedores (Acesso Negado)<br>&#x2718; Clientes"
+            },
+            operator: {
+                title: "/operator/atendimento.html (Painel PD)",
+                badge: "Restrito: Operador",
+                details: "<strong>Propósito:</strong> Console operacional de follow-up e qualificação de leads. O operador dispara áudios sintetizados persuasivos com CTA de cobrança baseados no score avaliado pela IA.<br><br><strong>Autorizações de Classe (RBAC):</strong><br>&#x2714; Administrador<br>&#x2714; Operadores/Vendedores<br>&#x2718; Clientes"
+            },
+            checkout: {
+                title: "/checkout.html (Fatura NACK)",
+                badge: "Pública / Cliente",
+                details: "<strong>Propósito:</strong> Tela de finalização de vendas do 'PD'. O cliente revisa seu carrinho estruturado dinamicamente a partir de seu áudio e aprova a fatura via Pix/Stripe.<br><br><strong>Autorizações de Classe (RBAC):</strong><br>&#x2714; Cliente Final<br>&#x2714; Operadores<br>&#x2714; Administrador"
+            }
+        };
+
+        // Dados do Simulador de Leads (Tab 3)
+        const simLeads = {
+            curioso: {
+                transcription: "Quero entender como funciona o serviço... ah, e preciso arrumar as garagens no final de semana.",
+                raw_transcription: "Quero entender como funciona o serviço... ah, e preciso arrumar as garagens no final de semana.",
+                cleaned_transcription: "Quero entender como funciona o serviço...",
+                score: "0.45",
+                status_funil: "Fria",
+                sql: "INSERT INTO public.leads_prospect (id, canal, status_funil, score_ia, transcription) VALUES (gen_random_uuid(), 'WhatsApp', 'Fria', 0.45, 'Quero entender como funciona o serviço...');"
+            },
+            fiel: {
+                transcription: "Quero aquela pizza de calabresa de sempre sem cebola... entrega aqui em casa, por favor.",
+                raw_transcription: "Quero aquela pizza de calabresa de sempre sem cebola... entrega aqui em casa, por favor.",
+                cleaned_transcription: "Quero aquela pizza de calabresa de sempre sem cebola... entrega aqui em casa, por favor.",
+                score: "0.95",
+                status_funil: "Quente",
+                sql: "INSERT INTO public.leads_prospect (id, canal, status_funil, score_ia, transcription) VALUES (gen_random_uuid(), 'WhatsApp', 'Quente', 0.95, 'Quero aquela pizza de calabresa de sempre sem cebola...');"
+            },
+            b2b: {
+                transcription: "Quero assinar o contrato de supply com volume de R$ 45k e fechar comissões no Stripe.",
+                raw_transcription: "Quero assinar o contrato de supply com volume de R$ 45k e fechar comissões no Stripe.",
+                cleaned_transcription: "Quero assinar o contrato de supply com volume de R$ 45k e fechar comissões no Stripe.",
+                score: "0.88",
+                status_funil: "B2B",
+                sql: "INSERT INTO public.leads_prospect (id, canal, status_funil, score_ia, transcription) VALUES (gen_random_uuid(), 'Web', 'B2B', 0.88, 'Quero assinar o contrato de supply...');"
+            }
+        };
+
+        // Banco de Leads em Memória para o CRM (Tab 4)
+        let crmLeads = [
+            { id: "L-001", nome: "Natã Cardoso / (51) 99999-9999", status: "Quente", score: "0.95" },
+            { id: "L-002", nome: "Lead Frio de Tráfego Ads", status: "Fria", score: "0.45" },
+            { id: "L-003", nome: "Fornecedor Supply NACK", status: "B2B", score: "0.88" }
+        ];
+
+        let selectedRouteKey = "landing";
+        let selectedSimLeadKey = null;
+        let conversionChartInst = null;
+
+        // Gestão de Abas
+        function switchTab(tabId) {
+            document.querySelectorAll('.hidden-section, #sec-pages').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(`sec-${tabId}`).style.display = 'block';
+            document.getElementById(`btn-${tabId}`).classList.add('active');
+
+            if (conversionChartInst) conversionChartInst.resize();
+        }
+
+        // Mostrar Detalhes da Rota Selecionada (Tab 1)
+        function showRouteDetails(key) {
+            document.querySelectorAll('.page-node').forEach(node => node.classList.remove('active-node'));
+            
+            // Simular o active_node baseado no clique
+            const elements = {
+                landing: 0,
+                admin: 1,
+                operator: 2,
+                checkout: 3
+            };
+            document.querySelectorAll('.page-node')[elements[key]].classList.add('active-node');
+
+            const route = routesData[key];
+            const detailBox = document.getElementById('rbac-detail-box');
+            detailBox.innerHTML = `
+                <div class="space-y-3">
+                    <span class="text-[10px] font-bold text-[#ef8354] uppercase tracking-wider block">Página Ativa</span>
+                    <h4 class="font-bold text-[#2d3142] text-sm">${route.title}</h4>
+                    <span class="px-2.5 py-0.5 bg-gray-100 rounded text-[9px] font-bold text-gray-600 block w-max">${route.badge}</span>
+                    <p class="text-xs text-gray-600 leading-relaxed mt-2 border-t pt-2">${route.details}</p>
+                </div>
+            `;
+        }
+
+        // Carregar Perfil para o Simulador (Tab 3)
+        function loadLeadSimulator(key) {
+            selectedSimLeadKey = key;
+            const item = simLeads[key];
+            
+            document.getElementById('sim-status-lbl').innerText = `Carregado: ${key}`;
+            document.getElementById('sim-transcription').innerText = `"${item.transcription}"`;
+            
+            document.getElementById('sim-sql-payload').innerText = `-- Payload Pronto para Execução\n${item.sql}`;
+
+            // Resetar Pipeline de Execução Visual
+            document.querySelectorAll('#sim-pipeline div').forEach(el => {
+                el.className = 'p-1.5 rounded bg-gray-100 text-gray-400';
+            });
+        }
+
+        // Executar Transação Simulada no SGBD Postgres (Tab 3)
+        function executeIngestTransaction() {
+            if (!selectedSimLeadKey) {
+                alert("Por favor, selecione um perfil de lead à esquerda antes de iniciar a transição!");
+                return;
+            }
+
+            const item = simLeads[selectedSimLeadKey];
+            const steps = ['s-step-1', 's-step-2', 's-step-3', 's-step-4', 's-step-5'];
+            let stepIdx = 0;
+
+            document.getElementById('btn-ingest-run').disabled = true;
+            document.getElementById('btn-ingest-run').innerText = "Rodando...";
+            document.getElementById('sim-status-lbl').innerText = "Tratando dados...";
+
+            const timer = setInterval(() => {
+                if (stepIdx < steps.length) {
+                    const stepEl = document.getElementById(steps[stepIdx]);
+                    stepEl.className = 'p-1.5 rounded bg-[#ef8354] text-white font-bold animate-pulse';
+                    stepIdx++;
+                } else {
+                    clearInterval(timer);
+                    document.getElementById('btn-ingest-run').disabled = false;
+                    document.getElementById('btn-ingest-run').innerText = "Iniciar Ingestão no Supabase";
+                    document.getElementById('sim-status-lbl').innerText = "PROCESSED & COMMITTED";
+
+                    // Remover animações de pulsação
+                    document.querySelectorAll('#sim-pipeline div').forEach(el => {
+                        el.classList.remove('animate-pulse');
+                    });
+
+                    // Logar Transação no Terminal Postgres Simulador
+                    const consoleLog = document.getElementById('postgres-log');
+                    const now = new Date().toLocaleTimeString();
+                    
+                    consoleLog.innerHTML += `
+                        <p class="text-emerald-400 font-mono">[${now}] BEGIN TRANSACTION;</p>
+                        <p class="text-gray-300 font-mono">[${now}] ${item.sql}</p>
+                        <p class="text-blue-400 font-mono">[${now}] TRIGGER on_audio_ingest: Higienizando ruídos de transcrição...</p>
+                        <p class="text-orange-400 font-mono">[${now}] TRIGGER OUTPUT: Transcrição limpa: "${item.cleaned_transcription}"</p>
+                        <p class="text-emerald-400 font-mono">[${now}] COMMIT; -- Transação bem-sucedida! 1 linha afetada.</p>
+                        <p class="text-gray-500 font-mono">----------------------------------------------------</p>
+                    `;
+                    consoleLog.scrollTop = consoleLog.scrollHeight;
+
+                    // Adicionar dinamicamente na tabela do CRM (Tab 4) para simular real-time sync
+                    const newLead = {
+                        id: `L-${Math.floor(Math.random() * 900) + 100}`,
+                        nome: `Novo Lead Ingerido / Score ${item.score}`,
+                        status: item.status_funil,
+                        score: item.score
+                    };
+                    crmLeads.push(newLead);
+                    renderCrmTable();
+                }
+            }, 250);
+        }
+
+        // Renderizar Tabela do CRM (Tab 4)
+        function renderCrmTable() {
+            const tbody = document.getElementById('crm-table-body');
+            tbody.innerHTML = '';
+
+            crmLeads.forEach(lead => {
+                let badgeCol = "bg-amber-50 text-amber-700";
+                if (lead.status === 'Quente') badgeCol = "bg-emerald-50 text-emerald-700";
+                if (lead.status === 'B2B') badgeCol = "bg-purple-50 text-purple-700";
+
+                const row = document.createElement('tr');
+                row.className = "border-b border-gray-100 hover:bg-gray-50";
+                row.innerHTML = `
+                    <td class="p-3 font-semibold text-gray-800">${lead.nome}</td>
+                    <td class="p-3">
+                        <span class="px-2 py-0.5 rounded font-bold ${badgeCol}">${lead.status}</span>
+                    </td>
+                    <td class="p-3 font-mono font-bold text-[#ef8354]">${lead.score}</td>
+                    <td class="p-3">
+                        <button onclick="triggerFollowupSim('${lead.id}')" class="px-3 py-1 bg-gray-900 text-white rounded font-bold hover:bg-gray-800 transition">
+                            Disparar Follow-up
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Disparo de Follow-up Simulador
+        function triggerFollowupSim(leadId) {
+            alert(`[Sucesso] Áudio de qualificação dinâmico gerado via API ElevenLabs para o lead ${leadId}. O cliente receberá a chamada de prospecção por voz ativada.`);
+        }
+
+        // Inicialização dos Gráficos e Componentes
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('pages');
+            showRouteDetails('landing');
+            renderCrmTable();
+
+            // Gráfico de Conversão de Canais (Chart.js)
+            const ctxConv = document.getElementById('conversionChart').getContext('2d');
+            conversionChartInst = new Chart(ctxConv, {
+                type: 'bar',
+                data: {
+                    labels: ['WhatsApp Voz', 'Formulário Web', 'Campanhas NACK', 'Faturas Diretas'],
+                    datasets: [{
+                        label: 'Taxa de Conversão Real (%)',
+                        data: [78, 35, 48, 60],
+                        backgroundColor: '#ef8354',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { beginAtZero: true, max: 100, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
+                        y: { grid: { display: false } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

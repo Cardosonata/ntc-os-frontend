@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoria Organizacional // H_NTC Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            background-color: #fcfbf9; 
+            color: #2d3142; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 650px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 320px; 
+            max-height: 350px; 
+        }
+        .tab-btn { 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .tab-btn.active { 
+            border-bottom: 3px solid #ef8354; 
+            color: #ef8354; 
+            font-weight: 700; 
+        }
+        .hidden-section { 
+            display: none; 
+        }
+        .gradient-accent {
+            background: linear-gradient(135deg, #2d3142 0%, #4f5d75 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Chosen Palette: Warm Neutrals with Terracotta Accent (#fcfbf9, #2d3142, #4f5d75, #ef8354, #ffffff) -->
+    <!-- Application Structure Plan: Dashboard interativo estruturado em três eções estratégicas: (1) Diagnóstico de Lacunas, onde auditamos as falhas estruturais comuns das empresas; (2) Simulador de Atrito de Onboarding, que traduz numericamente a perda financeira de context-switching; e (3) Blueprint de Integração H_NTC, fornecendo o manual de engenharia prático para novos colaboradores operarem de forma autônoma sem dependência de TI. -->
+    <!-- Visualization & Content Choices:
+         - Gráfico de Barras Agrupado (Chart.js): Contrapõe a "Documentação Teórica" versus a "Praticidade Operacional" nos principais setores empresariais tradicionais.
+         - Gráfico de Linha de Rampa de Aprendizado (Chart.js): Compara a curva de eficácia de um novo colaborador no modelo padrão (lento e burocrático) versus o modelo ágil parametrizado H_NTC.
+         - Simulador Interativo em JavaScript: Permite calcular o prejuízo operacional real baseado em variáveis dinâmicas de tempo de rampa e salário do colaborador. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Principal -->
+    <header class="bg-white shadow-sm border-b border-gray-100 py-6">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#ef8354] bg-[#ef8354]/10 px-3 py-1 rounded-full">AUDITORIA H_NTC</span>
+                <h1 class="text-3xl font-bold tracking-tight text-[#2d3142] mt-2">Diagnóstico de Lacunas Organizacionais</h1>
+                <p class="text-sm text-gray-500 mt-1">Análise de fricção de processos e diretrizes de integração de novos colaboradores.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-right text-gray-500 hidden sm:block">Status do Ecossistema:<br><strong class="text-green-600">Modelado e Otimizado</strong></span>
+                <span class="text-3xl text-[#ef8354] font-bold">&#x26A1;</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu de Navegação -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-20 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 flex space-x-6 overflow-x-auto">
+            <button onclick="switchTab('gaps')" id="btn-gaps" class="tab-btn active py-4 px-2 text-sm text-gray-600 hover:text-[#ef8354] whitespace-nowrap">
+                &#x1F50D; Lacunas Organizacionais
+            </button>
+            <button onclick="switchTab('simulation')" id="btn-simulation" class="tab-btn py-4 px-2 text-sm text-gray-600 hover:text-[#ef8354] whitespace-nowrap">
+                &#x1F4B8; Simulador de Perda de Contexto
+            </button>
+            <button onclick="switchTab('blueprints')" id="btn-blueprints" class="tab-btn py-4 px-2 text-gray-600 hover:text-[#ef8354] whitespace-nowrap text-sm">
+                &#x1F680; Integração Ativa H_NTC
+            </button>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-6xl mx-auto w-full p-4 sm:p-6 lg:p-8">
+
+        <!-- TAB 1: DIAGNÓSTICO DE LACUNAS -->
+        <section id="sec-gaps" class="space-y-8">
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">O Paradoxo das Organizações Comuns</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    A maioria das empresas sofre de um mal invisível: a <strong>morte pelo excesso de teoria</strong>. Manuais de marca de 200 páginas, organogramas corporativos complexos e PDFs de conduta abundam; contudo, quando um novo colaborador entra no time, ele se depara com um abismo prático. Não há playbooks operacionais de verdade, a comunicação é pulverizada e ele precisa "adivinhar" o fluxo real de trabalho, dependendo de reuniões constantes e interrupções desnecessárias para realizar tarefas simples.
+                </p>
+            </div>
+
+            <!-- Gráfico Comparativo -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100 lg:col-span-2">
+                    <h3 class="text-lg font-semibold mb-2 text-[#2d3142]">Detalhamento Teórico vs. Prática Operacional</h3>
+                    <p class="text-xs text-gray-400 mb-6">Mapeamento dos 5 setores críticos e o nível de fricção encontrado no mercado convencional.</p>
+                    <div class="chart-container">
+                        <canvas id="gapChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-white p-5 rounded-xl border border-gray-100 border-l-4 border-l-[#ef8354] shadow-xs">
+                        <h4 class="font-bold text-sm text-[#2d3142]">&#x26A0; Onde a TI Falha no Onboarding</h4>
+                        <p class="text-xs text-gray-600 mt-1">
+                            Novos colaboradores de negócios ou marketing ficam travados esperando que o departamento de tecnologia libere acessos, parametrize fluxos ou configure servidores, pois a arquitetura não foi descentralizada em microsserviços sem código (ex: N8N/Supabase).
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-gray-100 border-l-4 border-l-blue-500 shadow-xs">
+                        <h4 class="font-bold text-sm text-[#2d3142]">&#x1F4AC; O Sintoma do "Anota Aí"</h4>
+                        <p class="text-xs text-gray-600 mt-1">
+                            Sistemas puramente baseados em texto geram fadiga de leitura. Colaboradores ignoram mensagens longas, perdendo a "fricção de aprendizado" que uma interface conversacional de voz, com entonação e áudio contextual, resolveria instantaneamente.
+                        </p>
+                    </div>
+
+                    <div class="bg-[#2d3142] text-white p-5 rounded-xl shadow-xs">
+                        <h4 class="font-bold text-sm text-[#ef8354]">&#x1F4A1; Como o H_NTC resolve:</h4>
+                        <p class="text-xs opacity-90 mt-1">
+                            Transformando o fluxo de consciência de fundadores e líderes seniores em playbooks acionáveis instantaneamente pelo processador cognitivo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela Detalhada das Lacunas -->
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100">
+                <h3 class="text-lg font-bold mb-4 text-[#2d3142]">Varredura das Lacunas por Setor</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-200">
+                                <th class="p-4 font-bold text-xs uppercase tracking-wider text-gray-500">Setor Auditado</th>
+                                <th class="p-4 font-bold text-xs uppercase tracking-wider text-gray-500">Documentação Existente</th>
+                                <th class="p-4 font-bold text-xs uppercase tracking-wider text-gray-500">A Lacuna Vazia (O Vácuo)</th>
+                                <th class="p-4 font-bold text-xs uppercase tracking-wider text-gray-500">Efeito na Integração</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 text-sm">
+                            <tr>
+                                <td class="p-4 font-semibold text-[#2d3142]">NCS (Comercial/Vendas)</td>
+                                <td class="p-4 text-gray-600">Manual de Marca e Tabela de Preços.</td>
+                                <td class="p-4 text-gray-700">Falta de playbook dinâmico de contorno de objeções por voz/áudio e scripts reais adaptados.</td>
+                                <td class="p-4 text-red-500 font-semibold">Vendedor demora 45 dias para bater a primeira meta.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-[#2d3142]">SEAP (Estratégia/Aplicação)</td>
+                                <td class="p-4 text-gray-600">Modelos de projetos antigos e apresentações institucionais.</td>
+                                <td class="p-4 text-gray-700">Inexistência de parametrização da complexidade de desenvolvimento e entrega (Big-O de esforço).</td>
+                                <td class="p-4 text-red-500 font-semibold">Sobrecarga de entregas e atrasos crônicos no cronograma.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-[#2d3142]">NACK (Mídia/Métricas)</td>
+                                <td class="p-4 text-gray-600">Planilhas com dezenas de colunas estáticas e metas anuais.</td>
+                                <td class="p-4 text-gray-700">Ausência de templates de captação rápida para o tráfego pago (como o "Formato X" de câmera dupla).</td>
+                                <td class="p-4 text-red-500 font-semibold">Gastos ineficientes e perda de oportunidades em tendências ágeis.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-[#2d3142]">TI & Infraestrutura</td>
+                                <td class="p-4 text-gray-600">Credenciais soltas em arquivos txt e guias de instalação complexos.</td>
+                                <td class="p-4 text-gray-700">Acoplamento excessivo à TI Centralizada para pequenas automações e fluxos do N8N.</td>
+                                <td class="p-4 text-red-500 font-semibold">Colaboradores de negócios sem autonomia técnica dependendo do suporte.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: SIMULADOR DE PERDA DE CONTEXTO -->
+        <section id="sec-simulation" class="hidden-section space-y-8">
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">Calculadora de Desperdício Operacional</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Toda vez que um novo membro do time entra e não encontra playbooks estruturados, ele precisa parar os colaboradores mais seniores para pedir instruções. Esse fenômeno é conhecido como <strong>Perda de Contexto por Fricção de Onboarding</strong>. Use o simulador abaixo para calcular o custo real de manter sua empresa rodando sem uma matriz de automação cognitiva (H_NTC).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Controles do Simulador -->
+                <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100 space-y-6">
+                    <h3 class="text-lg font-bold text-[#2d3142] border-b pb-2">Parâmetros de Operação</h3>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Salário Mensal do Novo Colaborador (R$):</label>
+                        <input type="range" id="sim-salary" min="2000" max="15000" step="500" value="5000" oninput="updateSimulation()" class="w-full accent-[#ef8354]">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>R$ 2.000</span>
+                            <span class="font-bold text-[#ef8354]" id="val-salary">R$ 5.000</span>
+                            <span>R$ 15.000</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tempo de Rampa em Modelo Tradicional (Semanas):</label>
+                        <input type="range" id="sim-weeks" min="2" max="16" step="1" value="8" oninput="updateSimulation()" class="w-full accent-[#ef8354]">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>2 Semanas</span>
+                            <span class="font-bold text-[#ef8354]" id="val-weeks">8 Semanas</span>
+                            <span>16 Semanas</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Perda Diária por Falta de Processos (Horas):</label>
+                        <input type="range" id="sim-hours" min="1" max="6" step="0.5" value="3" oninput="updateSimulation()" class="w-full accent-[#ef8354]">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>1 Hora</span>
+                            <span class="font-bold text-[#ef8354]" id="val-hours">3 Horas</span>
+                            <span>6 Horas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel de Resultados -->
+                <div class="gradient-accent text-white p-6 rounded-xl shadow-xs flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#ef8354] border-b border-gray-600 pb-2">Diagnóstico Financeiro</h3>
+                        <p class="text-xs opacity-75 mt-1">Custos invisíveis que o modelo tradicional causa na sua folha de pagamento.</p>
+                    </div>
+
+                    <div class="my-6 space-y-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider opacity-60">Custo Total de Ineficiência por Colaborador</span>
+                            <div class="text-4xl font-extrabold text-red-400" id="result-cost">R$ 4.545,45</div>
+                        </div>
+                        <div>
+                            <span class="text-xs uppercase tracking-wider opacity-60">Tempo de Integração Economizado com H_NTC</span>
+                            <div class="text-2xl font-bold text-green-400" id="result-saved-time">4.8 Semanas</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 p-4 rounded-lg border border-white/10">
+                        <span class="text-xs font-bold text-[#ef8354] block mb-1">&#x26A1; Solução H_NTC</span>
+                        <p class="text-xs opacity-90">
+                            Ao parametrizar o conhecimento do negócio em playbooks do Notion e automações N8N ativadas por IA, você reduz o tempo de rampa em até 60%, convertendo ideias em ativos de lucro de forma automática.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico de Curva de Aprendizado -->
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100">
+                <h3 class="text-lg font-bold mb-4 text-center text-[#2d3142]">Eficácia Real do Colaborador ao Longo do Tempo</h3>
+                <div class="chart-container">
+                    <canvas id="learningCurveChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: BLUEPRINTS DE INTEGRAÇÃO H_NTC -->
+        <section id="sec-blueprints" class="hidden-section space-y-8">
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">O Método H_NTC de Integração de Equipes</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Para que um novo colaborador se sinta integrado e atue com máxima independência no ecossistema, nós não entregamos um manual de leitura. Nós entregamos uma <strong>esteira ativa de processamento criativo</strong>. O fluxo do colaborador funciona sob os mesmos fundamentos de Ciência de Dados e Engenharia de Prompt aplicados no Hub Ntc.
+                </p>
+            </div>
+
+            <!-- As 3 Camadas Operacionais da Integração -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg border border-gray-100 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-[#ef8354]/10 text-[#ef8354] flex items-center justify-center rounded-full text-2xl font-bold mb-4">1</div>
+                        <h3 class="text-lg font-bold text-[#2d3142] mb-2">Ingestão Descentralizada</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            O colaborador grava suas dúvidas ou propostas operacionais em áudio bruto no Telegram ou WhatsApp do Hub Ntc. Não há fricção de escrita formal corporativa ou perda de tempo estruturando e-mails longos.
+                        </p>
+                    </div>
+                    <span class="text-xs text-[#ef8354] font-semibold mt-4">Nível: Natec (Mídia de Entrada)</span>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg border border-gray-100 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-[#ef8354]/10 text-[#ef8354] flex items-center justify-center rounded-full text-2xl font-bold mb-4">2</div>
+                        <h3 class="text-lg font-bold text-[#2d3142] mb-2">Parsing de Transcrição</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            A IA do Hub Ntc transcreve, interpreta e valida as necessidades do colaborador usando o <strong>Prompt Mestre</strong>. Ela classifica a solicitação, cruza com a documentação em banco NoSQL e retorna o plano de ação pronto.
+                        </p>
+                    </div>
+                    <span class="text-xs text-[#ef8354] font-semibold mt-4">Nível: Hub NTC (Mapeamento de Dados)</span>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg border border-gray-100 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-[#ef8354]/10 text-[#ef8354] flex items-center justify-center rounded-full text-2xl font-bold mb-4">3</div>
+                        <h3 class="text-lg font-bold text-[#2d3142] mb-2">Distribuição para Comitês</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            O pedido refinado do colaborador é injetado diretamente nos canais corretos: <strong>NCS</strong> para validação comercial, <strong>SEAP</strong> para diretrizes estratégicas ou <strong>NACK</strong> para as métricas de performance da campanha.
+                        </p>
+                    </div>
+                    <span class="text-xs text-[#ef8354] font-semibold mt-4">Nível: Comitês Integrados</span>
+                </div>
+            </div>
+
+            <!-- Playbook Prático para Novos Contratados -->
+            <div class="bg-white p-6 rounded-xl shadow-xs border border-gray-100">
+                <h3 class="text-lg font-bold mb-4 text-[#2d3142]">Playbook para Ganhar Domínio de TI em 6 Horas</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Para evitar a dependência de um programador sênior para cada pequena automação, todo novo membro deve ser treinado nas seguintes frentes tecnológicas básicas nas primeiras 6 horas de sua ramp-up:
+                        </p>
+                        <ul class="space-y-2 text-xs text-gray-700">
+                            <li><strong>💻 POO Prático:</strong> Compreensão básica de classes (Cliente, Produto, Fluxo) para entender a lógica das integrações do sistema "PD".</li>
+                            <li><strong>🔌 APIs & Webhooks:</strong> Saber conectar um gatilho de chat (Telegram/WhatsApp) a uma esteira de dados.</li>
+                            <li><strong>⚙️ N8N / Automação sem Código:</strong> Construção de fluxos visuais de dados sem a necessidade de escrever backend do zero.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-[#fcfbf9] p-5 rounded-lg border border-gray-200">
+                        <h4 class="font-bold text-sm text-[#ef8354] mb-2">&#x1F4CB; Desafio de Capacidade de 6h</h4>
+                        <p class="text-xs text-gray-600 mb-3">
+                            No segundo dia de onboarding, o novo colaborador deve desenvolver uma automação completa no N8N: coletar um lead do Instagram, processar o tom de atendimento usando LLM e registrar no banco Supabase. Isso gera confiança operacional imediata.
+                        </p>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-[#ef8354] h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                        <span class="text-[10px] text-gray-400 mt-1 block">Conclusão do Desafio: Autonomia Técnica Plena</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#2d3142] text-white py-8 mt-12 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+            <p class="text-sm font-semibold opacity-85">Operação H_NTC // Mapeamento & Redução de Fricção Corporativa</p>
+            <p class="text-xs opacity-50">&copy; 2026 H_NTC Corporation. Desenvolvido para ciência de dados e independência operacional.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript - Logic & Analytics -->
+    <script>
+        // Variáveis de Gráficos Globais para controle de atualizações
+        let gapChartInst = null;
+        let learningCurveChartInst = null;
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.hidden-section, #sec-gaps').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`sec-${tabId}`).style.display = 'block';
+            document.getElementById(`btn-${tabId}`).classList.add('active');
+
+            // Forçar redimensionamento dos gráficos para evitar bugs de visualização responsiva
+            if (gapChartInst) gapChartInst.resize();
+            if (learningCurveChartInst) learningCurveChartInst.resize();
+        }
+
+        function updateSimulation() {
+            const salary = parseFloat(document.getElementById('sim-salary').value);
+            const weeks = parseInt(document.getElementById('sim-weeks').value);
+            const hours = parseFloat(document.getElementById('sim-hours').value);
+
+            document.getElementById('val-salary').innerText = `R$ ${salary.toLocaleString('pt-BR')}`;
+            document.getElementById('val-weeks').innerText = `${weeks} Semanas`;
+            document.getElementById('val-hours').innerText = `${hours} Horas`;
+
+            // Horas mensais padrão: 176h (22 dias úteis x 8h)
+            const valorHora = salary / 176;
+            
+            // Cálculo do prejuízo de tempo parado + tempo de auxílio de sênior
+            const diasTotais = weeks * 5;
+            const horasPerdidasPorFaltaDePlaybooks = hours * diasTotais;
+            const custoIndiretoColaborador = horasPerdidasPorFaltaDePlaybooks * valorHora;
+            const custoTempoSeniorAuxiliando = (horasPerdidasPorFaltaDePlaybooks * 0.5) * (valorHora * 1.8); // Sênior custa 1.8x mais
+            
+            const totalPerdaContexto = custoIndiretoColaborador + custoTempoSeniorAuxiliando;
+            const semanasPoupadasComH_NTC = weeks * 0.6; // Redução de 60% do tempo de rampa com playbooks automatizados
+
+            document.getElementById('result-cost').innerText = `R$ ${totalPerdaContexto.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('result-saved-time').innerText = `${semanasPoupadasComH_NTC.toFixed(1)} Semanas`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('gaps');
+            updateSimulation();
+
+            // Renderização do gráfico de Lacunas por Setor (Gap Chart)
+            const ctxGap = document.getElementById('gapChart').getContext('2d');
+            gapChartInst = new Chart(ctxGap, {
+                type: 'bar',
+                data: {
+                    labels: ['Comercial (NCS)', 'Estratégia (SEAP)', 'Mídia (NACK)', 'TI & Tecnologia', 'Atendimento/Suporte'],
+                    datasets: [
+                        {
+                            label: 'Detalhamento Teórico (Manuais/Burocracia)',
+                            data: [8, 7, 9, 6, 8],
+                            backgroundColor: '#2d3142',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Praticidade Operacional (Playbooks Reais)',
+                            data: [3, 4, 3, 5, 2],
+                            backgroundColor: '#ef8354',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+
+            // Renderização do gráfico de Rampa de Aprendizado (Learning Curve Chart)
+            const ctxLearning = document.getElementById('learningCurveChart').getContext('2d');
+            learningCurveChartInst = new Chart(ctxLearning, {
+                type: 'line',
+                data: {
+                    labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4', 'Semana 5', 'Semana 6', 'Semana 7', 'Semana 8'],
+                    datasets: [
+                        {
+                            label: 'Modelo Tradicional (Empresas Comuns)',
+                            data: [10, 20, 35, 45, 55, 65, 75, 80],
+                            borderColor: '#2d3142',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Modelo Parametrizado H_NTC',
+                            data: [40, 75, 90, 95, 98, 100, 100, 100],
+                            borderColor: '#ef8354',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            title: { display: true, text: 'Eficácia Operacional (%)', font: { size: 10 } },
+                            min: 0,
+                            max: 110,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

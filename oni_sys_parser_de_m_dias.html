@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONI sys // Transcrição & Triagem de Ativos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            background-color: #fcfbf9; 
+            color: #2d3142; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 550px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 280px; 
+            max-height: 300px; 
+        }
+        .audio-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .audio-card:hover {
+            border-color: #ef8354;
+            background-color: #ffffff;
+        }
+        .active-audio {
+            border-color: #ef8354 !important;
+            background-color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(239, 131, 84, 0.15);
+        }
+        .progress-bar-fill {
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Chosen Palette: Warm Neutrals & Terracotta (#fcfbf9, #2d3142, #ef8354, #4f5d75) -->
+    <!-- Application Structure Plan: O painel é dividido em duas grandes áreas de interação: (1) O painel de Entrada de Mídias (Natec), onde o usuário seleciona ou insere áudios brutos gravados no cotidiano; (2) O Simulador ONI sys Parser, que processa a transcrição dinamicamente e a quebra nas 8 etapas de modelagem cognitiva. Como resultado final, o usuário visualiza a Matriz de Distribuição que direciona o ativo para Sistemas (N_TECH), Conteúdos de Mídia (NACK), Serviços (NCS/SEAP) ou pesquisas puras para embasamento acadêmico. -->
+    <!-- Visualization & Content Choices:
+         - Gráfico de Rosca (Chart.js): Distribuição de Ativos por Formato Final (SaaS, Vídeo, Curso, Corporativo, Pesquisa).
+         - Pipeline Interativo de Processamento: Linha do tempo visual que brilha à medida que a transcrição avança pelos estágios do Hub NTC.
+         - Formulário de Entrada Livre: Para o usuário testar prompts ou novas ideias do ônibus direto na esteira de dados. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Principal -->
+    <header class="bg-white border-b border-gray-100 py-6 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#ef8354] bg-[#ef8354]/10 px-3 py-1 rounded-full">ONI SYS ENGINE</span>
+                <h1 class="text-3xl font-bold tracking-tight text-[#2d3142] mt-2">Classificação de Mídias & Transcrições</h1>
+                <p class="text-sm text-gray-500 mt-1">Transformação de áudios brutos em sistemas funcionais, cursos, vídeos e negócios estruturados.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-right text-gray-400 block font-semibold uppercase">Status da ONI sys:<br><strong class="text-emerald-500">Pronta para Parser</strong></span>
+                <span class="text-3xl text-[#ef8354] font-bold">&#x1F399;</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-8">
+
+        <!-- Visão Geral de Processamento e Estatísticas de Ativos -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-[#2d3142] mb-1">Visão Geral da Esteira Cognitiva</h2>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                        A ONI sys filtra a sua personalidade excêntrica para manter a essência comunicativa e remover o ruído operacional (as "garagens"), convertendo a intuição abstrata em objetos parametrizáveis.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-100 flex items-center gap-3">
+                        <span class="text-xl">&#x2705;</span>
+                        <div class="text-xs">
+                            <span class="font-bold text-emerald-800 block">Classificação de Ruído</span>
+                            <span class="text-emerald-600">Filtro de "garagens" e tarefas triviais ativo.</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-amber-50 rounded-lg border border-amber-100 flex items-center gap-3">
+                        <span class="text-xl">&#x2699;</span>
+                        <div class="text-xs">
+                            <span class="font-bold text-amber-800 block">Velocidade de Execução</span>
+                            <span class="text-amber-600">Simulador otimizado para o padrão de Hackathon (6h).</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico de Pizza/Rosca das Ideias Classificadas -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Estoque de Ativos Gerados</h3>
+                <div class="chart-container">
+                    <canvas id="assetsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Introdução Curricular e de Negócios -->
+            <div class="bg-[#2d3142] text-white p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2 text-[#ef8354] mb-2">
+                        <span class="text-xl">&#x1F393;</span>
+                        <h3 class="font-bold text-xs uppercase tracking-wider">Aceleração de Aprendizado</h3>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Ao forçar os seus insights de áudio a passarem por modelagens de <strong>SaaS</strong>, <strong>Cursos</strong> ou <strong>Serviços</strong>, você ganha domínio prático de Banco de Dados, APIs, POO e Estatística de forma aplicada à sua própria vida comercial e acadêmica.
+                    </p>
+                </div>
+                <span class="text-[10px] text-gray-400 font-mono">Autonomia Técnica H_NTC // v2.1</span>
+            </div>
+        </section>
+
+        <!-- Seção Principal: Área de Ingestão e Simulação de Parser -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Esquerda: Lista de Áudios de Entrada (Natec) -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm lg:col-span-5 space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-[#2d3142]">1. Banco de Inputs (Natec)</h3>
+                    <p class="text-xs text-gray-400 mt-1">Selecione uma das gravações cotidianas para carregar a transcrição e processar na ONI sys.</p>
+                </div>
+
+                <div class="space-y-3 max-h-[420px] overflow-y-auto pr-2">
+                    <!-- Áudio 1 -->
+                    <div id="audio-1" onclick="loadAudio(1)" class="audio-card p-4 rounded-xl border border-gray-200 cursor-pointer text-left space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[9px] font-bold text-[#ef8354] uppercase tracking-wider">&#x1F303; Passeio na Praça</span>
+                            <span class="text-[9px] px-2 py-0.5 bg-gray-100 rounded-full font-bold">2 Câmeras (Formato X)</span>
+                        </div>
+                        <h4 class="font-bold text-xs text-[#2d3142]">Padrões Tecnológicos Cíclicos</h4>
+                        <p class="text-[10px] text-gray-500 line-clamp-2">"Passeando com o pet... notei padrões que se repetem... coisas que pensei há 5 anos hoje existem de verdade..."</p>
+                    </div>
+
+                    <!-- Áudio 2 -->
+                    <div id="audio-2" onclick="loadAudio(2)" class="audio-card p-4 rounded-xl border border-gray-200 cursor-pointer text-left space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[9px] font-bold text-emerald-500 uppercase tracking-wider">&#x1F68C; No Ônibus</span>
+                            <span class="text-[9px] px-2 py-0.5 bg-gray-100 rounded-full font-bold">Nota de Voz Rápida</span>
+                        </div>
+                        <h4 class="font-bold text-xs text-[#2d3142]">O Gaf do Gabarito e Amostragem</h4>
+                        <p class="text-[10px] text-gray-500 line-clamp-2">"Voltando da faculdade... achei o erro na prova da professora... como calcular margem de confiança e provar que tráfego pago não é sorte..."</p>
+                    </div>
+
+                    <!-- Áudio 3 -->
+                    <div id="audio-3" onclick="loadAudio(3)" class="audio-card p-4 rounded-xl border border-gray-200 cursor-pointer text-left space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[9px] font-bold text-blue-500 uppercase tracking-wider">&#x1F303; De Madrugada</span>
+                            <span class="text-[9px] px-2 py-0.5 bg-gray-100 rounded-full font-bold">Ideia de Software</span>
+                        </div>
+                        <h4 class="font-bold text-xs text-[#2d3142]">Delivery por Voz Conversacional (PD)</h4>
+                        <p class="text-[10px] text-gray-500 line-clamp-2">"Os bots de delivery são estáticos e chatos de texto... se pudermos responder áudio de forma ultra persuasiva..."</p>
+                    </div>
+
+                    <!-- Áudio 4 -->
+                    <div id="audio-4" onclick="loadAudio(4)" class="audio-card p-4 rounded-xl border border-gray-200 cursor-pointer text-left space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[9px] font-bold text-purple-500 uppercase tracking-wider">&#x1F4BC; Reunião Comercial</span>
+                            <span class="text-[9px] px-2 py-0.5 bg-gray-100 rounded-full font-bold">Intermediação</span>
+                        </div>
+                        <h4 class="font-bold text-xs text-[#2d3142]">Contratos e Supply Recorrente B2B</h4>
+                        <p class="text-[10px] text-gray-500 line-clamp-2">"A NACK precisa dominar a cadeia de comissão de intermediários... faturamento sem precisar de estoque..."</p>
+                    </div>
+                </div>
+
+                <!-- Input Livre do Usuário -->
+                <div class="pt-4 border-t border-gray-100 space-y-2">
+                    <h4 class="font-bold text-xs text-[#2d3142]">Ou insira seu próprio fluxo de consciência:</h4>
+                    <textarea id="custom-input" class="w-full h-24 p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:ring-[#ef8354] focus:border-[#ef8354] outline-none" placeholder="Pode escrever de forma caótica, sem pontuação, misturando ideias, obrigações e estudos... A ONI sys vai se virar!"></textarea>
+                    <button onclick="processCustomInput()" class="w-full py-2.5 bg-[#ef8354] text-white text-xs font-bold rounded-xl hover:bg-[#d87143] transition">
+                        Processar Nova Ideia com ONI sys
+                    </button>
+                </div>
+            </div>
+
+            <!-- Direita: Simulador de Processamento e Saída de Dados -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm lg:col-span-7 flex flex-col justify-between gap-6">
+                
+                <!-- Pipeline de Status Ativo do Processamento -->
+                <div>
+                    <h3 class="text-lg font-bold text-[#2d3142]">2. ONI sys Parser Core</h3>
+                    <p class="text-xs text-gray-400 mt-1">Veja a esteira estruturar o abstrato em tempo real pelas 8 etapas cognitivas.</p>
+                    
+                    <div class="grid grid-cols-8 gap-1 text-center mt-4 text-[8px] font-bold text-gray-400" id="pipeline-visual">
+                        <div class="p-1 rounded bg-gray-100" id="step-1">IDEIA</div>
+                        <div class="p-1 rounded bg-gray-100" id="step-2">INT.</div>
+                        <div class="p-1 rounded bg-gray-100" id="step-3">INTEG.</div>
+                        <div class="p-1 rounded bg-gray-100" id="step-4">INTUITO</div>
+                        <div class="p-1 rounded bg-gray-100" id="step-5">INTEL.</div>
+                        <div class="p-1 rounded bg-gray-100" id="step-6">INTER.</div>
+                        <div class="p-1 rounded bg-gray-100" id="step-7">INOV.</div>
+                        <div class="p-1 rounded bg-gray-100" id="step-8">IMP.</div>
+                    </div>
+                </div>
+
+                <!-- Painel de Saída de Dados -->
+                <div class="bg-[#fcfbf9] border border-gray-200 rounded-2xl p-5 space-y-4 flex-grow flex flex-col justify-between">
+                    <div>
+                        <!-- Tags e Metadados -->
+                        <div class="flex flex-wrap justify-between items-center border-b pb-3 border-gray-200/60 gap-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-[#ef8354]" id="out-title">SELECIONE UM INPUT</span>
+                            <div class="flex gap-2">
+                                <span class="px-2.5 py-0.5 bg-gray-200 text-gray-800 text-[9px] font-bold rounded-md" id="out-format-badge">N/A</span>
+                                <span class="px-2.5 py-0.5 bg-gray-200 text-gray-800 text-[9px] font-bold rounded-md" id="out-comite-badge">N/A</span>
+                            </div>
+                        </div>
+
+                        <!-- Detalhamento Científico -->
+                        <div class="space-y-3 pt-3 text-xs text-gray-700">
+                            <div>
+                                <strong class="text-[#2d3142] block text-[10px] uppercase tracking-wider">&#x1F52C; Análise Exploratória e Conceito</strong>
+                                <p id="out-analysis" class="text-[11px] leading-relaxed mt-1">Aguardando início de processamento...</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-gray-200/50">
+                                <div>
+                                    <strong class="text-emerald-700 block text-[10px] uppercase tracking-wider">&#x2699; Aplicação Prática</strong>
+                                    <p id="out-practical" class="text-[10px] mt-1 text-gray-600">--</p>
+                                </div>
+                                <div>
+                                    <strong class="text-[#ef8354] block text-[10px] uppercase tracking-wider">&#x1F4AC; Script / Copywriting Comercial</strong>
+                                    <p id="out-script" class="text-[10px] mt-1 text-gray-600">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Área das Garagens Isoladas (Para Organização) -->
+                    <div class="bg-orange-50 p-3 rounded-xl border border-orange-100 text-[10px] text-orange-950 flex items-center justify-between gap-4 mt-4">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">&#x26A0;</span>
+                            <div>
+                                <strong class="block text-[9px] uppercase tracking-wider">Obrigações Isoladas ("Arrumar as Garagens")</strong>
+                                <span id="out-garages" class="text-orange-800">Nenhum ruído detectado no momento.</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 bg-orange-200 text-orange-800 font-bold rounded text-[8px] uppercase">Isolado</span>
+                    </div>
+                </div>
+
+                <!-- Botão de Ação de Processamento -->
+                <div class="flex justify-between items-center gap-4">
+                    <span class="text-[10px] text-gray-400 font-semibold uppercase" id="processing-status">Aguardando seleção...</span>
+                    <button id="btn-parse" onclick="simulateProcessing()" class="px-6 py-2.5 bg-[#2d3142] text-white text-xs font-bold rounded-xl hover:bg-gray-800 transition shadow-sm">
+                        Processar com ONI sys
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção 3: Ativos e Distribuição (NACK & N_TECH) -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-gray-100 shadow-sm space-y-6">
+            <div class="border-b pb-4">
+                <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest">&#x2699; MAPEAMENTO DE ARQUIVOS E IMPLEMENTAÇÕES</span>
+                <h3 class="text-2xl font-bold text-[#2d3142] mt-1">Matriz de Destinos Operacionais</h3>
+                <p class="text-xs text-gray-500 mt-1">Mapeamento dinâmico de todos os ativos do ecossistema que podem ser gerados pelos seus inputs de áudio cotidianos.</p>
+            </div>
+
+            <!-- Filtro de Ativos -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterAssets('all')" class="px-4 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg text-xs font-semibold text-gray-700 transition">Todos os Ativos</button>
+                <button onclick="filterAssets('SaaS / Software')" class="px-4 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg text-xs font-semibold transition">SaaS / Softwares</button>
+                <button onclick="filterAssets('Mídia / Vídeo')" class="px-4 py-1.5 bg-pink-50 text-pink-700 hover:bg-pink-100 rounded-lg text-xs font-semibold transition">Mídia / Vídeos</button>
+                <button onclick="filterAssets('Curso / Acadêmico')" class="px-4 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg text-xs font-semibold transition">Cursos / Acadêmicos</button>
+                <button onclick="filterAssets('Serviço Corporativo')" class="px-4 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-lg text-xs font-semibold transition">Serviços Corporativos</button>
+                <button onclick="filterAssets('Pesquisa / Embasamento')" class="px-4 py-1.5 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded-lg text-xs font-semibold transition">Pesquisas / Referência</button>
+            </div>
+
+            <!-- Tabela de Ativos -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 border-b border-gray-200">
+                            <th class="p-4 font-bold text-xs uppercase tracking-wider text-gray-500">Ativo Gerado</th>
+                            <th class="p-4 font-bold text-xs uppercase tracking-wider text-gray-500">Tipo de Saída</th>
+                            <th class="p-4 font-bold text-xs uppercase tracking-wider text-gray-500">Comitê Dono</th>
+                            <th class="p-4 font-bold text-xs uppercase tracking-wider text-gray-500">Impacto Esperado</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-sm" id="assets-table-body">
+                        <!-- Carregado via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#2d3142] text-white py-8 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-2 text-xs">
+            <p class="font-bold text-[#ef8354]">ONI sys & H_NTC // Engenharia de Dados Cognitivos</p>
+            <p class="opacity-40">&copy; 2026 H_NTC Corporation. Modelagem analítica aplicada para autonomia técnica.</p>
+        </div>
+    </footer>
+
+    <!-- Script Geral de Controle e Simulação -->
+    <script>
+        // Dados de Áudio Simulados para Ingestão Natec
+        const audioInputs = {
+            1: {
+                title: "Padrões Tecnológicos Cíclicos",
+                format: "Mídia / Vídeo",
+                comite: "NACK",
+                analysis: "Análise analítica exploratória sobre a recorrência de tendências de mercado. O autor observa que conceitos intangíveis ideados há 5 anos hoje se materializam em grupo na realidade. Isso demonstra uma sensibilidade alta de tendências de dados e comportamento humano.",
+                practical: "Gravação de vídeo técnico em formato de duas câmeras para demonstrar padrões cíclicos na economia de atenção (comportamento de consumo em massa).",
+                script: "GANCHO: 'Eu pensei nisso há 5 anos atrás e hoje existe... Por que você está consumindo o óbvio se pode enxergar o futuro?'. CTA para o ecossistema H_NTC.",
+                garages: "Nenhuma garagem ou interrupção trivial reportada."
+            },
+            2: {
+                title: "O Gaf do Gabarito e Amostragem",
+                format: "Curso / Acadêmico",
+                comite: "SEAP",
+                analysis: "Conexão prática entre o erro estatístico encontrado na prova da professora (detecção de anomalias) e a aplicação de testes A/B de conversão em tráfego pago. A autoconfiança de discernimento gerada pela experiência supera o mero nervosismo acadêmico.",
+                practical: "Apostila ou minicurso detalhando como calcular o tamanho da amostra (n) com margem de confiança de 95% para provar se uma campanha Ads funciona de verdade.",
+                script: "GARGALO: 'O gabarito oficial errou... mostrei a falha para a professora. Quer dominar Estatística II sem sofrer na prova? Veja essa aplicação direta para o seu Ads comercial.'",
+                garages: "Arrumar os cadernos e anotações acumuladas da faculdade."
+            },
+            3: {
+                title: "Delivery por Voz Conversacional (PD)",
+                format: "SaaS / Software",
+                comite: "N_TECH / NCS",
+                analysis: "Identificação de gargalo de mercado nos robôs estáticos de texto (como o Anota AI). A proposta cria um robô conversacional de voz humanizado (comentado em POO Python) que realiza o fechamento das propostas (CTA) por áudio automático.",
+                practical: "MVP funcional construído localmente em ambiente Docker, integrado ao N8N, Whisper e sintetizador de voz (Kore).",
+                script: "GANCHO: 'O cliente mandou áudio de 20s desestruturado... o robô leu, cadastrou o pedido e respondeu em voz com CTA. Adeus, mensagens frias e botões engessados.'",
+                garages: "Limpar os arquivos temporários do celular para liberar espaço."
+            },
+            4: {
+                title: "Contratos e Supply Recorrente B2B",
+                format: "Serviço Corporativo",
+                comite: "NACK",
+                analysis: "Mapeamento da cadeia de supply de alta complexidade. A intermediação de mercadorias físicas gera receita recorrente sem necessidade de carregar estoque, criando contratos guarda-chuva parametrizados de extrema complexidade de comissão.",
+                practical: "Modelo de planilha de fluxo de caixa preditivo e blueprint de contratos automáticos integrados ao Supabase.",
+                script: "GANCHO: 'Como ganhar comissão sobre um giro mensal de R$ 1.125.000 sem possuir uma única peça no seu estoque?'. Apresentação institucional da NACK B2B.",
+                garages: "Enviar o contrato assinado de teste para o primeiro fornecedor piloto."
+            }
+        };
+
+        // Todos os ativos virtuais cadastrados no ecossistema
+        const assetsInventory = [
+            { id: 1, name: "Atendimento por Voz Conversacional (PD)", type: "SaaS / Software", owner: "N_TECH / NCS", impact: "Fim do chatbot estático e aumento de 40% nas conversões do delivery por áudio." },
+            { id: 2, name: "Script de Roteiro de Vídeo: Padrões de 5 Anos", type: "Mídia / Vídeo", owner: "NACK", impact: "Conteúdo viral focando na autoconfiança do observador e em tendências tecnológicas." },
+            { id: 3, name: "Simulador de Rampa e Onboarding Ativo", type: "Serviço Corporativo", owner: "SEAP", impact: "Integração autônoma de novos colaboradores em até 6 horas sem gargalo da TI." },
+            { id: 4, name: "Calculadora de Tamanho de Amostra (n) de Tráfego", type: "Curso / Acadêmico", owner: "SEAP", impact: "Aplicação de Probabilidade II para testar CTR e validar criativos de Ads." },
+            { id: 5, name: "Análise de Supply e Taxas de Intermediação", type: "Pesquisa / Embasamento", owner: "NACK", impact: "Pesquisa aprofundada de contratos complexos para intermediação física." },
+            { id: 6, name: "Playbook Operacional H_NTC de Ingestão", type: "Pesquisa / Embasamento", owner: "HUB NTC", impact: "Padronização do compilador cognitivo para remover o ruído das ideias do cotidiano." }
+        ];
+
+        let selectedAudioId = null;
+        let assetsChartInst = null;
+
+        // Renderizar a Tabela de Ativos
+        function renderAssetsTable(filter = 'all') {
+            const tbody = document.getElementById('assets-table-body');
+            tbody.innerHTML = '';
+            
+            assetsInventory.forEach(item => {
+                if (filter === 'all' || item.type === filter) {
+                    const row = document.createElement('tr');
+                    row.className = 'border-b border-gray-100 hover:bg-gray-50';
+                    row.innerHTML = `
+                        <td class="p-4 font-semibold text-[#2d3142] text-xs">${item.name}</td>
+                        <td class="p-4 text-xs text-gray-600">${item.type}</td>
+                        <td class="p-4 text-xs font-bold text-[#ef8354]">${item.owner}</td>
+                        <td class="p-4 text-xs text-gray-500">${item.impact}</td>
+                    `;
+                    tbody.appendChild(row);
+                }
+            });
+        }
+
+        function filterAssets(type) {
+            renderAssetsTable(type);
+        }
+
+        // Carregar um áudio bruto do banco de inputs
+        function loadAudio(id) {
+            selectedAudioId = id;
+            document.querySelectorAll('.audio-card').forEach(card => card.classList.remove('active-audio'));
+            document.getElementById(`audio-${id}`).classList.add('active-audio');
+
+            const item = audioInputs[id];
+            document.getElementById('processing-status').innerText = `Carregado: ${item.title}`;
+            
+            // Resetar o pipeline visual de carregamento
+            document.querySelectorAll('#pipeline-visual div').forEach(el => {
+                el.className = 'p-1 rounded bg-gray-100 text-gray-400';
+            });
+        }
+
+        // Processar Input customizado escrito livremente pelo usuário
+        function processCustomInput() {
+            const text = document.getElementById('custom-input').value.trim();
+            if(!text) {
+                alert("Por favor, escreva alguma ideia ou fluxo de consciência no campo de texto para rodar o processador!");
+                return;
+            }
+
+            // Mockar processamento dinâmico na base de áudios
+            const newId = 99;
+            audioInputs[newId] = {
+                title: "Novo Insight Capturado",
+                format: "Pesquisa / Embasamento",
+                comite: "NCS / SEAP",
+                analysis: `Extração e ciência de dados cognitivos realizada sobre o input livre do autor: "${text.substring(0, 50)}...". O algoritmo detectou alta inclinação a processos de comércio.`,
+                practical: "Transformação do insight bruto em um roteiro conceitual estruturado no Notion do Hub Ntc.",
+                script: "Esboço de copy comercial pronto com foco no nicho abordado.",
+                garages: "Gatilhos e tarefas periféricas isoladas com sucesso para posterior resolução."
+            };
+
+            // Simular seleção automática do novo input
+            selectedAudioId = newId;
+            document.querySelectorAll('.audio-card').forEach(card => card.classList.remove('active-audio'));
+            document.getElementById('processing-status').innerText = "Insight Manual Carregado com Sucesso!";
+            
+            simulateProcessing();
+        }
+
+        // Simulação do Fluxo do Parser pelas 8 Etapas
+        function simulateProcessing() {
+            if(!selectedAudioId) {
+                alert("Escolha um dos áudios do banco à esquerda ou escreva sua própria ideia no campo de texto para iniciar!");
+                return;
+            }
+
+            const item = audioInputs[selectedAudioId];
+            const steps = ['step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-6', 'step-7', 'step-8'];
+            let currentStep = 0;
+
+            document.getElementById('btn-parse').disabled = true;
+            document.getElementById('btn-parse').innerText = "Processando...";
+            document.getElementById('processing-status').innerText = "Processando na ONI sys...";
+
+            // Intervalo de tempo para simular a esteira de dados
+            const interval = setInterval(() => {
+                if(currentStep < steps.length) {
+                    const el = document.getElementById(steps[currentStep]);
+                    el.className = 'p-1 rounded bg-[#ef8354] text-white animate-pulse';
+                    currentStep++;
+                } else {
+                    clearInterval(interval);
+                    document.getElementById('btn-parse').disabled = false;
+                    document.getElementById('btn-parse').innerText = "Processar com ONI sys";
+                    document.getElementById('processing-status').innerText = "Concluído!";
+
+                    // Renderizar os metadados gerados na tela
+                    document.getElementById('out-title').innerText = item.title;
+                    document.getElementById('out-format-badge').innerText = item.format;
+                    document.getElementById('out-comite-badge').innerText = item.comite;
+                    document.getElementById('out-analysis').innerText = item.analysis;
+                    document.getElementById('out-practical').innerText = item.practical;
+                    document.getElementById('out-script').innerText = item.script;
+                    document.getElementById('out-garages').innerText = item.garages;
+
+                    // Desativar animação pulsação do pipeline
+                    document.querySelectorAll('#pipeline-visual div').forEach(el => {
+                        el.classList.remove('animate-pulse');
+                    });
+                }
+            }, 250);
+        }
+
+        // Inicialização dos Gráficos e Tabelas
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAssetsTable();
+
+            // Gráfico de Rosca (Doughnut Chart)
+            const ctx = document.getElementById('assetsChart').getContext('2d');
+            assetsChartInst = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['SaaS / Software', 'Mídia / Vídeo', 'Curso / Acadêmico', 'Serviço Corporativo', 'Pesquisa / Embasamento'],
+                    datasets: [{
+                        data: [1, 1, 1, 1, 2],
+                        backgroundColor: ['#3b82f6', '#ec4899', '#10b981', '#f59e0b', '#8b5cf6'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    cutout: '70%'
+                }
+            });
+        });
+    </script>
+</body>
+</html>

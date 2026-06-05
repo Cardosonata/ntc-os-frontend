@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONI sys v3 // Compilador de Mídias & Ativos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            background-color: #fcfbf9; 
+            color: #2d3142; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 500px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 280px; 
+            max-height: 320px; 
+        }
+        .audio-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .audio-card:hover {
+            border-color: #ef8354;
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .active-audio {
+            border-color: #ef8354 !important;
+            background-color: #ffffff !important;
+            box-shadow: 0 10px 15px -3px rgba(239, 131, 84, 0.1);
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #ef8354;
+            color: #ef8354;
+            font-weight: 700;
+        }
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Chosen Palette: Warm Neutrals & Terracotta Accent (Base: #fcfbf9, Main Text: #2d3142, Highlight: #ef8354, Neutral: #4f5d75) -->
+    <!-- Application Structure Plan: O painel é estruturado em três abas operacionais para máxima usabilidade: (1) ONI Parser, onde o usuário seleciona e processa os 5 áudios enviados para gerar código POO, scripts e isolar garagens; (2) Benchmarking (5 Braços), detalhando as 5 referências corporativas líderes para cada braço e como replicá-las; e (3) Laboratório Acadêmico, que conecta a graduação ao ecossistema através do simulador de ETL (analogia de lavar louça) e controle do Painel Espelho das TVs de 29"/39". -->
+    <!-- Visualization & Content Choices:
+         - Gráfico de Rosca (Chart.js): Classificação de Ativos por Tipo (SaaS, Mídia, Curso, Corporativo, Pesquisa) gerados a partir dos áudios.
+         - Simulador de ETL Interativo: Representação em etapas (Extrair -> Transformar -> Carregar) baseada na analogia de lavar a louça do autor.
+         - Painel de Pipeline Cognitivo de 8 Estágios: Feedback visual interativo do processamento de áudio da ONI sys. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Principal -->
+    <header class="bg-white border-b border-gray-100 py-6 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#ef8354] bg-[#ef8354]/10 px-3 py-1 rounded-full">ONI SYS ENGINE v3.0</span>
+                <h1 class="text-3xl font-bold tracking-tight text-[#2d3142] mt-2">Compilador Cognitivo de Ativos</h1>
+                <p class="text-sm text-gray-500 mt-1">Processamento de áudios, extração de código POO, separação de garagens e alinhamento de carreiras.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-right text-gray-400 block font-semibold uppercase">Ambiente de Ingestão:<br><strong class="text-emerald-500">Ativo & Parametrizado</strong></span>
+                <span class="text-3xl text-[#ef8354] font-bold">&#x1F399;</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegação de Abas -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 flex space-x-6 overflow-x-auto">
+            <button onclick="switchTab('parser')" id="btn-parser" class="tab-btn active py-4 px-2 text-sm text-gray-600 hover:text-[#ef8354] whitespace-nowrap">&#x1F916; ONI Parser & Áudios</button>
+            <button onclick="switchTab('benchmarking')" id="btn-benchmarking" class="tab-btn py-4 px-2 text-sm text-gray-600 hover:text-[#ef8354] whitespace-nowrap">&#x1F4BC; Benchmarking (5 Referências)</button>
+            <button onclick="switchTab('academic')" id="btn-academic" class="tab-btn py-4 px-2 text-sm text-gray-600 hover:text-[#ef8354] whitespace-nowrap">&#x1F393; Laboratório & Louça-ETL</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-8">
+
+        <!-- Visão Geral de Processamento e Estatísticas de Ativos -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-[#2d3142] mb-1">Visão Geral da Esteira Cognitiva</h2>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                        A ONI sys filtra a sua personalidade excêntrica para manter a essência comunicativa e remover o ruído operacional (as "garagens"), convertendo a intuição abstrata em objetos parametrizáveis.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-100 flex items-center gap-3">
+                        <span class="text-xl">&#x2705;</span>
+                        <div class="text-xs">
+                            <span class="font-bold text-emerald-800 block">Classificação de Ruído</span>
+                            <span class="text-emerald-600">Filtro de "garagens" e tarefas triviais ativo.</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-amber-50 rounded-lg border border-amber-100 flex items-center gap-3">
+                        <span class="text-xl">&#x2699;</span>
+                        <div class="text-xs">
+                            <span class="font-bold text-amber-800 block">Velocidade de Execução</span>
+                            <span class="text-amber-600">Simulador otimizado para o padrão de Hackathon (6h).</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico de Pizza/Rosca das Ideias Classificadas -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col items-center justify-center">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Estoque de Ativos Gerados</h3>
+                <div class="chart-container">
+                    <canvas id="assetsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Introdução Curricular e de Negócios -->
+            <div class="bg-[#2d3142] text-white p-6 rounded-2xl shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2 text-[#ef8354] mb-2">
+                        <span class="text-xl">&#x1F393;</span>
+                        <h3 class="font-bold text-xs uppercase tracking-wider">Aceleração de Aprendizado</h3>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        Ao forçar os seus insights de áudio a passarem por modelagens de <strong>SaaS</strong>, <strong>Cursos</strong> ou <strong>Serviços</strong>, você ganha domínio prático de Banco de Dados, APIs, POO e Estatística de forma aplicada à sua própria vida comercial e acadêmica.
+                    </p>
+                </div>
+                <span class="text-[10px] text-gray-400 font-mono">Autonomia Técnica H_NTC // v2.1</span>
+            </div>
+        </section>
+
+        <!-- TAB 1: ONI PARSER & ÁUDIOS -->
+        <section id="sec-parser" class="space-y-8">
+            <!-- Introdução Contextual -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">Mecanismo de Segregação por Notebooks LLM</h2>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Para evitar redundâncias e alucinações de dados que estão sendo materializados, a ONI sys separa as empresas em <strong>notebooks de contexto dedicados</strong>. Isto garante que a inteligência artificial analise cada braço corporativo de forma isolada e limpa. Selecione um dos seus áudios recentes abaixo para processar na esteira de dados.
+                </p>
+            </div>
+
+            <!-- Dashboard de Ingestão de Áudio -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Esquerda: Lista de 5 Áudios Carregados -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-5 space-y-4">
+                    <h3 class="text-base font-bold text-[#2d3142] border-b pb-2 flex items-center justify-between">
+                        <span>&#x1F4E1; Áudios Recentes Enviados</span>
+                        <span class="text-xs bg-gray-100 px-2 py-0.5 rounded text-gray-500 font-normal">N = 5</span>
+                    </h3>
+
+                    <div class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+                        <!-- Áudio 1 -->
+                        <div id="audio-card-1" onclick="selectAudio(1)" class="audio-card p-4 rounded-xl border border-gray-200 cursor-pointer text-left space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-bold text-blue-600 uppercase">Áudio (1)</span>
+                                <span class="text-[8px] px-1.5 py-0.5 bg-blue-50 text-blue-700 rounded-md font-bold">N_TECH / Hardware</span>
+                            </div>
+                            <h4 class="font-bold text-xs text-[#2d3142]">Painel Espelho & TVs Disponíveis</h4>
+                            <p class="text-[10px] text-gray-500 line-clamp-2">Controle das TVs de 29" e 39" próximas ao roteador para rodar painel rotativo de fotos e KPIs...</p>
+                        </div>
+
+                        <!-- Áudio 2 -->
+                        <div id="audio-card-2" onclick="selectAudio(2)" class="audio-card p-4 rounded-xl border border-gray-200 cursor-pointer text-left space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-bold text-emerald-600 uppercase">Áudio (2)</span>
+                                <span class="text-[8px] px-1.5 py-0.5 bg-emerald-50 text-emerald-700 rounded-md font-bold">SEAP / Processos</span>
+                            </div>
+                            <h4 class="font-bold text-xs text-[#2d3142]">Analogia de Lavar Louça para ETL</h4>
+                            <p class="text-[10px] text-gray-500 line-clamp-2">Dividir em etapas de organização, ensaboar, enxaguar, secar e guardar...</p>
+                        </div>
+
+                        <!-- Áudio 3 -->
+                        <div id="audio-card-3" onclick="selectAudio(3)" class="audio-card p-4 rounded-xl border border-gray-200 cursor-pointer text-left space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-bold text-amber-600 uppercase">Áudio (3)</span>
+                                <span class="text-[8px] px-1.5 py-0.5 bg-amber-50 text-amber-700 rounded-md font-bold">NCS / Comercial</span>
+                            </div>
+                            <h4 class="font-bold text-xs text-[#2d3142]">Catálogo de Atendimento Delivery PD</h4>
+                            <p class="text-[10px] text-gray-500 line-clamp-2">Modelo de contratação com planos de serviços acoplados e comissões extras de vendas...</p>
+                        </div>
+
+                        <!-- Áudio 4 -->
+                        <div id="audio-card-4" onclick="selectAudio(4)" class="audio-card p-4 rounded-xl border border-gray-200 cursor-pointer text-left space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-bold text-purple-600 uppercase">Áudio (4)</span>
+                                <span class="text-[8px] px-1.5 py-0.5 bg-purple-50 text-purple-700 rounded-md font-bold">Hub / Notebooks</span>
+                            </div>
+                            <h4 class="font-bold text-xs text-[#2d3142]">Notebooks LLM & 5 Referências</h4>
+                            <p class="text-[10px] text-gray-500 line-clamp-2">Divisão de empresas em ambientes isolados para evitar redundância de dados materializados...</p>
+                        </div>
+
+                        <!-- Áudio 5 -->
+                        <div id="audio-card-5" onclick="selectAudio(5)" class="audio-card p-4 rounded-xl border border-gray-200 cursor-pointer text-left space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-bold text-[#ef8354] uppercase">Áudio (5)</span>
+                                <span class="text-[8px] px-1.5 py-0.5 bg-orange-50 text-orange-700 rounded-md font-bold">ONI sys / IA</span>
+                            </div>
+                            <h4 class="font-bold text-xs text-[#2d3142]">Treinamento de IA por Áudio WA</h4>
+                            <p class="text-[10px] text-gray-500 line-clamp-2">Sistemas de automação comercial por áudio utilizando a nossa base de atendimento anterior...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direita: O Parser e Saídas Práticas da ONI sys -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs lg:col-span-7 flex flex-col justify-between gap-6">
+                    <div>
+                        <h3 class="text-base font-bold text-[#2d3142] border-b pb-2">2. Monitor de Execução ONI sys</h3>
+                        
+                        <!-- Pipeline visual de 8 Etapas -->
+                        <div class="grid grid-cols-8 gap-1 text-center mt-3 text-[8px] font-bold text-gray-400" id="pipeline-bar">
+                            <div class="p-1 rounded bg-gray-100" id="step-1">IDEIA</div>
+                            <div class="p-1 rounded bg-gray-100" id="step-2">INT.</div>
+                            <div class="p-1 rounded bg-gray-100" id="step-3">INTEG.</div>
+                            <div class="p-1 rounded bg-gray-100" id="step-4">INTUITO</div>
+                            <div class="p-1 rounded bg-gray-100" id="step-5">INTEL.</div>
+                            <div class="p-1 rounded bg-gray-100" id="step-6">INTER.</div>
+                            <div class="p-1 rounded bg-gray-100" id="step-7">INOV.</div>
+                            <div class="p-1 rounded bg-gray-100" id="step-8">IMP.</div>
+                        </div>
+
+                        <!-- Saída Estruturada de Metadados -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200/50 mt-4 space-y-3 text-xs">
+                            <div class="flex justify-between items-center border-b pb-2 border-gray-200">
+                                <span class="font-bold text-[#ef8354] text-[10px] uppercase tracking-wider" id="lbl-title">AGUARDANDO SELEÇÃO</span>
+                                <span class="px-2 py-0.5 bg-gray-200 text-gray-700 text-[8px] font-bold rounded" id="lbl-tag">AGUARDANDO</span>
+                            </div>
+                            
+                            <!-- Transcrição Pura -->
+                            <div>
+                                <strong class="text-gray-500 block text-[9px] uppercase tracking-wider">&#x1F4AC; Transcrição Filtrada</strong>
+                                <p id="lbl-transcription" class="text-gray-700 text-[11px] mt-1 italic">"Escolha um áudio bruto na lista à esquerda e clique em processar para simular a extração cognitiva."</p>
+                            </div>
+
+                            <!-- Aplicação em Engenharia (Código / Roteiro) -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-gray-100 pt-2">
+                                <div>
+                                    <strong class="text-[#ef8354] block text-[9px] uppercase tracking-wider">&#x2699; Engenharia / Software POO</strong>
+                                    <p id="lbl-code-desc" class="text-[10px] text-gray-600 mt-1">Aguardando...</p>
+                                </div>
+                                <div>
+                                    <strong class="text-emerald-700 block text-[9px] uppercase tracking-wider">&#x1F393; Conexão Graduação</strong>
+                                    <p id="lbl-academic" class="text-[10px] text-gray-600 mt-1">Aguardando...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Isolamento das Garagens (Filtro de Ruído Operacional) -->
+                    <div class="bg-orange-50 p-3 rounded-xl border border-orange-100 text-[10px] text-orange-950 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">&#x26A0;</span>
+                            <div>
+                                <strong class="block text-[8px] uppercase tracking-wider">Garagens & Tarefas Operacionais Isoladas (Lixo / Backlog)</strong>
+                                <span id="lbl-garages" class="text-orange-800">Selecione uma mídia para remover as tarefas periféricas de casa/arrumação.</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 bg-orange-200 text-orange-800 font-bold rounded text-[8px] uppercase">Filtro ONI</span>
+                    </div>
+
+                    <!-- Botão de Processamento -->
+                    <div class="flex justify-between items-center gap-4">
+                        <span id="lbl-process-status" class="text-[10px] text-gray-400 font-bold uppercase">IDLE</span>
+                        <button onclick="runOniParser()" id="btn-process" class="px-6 py-2.5 bg-[#2d3142] text-white text-xs font-bold rounded-xl hover:bg-gray-800 transition shadow-xs">
+                            Processar com ONI sys
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 2: BENCHMARKING (5 REFERÊNCIAS DE SUCESSO) -->
+        <section id="sec-benchmarking" class="hidden-section space-y-8">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">Benchmark do Ecossistema: Os 5 Braços e 5 Referências</h2>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Para cada braço do ecossistema, mapeamos **cinco referências corporativas bem-sucedidas** com catálogos, metodologias e propostas comerciais consolidadas no mercado. Isso serve de guia para replicar modelos validados e estruturar as ofertas comerciais da sua operação.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Braço 1: ONI sys (Processamento / IA) -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold text-purple-600 uppercase bg-purple-50 px-2 py-1 rounded">Sistemas e IA</span>
+                        <h3 class="font-bold text-lg text-[#2d3142] mt-3">ONI sys</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">Referência em extração, transcrição e inteligência conversacional.</p>
+                        
+                        <div class="mt-4 space-y-2 border-t pt-3">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase block">5 Referências de Mercado</span>
+                            <ul class="text-xs text-gray-700 space-y-1">
+                                <li><strong>1. Twilio:</strong> Infraestrutura global de APIs de voz.</li>
+                                <li><strong>2. AssemblyAI:</strong> Transcrição e inteligência de áudio.</li>
+                                <li><strong>3. ElevenLabs:</strong> Síntese de voz hiper-realista.</li>
+                                <li><strong>4. Vapi.ai:</strong> Orquestração de agentes de voz de baixa latência.</li>
+                                <li><strong>5. Bland.ai:</strong> Automação telefônica em escala corporativa.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-purple-600 font-bold mt-4 block">Replicar: APIs acopladas via N8N</span>
+                </div>
+
+                <!-- Braço 2: N_TECH (Engenharia & SaaS) -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold text-blue-600 uppercase bg-blue-50 px-2 py-1 rounded">SaaS & Sites</span>
+                        <h3 class="font-bold text-lg text-[#2d3142] mt-3">N_TECH</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">Fábrica de software e estruturação de microsserviços locais.</p>
+                        
+                        <div class="mt-4 space-y-2 border-t pt-3">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase block">5 Referências de Mercado</span>
+                            <ul class="text-xs text-gray-700 space-y-1">
+                                <li><strong>1. Supabase:</strong> Infra de banco PostgreSQL instantânea.</li>
+                                <li><strong>2. Docker Inc:</strong> Virtualização de ambientes locais.</li>
+                                <li><strong>3. Vercel:</strong> Hospedagem e serveless de alta performance.</li>
+                                <li><strong>4. FastAPI Framework:</strong> Construção de APIs velozes.</li>
+                                <li><strong>5. RailwayApp:</strong> Deploy sem fricção de microsserviços.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-blue-600 font-bold mt-4 block">Replicar: Autonomia técnica total</span>
+                </div>
+
+                <!-- Braço 3: NACK (Supply & Recorrência) -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold text-orange-600 uppercase bg-orange-50 px-2 py-1 rounded">B2B / Cadeias</span>
+                        <h3 class="font-bold text-lg text-[#2d3142] mt-3">NACK (Supply)</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">Intermediação contratual de marcas e marcas recorrentes.</p>
+                        
+                        <div class="mt-4 space-y-2 border-t pt-3">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase block">5 Referências de Mercado</span>
+                            <ul class="text-xs text-gray-700 space-y-1">
+                                <li><strong>1. CJ Dropshipping:</strong> Fornecimento e supply em cadeia.</li>
+                                <li><strong>2. Stripe Connect:</strong> Divisão automática de taxas e comissões.</li>
+                                <li><strong>3. Zendrop:</strong> Curadoria de contratos e intermediações.</li>
+                                <li><strong>4. Alibaba Group:</strong> Distribuição atacadista e supply B2B.</li>
+                                <li><strong>5. Shopify Plus:</strong> Infra de e-commerce de alto volume.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-orange-600 font-bold mt-4 block">Replicar: Contratos de intermediação</span>
+                </div>
+
+                <!-- Braço 4: NCS / SEAP (Comercial / Serviços) -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold text-emerald-600 uppercase bg-emerald-50 px-2 py-1 rounded">Comercial / Processos</span>
+                        <h3 class="font-bold text-lg text-[#2d3142] mt-3">NCS / SEAP</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">Gestão e vendas de atendimento de áudio de deliveris (PD).</p>
+                        
+                        <div class="mt-4 space-y-2 border-t pt-3">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase block">5 Referências de Mercado</span>
+                            <ul class="text-xs text-gray-700 space-y-1">
+                                <li><strong>1. Anota AI:</strong> Automação pioneira de pedidos de delivery.</li>
+                                <li><strong>2. ChatFood:</strong> Soluções de pedido direto e QR code.</li>
+                                <li><strong>3. Salesforce CRM:</strong> Estrutura de funil de vendas corporativo.</li>
+                                <li><strong>4. Notion Enterprise:</strong> Organização de onboarding em playbooks.</li>
+                                <li><strong>5. HubSpot Sales:</strong> Gestão de contratos e comissões ativas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-emerald-600 font-bold mt-4 block">Replicar: Atendimento humanizado por voz</span>
+                </div>
+
+                <!-- Braço 5: Natec (Mídias de Entrada) -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold text-pink-600 uppercase bg-pink-50 px-2 py-1 rounded">Ingestão & Mídia</span>
+                        <h3 class="font-bold text-lg text-[#2d3142] mt-3">NATEC</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">Produção de criativos velozes, formatos de duas câmeras e insights.</p>
+                        
+                        <div class="mt-4 space-y-2 border-t pt-3">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase block">5 Referências de Mercado</span>
+                            <ul class="text-xs text-gray-700 space-y-1">
+                                <li><strong>1. GaryVee / VaynerMedia:</strong> Criativos brutos baseados no dia a dia.</li>
+                                <li><strong>2. CapCut Pro:</strong> Edição de vídeo dinâmica e veloz em massa.</li>
+                                <li><strong>3. Loom:</strong> Comunicação corporativa rápida baseada em vídeo.</li>
+                                <li><strong>4. TikTok Creator Studio:</strong> Algoritmos de engajamento de retenção.</li>
+                                <li><strong>5. Restream.io:</strong> Distribuição multicanal de mídia ao vivo.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-pink-600 font-bold mt-4 block">Replicar: Gravações do cotidiano</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: LABORATÓRIO ACADÊMICO & ETL -->
+        <section id="sec-academic" class="hidden-section space-y-8">
+            <!-- Introdução Curricular -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs">
+                <h2 class="text-2xl font-bold mb-3 text-[#2d3142]">Laboratório de Ciência de Dados e Engenharia</h2>
+                <p class="text-gray-600 leading-relaxed text-sm">
+                    Aqui você pode controlar e simular as aplicações das suas disciplinas acadêmicas (Estatística II, Programação Orientada a Objetos, Inteligência Artificial) aplicadas a cenários práticos e reais da sua vida pessoal e comercial.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- A Analogia de Lavar Louça para ETL (Explicado passo a passo) -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs space-y-6">
+                    <div>
+                        <span class="text-xs font-bold text-[#ef8354] uppercase tracking-wider">&#x2699; ANALOGIA COGNITIVA</span>
+                        <h3 class="text-xl font-bold text-[#2d3142] mt-1">ETL: Lavar a Louça com as Meninas/Irmão</h3>
+                        <p class="text-xs text-gray-500 mt-1">Uma representação lógica de como organizar dados em blocos sequenciais para acelerar o processamento e remover a preguiça (latência).</p>
+                    </div>
+
+                    <!-- Pipeline Interativo de Louça -->
+                    <div class="space-y-4">
+                        <!-- Etapa 1 -->
+                        <div class="p-4 bg-blue-50 border border-blue-100 rounded-xl flex items-center gap-4">
+                            <span class="text-2xl">&#x1F9FC;</span>
+                            <div>
+                                <h4 class="font-bold text-xs text-blue-900">Etapa 1: Organizar & Separar (Extração / Extract)</h4>
+                                <p class="text-[10px] text-blue-700 leading-relaxed mt-0.5">Um separa os copos, pratos e talheres da pia da mesma forma que a ONI sys separa o áudio bruto em notebooks de contexto exclusivos para evitar lixo.</p>
+                            </div>
+                        </div>
+
+                        <!-- Etapa 2 -->
+                        <div class="p-4 bg-amber-50 border border-amber-100 rounded-xl flex items-center gap-4">
+                            <span class="text-2xl">&#x1F9BD;</span>
+                            <div>
+                                <h4 class="font-bold text-xs text-amber-900">Etapa 2: Ensaboar & Enxaguar (Transformação / Transform)</h4>
+                                <p class="text-[10px] text-amber-700 leading-relaxed mt-0.5">Outro passa o sabão e remove a gordura dos dados (ruído). Na ONI sys, esta fase isola as "garagens" das tarefas operacionais reais do negócio.</p>
+                            </div>
+                        </div>
+
+                        <!-- Etapa 3 -->
+                        <div class="p-4 bg-emerald-50 border border-emerald-100 rounded-xl flex items-center gap-4">
+                            <span class="text-2xl">&#x1F37D;</span>
+                            <div>
+                                <h4 class="font-bold text-xs text-emerald-900">Etapa 3: Secar & Guardar (Carga / Load)</h4>
+                                <p class="text-[10px] text-emerald-700 leading-relaxed mt-0.5">O último seca e armazena os pratos limpos em seus armários devidos (banco PostgreSQL local Docker ou Supabase), deixando-os prontos para consumo imediato.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel Espelho e TVs de Monitoramento (Hardware N_TECH) -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs space-y-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">&#x1F5A5; HARDWARE & INFRAESTRUTURA</span>
+                        <h3 class="text-xl font-bold text-[#2d3142] mt-1">Configuração do Painel Espelho (TVs 29" / 39")</h3>
+                        <p class="text-xs text-gray-500 mt-1">Instalação física de hardware para monitoramento de rotina das gurias, fotos de painéis e métricas de conversão das vendas do Atendimento PD.</p>
+                    </div>
+
+                    <!-- Interface Simulada das TVs do Living Room -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-gray-900 text-white rounded-xl border-4 border-gray-700 shadow-lg text-center space-y-2">
+                            <span class="text-xs font-bold text-gray-400 block uppercase">TV 39" (Métricas)</span>
+                            <div class="text-xl font-bold text-emerald-400">R$ 56.250</div>
+                            <span class="text-[8px] text-gray-400 block">Comissões Recorrentes NACK</span>
+                        </div>
+                        <div class="p-4 bg-gray-900 text-white rounded-xl border-4 border-gray-700 shadow-lg text-center space-y-2">
+                            <span class="text-xs font-bold text-gray-400 block uppercase">TV 29" (Espelho)</span>
+                            <div class="h-8 bg-gray-800 rounded flex items-center justify-center text-[10px] text-[#ef8354] font-bold animate-pulse">
+                                Rotativo Ativo...
+                            </div>
+                            <span class="text-[8px] text-gray-400 block">Exibição de Fotos das Gurias</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 text-xs">
+                        <strong>🔌 Conexão de Rede Local:</strong> A CPU fica posicionada acima do roupeiro e o sinal é emitido via cabo direto ao modem, mitigando qualquer latência de conexão sem fio (eliminando a necessidade de adaptadores USB Wi-Fi ruidosos).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#2d3142] text-white py-8 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-2 text-xs">
+            <p class="font-bold text-[#ef8354]">ONI sys // Ecossistema Integrado de Serviços H_NTC</p>
+            <p class="opacity-40">&copy; 2026 H_NTC Corporation. Modelagem de Inteligência Conversacional Aplicada.</p>
+        </div>
+    </footer>
+
+    <!-- Logic & Charting scripts -->
+    <script>
+        // Dados Estruturados dos 5 Áudios Recentes do Usuário
+        const userAudios = {
+            1: {
+                title: "Painel Espelho & TVs Disponíveis",
+                tag: "SaaS / Hardware",
+                comite: "N_TECH",
+                transcription: "Uso da TV de 39 e 29 polegadas como painel espelho na sala, rodando na CPU posicionada acima do roupeiro. Conectada diretamente no modem via cabo para evitar adaptadores ruidosos de Wi-Fi, mostrando fotos rotativas das gurias e painel de compras em tempo real.",
+                code: "class TVControl:\n    def __init__(self, tv_id, size):\n        self.tv_id = tv_id\n        self.size = size\n        self.status = 'Mirroring'\n        self.source = 'CPU_Local_Cabled'",
+                academic: "<strong>Sistemas de Redes e Hardware:</strong> Configuração de sockets locais para emissão de dados entre a CPU local e as Smart TVs via protocolo UDP/TCP local, eliminando perdas de dados por interferência.",
+                garages: "Organizar a fiação da CPU acima do roupeiro e fixar o suporte de hardware na parede."
+            },
+            2: {
+                title: "Analogia de Lavar Louça para ETL",
+                tag: "Pesquisa / Embasamento",
+                comite: "SEAP",
+                transcription: "Analogia prática de como realizar a limpeza de dados e organization estrutural do negócio simulando o ato de lavar a louça em família com as gurias ou o irmão. Um separa e organiza copos e pratos (extração), o outro ensaboa e enxágua (transformação de ruído) e o outro seca e guarda (carga final do ativo).",
+                code: "class LoucaETL:\n    def clean_data(self, data_suja):\n        pratos = [d for d in data_suja if d.tipo == 'Prato']\n        return pratos",
+                academic: "<strong>Engenharia de Dados (ETL):</strong> Pipeline conceitual clássico de processamento distribuído (Data Pipelines). Mostra o funcionamento lógico e assíncrono de etapas de ingestão, eliminação de outliers (sujeira) e persistência de dados em banco NoSQL.",
+                garages: "Lavar as panelas pesadas acumuladas do almoço na pia física."
+            },
+            3: {
+                title: "Catálogo de Atendimento Delivery PD",
+                tag: "SaaS / Software",
+                comite: "NCS / N_TECH",
+                transcription: "Criação de planos de serviços comerciais unificados (com comissões de venda acopladas), saindo da CLT tradicional para oferecer planos sob medida. O sistema 'PD' automatiza o atendimento por áudio de delivery de forma humanizada, qualificando o lead de venda com CTA em voz e oferecendo suporte a upgrades de serviço de forma flexível.",
+                code: "class DeliveryAgent:\n    def process_order(self, audio):\n        text = whisper_api(audio)\n        if 'calabresa' in text:\n            return 'Confirmada Meia Calabresa. Pix de sempre?'",
+                academic: "<strong>Modelos Preditivos e Vendas:</strong> Processamento de intenção de compra via Inteligência Artificial. Se a probabilidade de acerto for maior que 90%, o robô prossegue para o checkout (CTA), caso contrário, faz uma validação por áudio.",
+                garages: "Limpar áudios e arquivos temporários do celular para liberar armazenamento local."
+            },
+            4: {
+                title: "Notebooks LLM & 5 Referências",
+                tag: "Pesquisa / Embasamento",
+                comite: "HUB NTC",
+                transcription: "Para evitar redundância de dados que são materializados no ecossistema e que confundem as inteligências artificiais na hora de separar o que é o Hub e o que é a empresa, o ideal é separar cada corporação em notebooks de contexto exclusivos de LLM. Buscar 5 referências bem-sucedidas com catálogos, metodologias e serviços para cada um dos braços operacionais.",
+                code: "class ContextManager:\n    def __init__(self):\n        self.notebooks = {\n            'ONI': Notebook('ONI'),\n            'NACK': Notebook('NACK')\n        }",
+                academic: "<strong>Programação Orientada a Objetos (POO):</strong> Princípio do encapsulamento e responsabilidade única. Isolamento de escopo de bancos de vetores de dados de IA para evitar contaminação de contexto e otimizar tempo de inferência.",
+                garages: "Excluir arquivos e rascunhos em TXT redundantes espalhados nas pastas do drive."
+            },
+            5: {
+                title: "Treinamento de IA por Áudio WA",
+                tag: "Curso / Acadêmico",
+                comite: "ONI sys",
+                transcription: "Utilizar a nossa própria base histórica de interações de áudio do WhatsApp (onde realizei dezenas de atendimentos reais) para treinar uma inteligência artificial que aprenda a se portar, responder de forma humanizada e automatizar interações complexas de e-commerce sem intervenção humana frequente.",
+                code: "class WhisperTrainer:\n    def train_model(self, dataset):\n        for audio in dataset:\n            self.whisper_model.fit(audio.audio_features, audio.label)",
+                academic: "<strong>Machine Learning & IA:</strong> Treinamento supervisionado com dados qualitativos de voz. Mineração de textos de conversação histórica para transfer learning de modelos de atendimento de voz persuasiva.",
+                garages: "Exportar as conversas e mídias brutas do celular para a nuvem."
+            }
+        };
+
+        // Inventário de Ativos para o Gráfico
+        let assetsChartInst = null;
+        let selectedAudioId = null;
+
+        // Alternar de Abas
+        function switchTab(tabId) {
+            document.querySelectorAll('.hidden-section, #sec-parser').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`sec-${tabId}`).style.display = 'block';
+            document.getElementById(`btn-${tabId}`).classList.add('active');
+
+            if (assetsChartInst) assetsChartInst.resize();
+        }
+
+        // Selecionar Áudio do Banco de Notas
+        function selectAudio(id) {
+            selectedAudioId = id;
+            document.querySelectorAll('.audio-card').forEach(card => card.classList.remove('active-audio'));
+            document.getElementById(`audio-card-${id}`).classList.add('active-audio');
+
+            const item = userAudios[id];
+            document.getElementById('lbl-process-status').innerText = `Carregado: ${item.title}`;
+
+            // Resetar Pipeline de Execução Visual
+            document.querySelectorAll('#pipeline-bar div').forEach(el => {
+                el.className = 'p-1 rounded bg-gray-100 text-gray-400';
+            });
+        }
+
+        // Simular o Processador da ONI sys
+        function runOniParser() {
+            if (!selectedAudioId) {
+                alert("Por favor, selecione um áudio da lista à esquerda antes de iniciar o parser!");
+                return;
+            }
+
+            const item = userAudios[selectedAudioId];
+            const steps = ['step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-6', 'step-7', 'step-8'];
+            let stepIndex = 0;
+
+            document.getElementById('btn-process').disabled = true;
+            document.getElementById('btn-process').innerText = "Processando...";
+            document.getElementById('lbl-process-status').innerText = "ONI sys analisando mídias...";
+
+            const timer = setInterval(() => {
+                if (stepIndex < steps.length) {
+                    const stepEl = document.getElementById(steps[stepIndex]);
+                    stepEl.className = 'p-1 rounded bg-[#ef8354] text-white animate-pulse';
+                    stepIndex++;
+                } else {
+                    clearInterval(timer);
+                    document.getElementById('btn-process').disabled = false;
+                    document.getElementById('btn-process').innerText = "Processar com ONI sys";
+                    document.getElementById('lbl-process-status').innerText = "PROCESSED";
+
+                    // Remover animações de pulsação
+                    document.querySelectorAll('#pipeline-bar div').forEach(el => {
+                        el.classList.remove('animate-pulse');
+                    });
+
+                    // Exibir informações formatadas e filtradas
+                    document.getElementById('lbl-title').innerText = item.title;
+                    document.getElementById('lbl-tag').innerText = item.tag;
+                    document.getElementById('lbl-transcription').innerText = `"${item.transcription}"`;
+                    document.getElementById('lbl-code-desc').innerHTML = `<pre class="bg-gray-900 text-green-400 p-2 rounded text-[9px] overflow-x-auto">${item.code}</pre>`;
+                    document.getElementById('lbl-academic').innerHTML = item.academic;
+                    document.getElementById('lbl-garages').innerText = item.garages;
+                }
+            }, 200);
+        }
+
+        // Inicialização Geral do Aplicativo
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('parser');
+
+            // Renderizar Gráfico de Pizza de Ativos de forma segura
+            const canvas = document.getElementById('assetsChart');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                assetsChartInst = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['SaaS / Software', 'Mídia / Vídeo', 'Curso / Acadêmico', 'Serviço Corporativo', 'Pesquisa / Embasamento'],
+                        datasets: [{
+                            data: [1, 1, 1, 1, 2],
+                            backgroundColor: ['#3b82f6', '#ec4899', '#10b981', '#f59e0b', '#8b5cf6'],
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        cutout: '70%'
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

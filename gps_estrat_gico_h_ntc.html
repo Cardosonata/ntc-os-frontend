@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS Estratégico // H_NTC Ecossistema</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { 
+            background-color: #fcfbf9; 
+            color: #2d3142; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 250px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 250px; 
+        }
+        .sector-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sector-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .active-sector-card {
+            border-color: #ef8354 !important;
+            background-color: #fcfbf9 !important;
+            box-shadow: 0 0 0 2px rgba(239, 131, 84, 0.2);
+        }
+        .connector-line {
+            background-color: #bfc0c0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Chosen Palette: Warm Neutrals & Terracotta (Base: #fcfbf9, Main Text: #2d3142, Accent: #ef8354, Statuses: #10b981 (Green), #f59e0b (Yellow), #f97316 (Orange)) -->
+    <!-- Application Structure Plan: Um painel interativo de comando unificado dividindo o ecossistema H_NTC. No topo, uma barra de status global indica o percentual de prontidão estratégica (calculado com base na quantidade de POPs, PDCAs e PRs elaborados). No centro, um fluxograma conceitual 100% construído em HTML/CSS conecta os setores. Ao clicar em qualquer setor do mapa, um painel dinâmico inferior se adapta para listar os Cargos, as Skills requisitadas, a Stack de Softwares recomendada e o GPS Operacional específico, facilitando a visualização exata das tarefas para a próxima semana. -->
+    <!-- Visualization & Content Choices:
+         - Gráfico de Rosca (Chart.js): Exibe a taxa geral de conclusão estratégica (Verde vs Amarelo vs Laranja). Justificação: Ideal para visualização imediata de progresso de projetos.
+         - Fluxograma / Organograma Estruturado (CSS Flex & Grid): Representa as ramificações de Natec, Hub Ntc, NCS, SEAP e NACK de forma fluida sem depender de SVG/Mermaid.
+         - Lista Dinâmica e Filtro de Tarefas: Permite visualizar instantaneamente quais documentos estruturais (POP/PDCA/PR) demandam ação prioritária antes do início tático. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Principal -->
+    <header class="bg-white border-b border-gray-100 py-6 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#ef8354] bg-[#ef8354]/10 px-3 py-1 rounded-full">GPS OPERACIONAL H_NTC</span>
+                <h1 class="text-3xl font-bold tracking-tight text-[#2d3142] mt-2">Mapeamento Tático & Organograma</h1>
+                <p class="text-sm text-gray-500 mt-1">Status de desenvolvimento de POPs, PDCAs e PRs para o início da operação.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="text-right">
+                    <span class="text-xs text-gray-400 block font-semibold uppercase">Transição de Fase</span>
+                    <span class="text-sm font-bold text-[#ef8354]">Estratégico &#x2794; Tático/Operacional</span>
+                </div>
+                <span class="text-3xl text-[#ef8354] font-bold">&#x1F570;</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Área Principal de Controle -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-8">
+
+        <!-- Seção 1: Status Global e Métricas -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Card de Visão Geral do Progresso -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-[#2d3142] mb-1">Status do Blueprint Estratégico</h2>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                        Percentual de prontidão dos manuais reguladores da empresa (POPs, Ciclos PDCA e Procedimentos de Rotina) para início tático imediato na próxima semana.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
+                            <span>Prontidão de Implementação</span>
+                            <span class="text-emerald-500" id="readiness-pct">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+                            <div id="readiness-bar" class="bg-emerald-500 h-3 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
+                        <div class="p-2 bg-emerald-50 rounded-lg text-emerald-700 border border-emerald-100">
+                            <span class="block text-lg" id="cnt-green">0</span> Elaborados
+                        </div>
+                        <div class="p-2 bg-amber-50 rounded-lg text-amber-700 border border-amber-100">
+                            <span class="block text-lg" id="cnt-yellow">0</span> Parciais
+                        </div>
+                        <div class="p-2 bg-orange-50 rounded-lg text-orange-700 border border-orange-100">
+                            <span class="block text-lg" id="cnt-orange">0</span> Ausentes
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico de Rosca Chart.js -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-xs flex flex-col items-center justify-center">
+                <h3 class="text-sm font-bold text-[#2d3142] mb-4">Distribuição de Documentos (GPS)</h3>
+                <div class="chart-container">
+                    <canvas id="statusDoughnut"></canvas>
+                </div>
+            </div>
+
+            <!-- Card de Contextualização do Modelo -->
+            <div class="bg-[#2d3142] text-white p-6 rounded-2xl shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2 text-[#ef8354] mb-2">
+                        <span class="text-xl">&#x1F4D6;</span>
+                        <h3 class="font-bold text-sm uppercase tracking-wider">Como ler este GPS</h3>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed space-y-2">
+                        <span>A transição para a operação exige que cada sub-ramo tenha uma estrutura técnica clara (Cargos, Skills, Stack).</span><br><br>
+                        <span>🟢 <strong>Verde:</strong> Documento finalizado e estruturado.<br></span>
+                        <span>🟡 <strong>Amarelo:</strong> Conceito construído, precisa de refinamento local.<br></span>
+                        <span>🟠 <strong>Laranja:</strong> Lacuna de prioridade máxima a ser construída.</span>
+                    </p>
+                </div>
+                <div class="border-t border-gray-600 pt-3 text-[10px] text-gray-400">
+                    O ecossistema preza pela descentralização técnica e autonomia de execução.
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: Organograma & Fluxograma de Conexões (Interativo) -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-gray-100 shadow-xs space-y-6">
+            <div class="text-center max-w-xl mx-auto">
+                <h2 class="text-2xl font-bold text-[#2d3142]">Mapeamento de Fluxo do Ecossistema</h2>
+                <p class="text-xs text-gray-500 mt-1">Selecione uma das caixas do organograma para auditar os cargos, a stack tecnológica e o plano de ação operacional do braço correspondente.</p>
+            </div>
+
+            <!-- Diagrama Organizacional em HTML/CSS Puro (Sem SVG ou Mermaid) -->
+            <div class="flex flex-col items-center py-6 space-y-6">
+                
+                <!-- Raiz: Hub Central H_NTC -->
+                <div class="relative flex flex-col items-center">
+                    <div class="bg-[#2d3142] text-white p-4 rounded-xl border-2 border-[#bfc0c0] shadow-sm text-center max-w-xs cursor-pointer select-none" onclick="selectSector('hub_ntc')">
+                        <span class="text-xs font-bold uppercase text-[#ef8354] tracking-widest">&#x2699; CORE</span>
+                        <h4 class="font-bold text-md mt-1">HUB NTC</h4>
+                        <p class="text-[10px] text-gray-400 mt-1">Orquestração, Ciência de Dados Cognitivos & Inteligência OnI</p>
+                    </div>
+                </div>
+
+                <!-- Linha Conectora Vertical 1 -->
+                <div class="w-0.5 h-6 connector-line"></div>
+
+                <!-- Ramificação de Entrada e Distribuição -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 w-full relative">
+                    
+                    <!-- Linha Conectora Horizontal Horizontal para Grid (simulada por bordas superiores em telas maiores) -->
+                    <div class="hidden md:block absolute top-0 left-[12.5%] right-[12.5%] h-0.5 connector-line"></div>
+
+                    <!-- Segmento 1: Natec -->
+                    <div class="flex flex-col items-center pt-4 md:pt-0">
+                        <div class="hidden md:block w-0.5 h-4 connector-line absolute top-0"></div>
+                        <div id="card-natec" class="sector-card w-full bg-[#fcfbf9] border border-gray-200 p-4 rounded-xl text-center cursor-pointer select-none" onclick="selectSector('natec')">
+                            <span class="text-[10px] font-bold text-[#ef8354] uppercase tracking-wider">&#x1F4E1; Entrada de Dados</span>
+                            <h5 class="font-bold text-sm text-[#2d3142] mt-1">NATEC</h5>
+                            <p class="text-[9px] text-gray-500 mt-1">Mídias, Captação Bruta, Campanhas & Conexão de Canais</p>
+                        </div>
+                    </div>
+
+                    <!-- Segmento 2: NCS -->
+                    <div class="flex flex-col items-center pt-4 md:pt-0">
+                        <div class="hidden md:block w-0.5 h-4 connector-line absolute top-0"></div>
+                        <div id="card-ncs" class="sector-card w-full bg-[#fcfbf9] border border-gray-200 p-4 rounded-xl text-center cursor-pointer select-none" onclick="selectSector('ncs')">
+                            <span class="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">&#x1F4BC; Comercial</span>
+                            <h5 class="font-bold text-sm text-[#2d3142] mt-1">COMITÊ NCS</h5>
+                            <p class="text-[9px] text-gray-500 mt-1">Gestão de Ofertas, Conversão, Atendimento "PD" & Vendas</p>
+                        </div>
+                    </div>
+
+                    <!-- Segmento 3: SEAP -->
+                    <div class="flex flex-col items-center pt-4 md:pt-0">
+                        <div class="hidden md:block w-0.5 h-4 connector-line absolute top-0"></div>
+                        <div id="card-seap" class="sector-card w-full bg-[#fcfbf9] border border-gray-200 p-4 rounded-xl text-center cursor-pointer select-none" onclick="selectSector('seap')">
+                            <span class="text-[10px] font-bold text-blue-500 uppercase tracking-wider">&#x1F4C8; Estratégia</span>
+                            <h5 class="font-bold text-sm text-[#2d3142] mt-1">COMITÊ SEAP</h5>
+                            <p class="text-[9px] text-gray-500 mt-1">Alinhamento, Gestão Acadêmica & Otimização de Processos</p>
+                        </div>
+                    </div>
+
+                    <!-- Segmento 4: NACK -->
+                    <div class="flex flex-col items-center pt-4 md:pt-0">
+                        <div class="hidden md:block w-0.5 h-4 connector-line absolute top-0"></div>
+                        <div id="card-nack" class="sector-card w-full bg-[#fcfbf9] border border-gray-200 p-4 rounded-xl text-center cursor-pointer select-none" onclick="selectSector('nack')">
+                            <span class="text-[10px] font-bold text-purple-500 uppercase tracking-wider">&#x1F4E2; Mídias & Tráfego</span>
+                            <h5 class="font-bold text-sm text-[#2d3142] mt-1">COMITÊ NACK</h5>
+                            <p class="text-[9px] text-gray-500 mt-1">Produção Criativa, Tráfego Pago, Métricas & Performance</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: Painel de Informações Dinâmicas do Setor Selecionado -->
+        <section id="sector-details" class="bg-white p-6 sm:p-8 rounded-2xl border border-gray-100 shadow-xs space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-gray-100 pb-4 gap-4">
+                <div>
+                    <h3 class="text-xl font-bold text-[#2d3142]" id="detail-title">Carregando detalhes...</h3>
+                    <p class="text-xs text-gray-500 mt-1" id="detail-desc">Escolha um braço para obter a análise detalhada.</p>
+                </div>
+                <div class="px-3 py-1 bg-gray-100 rounded-full text-xs font-bold text-gray-600" id="detail-badge">
+                    NATEC
+                </div>
+            </div>
+
+            <!-- Dados Estruturais das Funções -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Cargos e Papéis -->
+                <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+                    <div class="flex items-center gap-2 mb-3 text-[#2d3142]">
+                        <span class="text-lg">&#x1F464;</span>
+                        <h4 class="font-bold text-sm">Cargos & Estrutura de Equipe</h4>
+                    </div>
+                    <ul class="space-y-2 text-xs" id="detail-roles">
+                        <!-- Carregado via JS -->
+                    </ul>
+                </div>
+
+                <!-- Competências Requisitadas (Skills) -->
+                <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+                    <div class="flex items-center gap-2 mb-3 text-[#2d3142]">
+                        <span class="text-lg">&#x1F393;</span>
+                        <h4 class="font-bold text-sm">Competências Necessárias (Skills)</h4>
+                    </div>
+                    <ul class="space-y-2 text-xs" id="detail-skills">
+                        <!-- Carregado via JS -->
+                    </ul>
+                </div>
+
+                <!-- Stack Tecnológica / Ferramentas -->
+                <div class="bg-gray-50 p-5 rounded-xl border border-gray-100">
+                    <div class="flex items-center gap-2 mb-3 text-[#2d3142]">
+                        <span class="text-lg">&#x1F4BB;</span>
+                        <h4 class="font-bold text-sm">Stack Tecnológica (Sistemas)</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="detail-stack">
+                        <!-- Carregado via JS -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- GPS Operacional (POP, PDCA, PR) -->
+            <div class="space-y-4">
+                <h4 class="font-bold text-sm text-[#2d3142] border-b pb-2 flex items-center gap-2">
+                    <span>&#x1F4DD;</span> GPS de Atividades Estratégicas (POP, PDCA, PR)
+                </h4>
+                <p class="text-xs text-gray-500">Mapeamento dinâmico dos documentos do setor e o seu status operacional para a entrega da próxima semana.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="detail-gps-list">
+                    <!-- Carregado via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Planejador de Atividades Táticas (Próxima Semana) -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-gray-100 shadow-xs space-y-6">
+            <h3 class="text-xl font-bold text-[#2d3142] flex items-center gap-2">
+                <span>&#x2705;</span> Planejador Tático: Atividades de Transição
+            </h3>
+            <p class="text-xs text-gray-500">Marque as tarefas resolvidas à medida que for construindo os POPs e refinando os processos do Hub Ntc.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Checklists de Prioridades -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-orange-500">&#x26A0; Prioridades Máximas (Laranja/Ausentes)</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-3 p-3 bg-orange-50 rounded-lg border border-orange-100 text-xs text-orange-950 cursor-pointer hover:bg-orange-100/50 transition">
+                            <input type="checkbox" class="mt-0.5 rounded text-orange-600 focus:ring-orange-500">
+                            <div>
+                                <span class="font-bold">[NCS] Scripts de Voz "PD"</span>
+                                <span class="block text-[10px] text-orange-800">Elaborar matriz de respostas qualificadas e gatilhos de fechamento (CTA) em áudio para os atendimentos de deliveris por áudio.</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 bg-orange-50 rounded-lg border border-orange-100 text-xs text-orange-950 cursor-pointer hover:bg-orange-100/50 transition">
+                            <input type="checkbox" class="mt-0.5 rounded text-orange-600 focus:ring-orange-500">
+                            <div>
+                                <span class="font-bold">[NACK] Amostragem e Controle Estatístico</span>
+                                <span class="block text-[10px] text-orange-800">Definir o cálculo para tamanho de amostras ($n$) com confiança de 95% para testar a taxa de conversão dos formatos de criativos.</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-amber-500">&#x1F4AC; Refinamento Tático (Amarelo/Parciais)</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-start gap-3 p-3 bg-amber-50 rounded-lg border border-amber-100 text-xs text-amber-950 cursor-pointer hover:bg-amber-100/50 transition">
+                            <input type="checkbox" class="mt-0.5 rounded text-amber-600 focus:ring-amber-500">
+                            <div>
+                                <span class="font-bold">[Hub NTC] Workflow de Ingestão</span>
+                                <span class="block text-[10px] text-amber-800">Conectar o webhook de recebimento de áudio (WhatsApp) no N8N e realizar os primeiros testes de envio e parser para o Notion.</span>
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 bg-amber-50 rounded-lg border border-amber-100 text-xs text-amber-950 cursor-pointer hover:bg-amber-100/50 transition">
+                            <input type="checkbox" class="mt-0.5 rounded text-amber-600 focus:ring-amber-500">
+                            <div>
+                                <span class="font-bold">[NACK] Scripts de Criativos de 2 Câmeras</span>
+                                <span class="block text-[10px] text-amber-800">Padronizar os roteiros técnicos para o "Formato X" de gravação em campo (câmera frontal e ambiente).</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#2d3142] text-white py-8 mt-12 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-2 text-xs">
+            <p class="font-bold text-[#ef8354]">H_NTC Ecosystem // Engenharia Operacional & Autonomia</p>
+            <p class="opacity-40">&copy; 2026 H_NTC Ecossistema. Documento interativo integrado de gestão.</p>
+        </div>
+    </footer>
+
+    <!-- Script de Gestão de Dados e Atualizações dos Gráficos -->
+    <script>
+        // Dados Estruturais Completos dos Setores do Ecossistema H_NTC
+        const sectorsData = {
+            hub_ntc: {
+                title: "HUB NTC (Orquestração Central)",
+                desc: "O núcleo do ecossistema. Executa ciência de dados, transcrição automatizada via ONI e distribuição de inteligência comercial e estratégica para os demais braços.",
+                badge: "Core",
+                roles: [
+                    "<strong>Cientista de Dados Cognitivos:</strong> Mapeia insights, analisa sentimentos e traduz ideias em matrizes lógicas.",
+                    "<strong>Arquiteto de IA/LLMs:</strong> Desenha os prompts de sistema, integra APIs (Whisper/TTS) e garante conformidade preditiva."
+                ],
+                skills: [
+                    "Conhecimento de POO (Python avançado)",
+                    "Orquestração de LLMs e Engenharia de Prompt",
+                    "Estatística Exploratória (Estimação, Amostragem e Probabilidade)"
+                ],
+                stack: ["Python", "N8N", "Whisper", "Supabase", "Notion API", "Chart.js"],
+                gps: [
+                    { type: "POP", name: "Ingestão Cognitiva H_NTC", desc: "Processo de captura bruta de insights por voz.", status: "green", statusText: "Elaborado" },
+                    { type: "PDCA", name: "Refinamento do Prompts de Ingestão", desc: "Ajuste contínuo das respostas base do Hub Ntc.", status: "yellow", statusText: "Parcial" },
+                    { type: "PR", name: "Mapeamento e Engenharia de Dados", desc: "Conversão sistemática de insights brutos em JSON.", status: "green", statusText: "Elaborado" }
+                ]
+            },
+            natec: {
+                title: "NATEC (Entrada & Conexão)",
+                desc: "A ponta de captação e canal de mídia. Coleta materiais de rotina, vídeos caóticos, opiniões e serve de canal de distribuição direto com os consumidores.",
+                badge: "Ingestão",
+                roles: [
+                    "<strong>Cinector de Mídias:</strong> Realiza as gravações brutas do cotidiano (Formato X) e gera inputs de áudio constantes no ecossistema.",
+                    "<strong>Analista de Ingestão de Canais:</strong> Configura e valida as interações nos canais públicos de contato e tráfego."
+                ],
+                skills: [
+                    "Gravação Dinâmica de Vídeo (Câmera Dupla)",
+                    "Comunicação Humana Descontraída (Narrativa)",
+                    "Gatilhos de Engajamento para Plataformas de Vídeo Curto"
+                ],
+                stack: ["Capcut", "Notion Mobile", "Gravadores de Voz", "Canais WA/Telegram"],
+                gps: [
+                    { type: "POP", name: "Playbook H_NTC e Ingestão de Notas", desc: "Estrutura simplificada de notas no bloco de notas para envio rápido.", status: "green", statusText: "Elaborado" },
+                    { type: "PR", name: "Rotina de Registro Diário de Insights", desc: "Sincronização diária dos áudios brutos da praça/ônibus para o Hub.", status: "green", statusText: "Elaborado" },
+                    { type: "PDCA", name: "Validação de Qualidade de Captação", desc: "Ajuste de microfones e eliminação de ruídos externos de ônibus.", status: "yellow", statusText: "Parcial" }
+                ]
+            },
+            ncs: {
+                title: "COMITÊ NCS (Comercial / Vendas)",
+                desc: "O braço comercial focado em ofertas ativas, negociação rápida e conversão de negócios, com foco principal na entrega do produto 'PD' (Delivery por Áudio).",
+                badge: "Vendas",
+                roles: [
+                    "<strong>Gestor de Atendimento Conversacional:</strong> Treina e calibra o bot 'PD' e atende leads complexos por áudio/voz.",
+                    "<strong>Estruturador de Ofertas:</strong> Cria os planos de aplicação, precificação e formatos comerciais dos produtos do ecossistema."
+                ],
+                skills: [
+                    "Persuasão e Copywriting de Áudio",
+                    "Contorno de Objeções de Clientes",
+                    "Configuração Básica de API de Vendas (Stripe/Pix)"
+                ],
+                stack: ["API WhatsApp Cloud", "Playbook Comercial", "Supabase CRM"],
+                gps: [
+                    { type: "POP", name: "Fechamento Conversacional PD", desc: "Roteiro padronizado para as respostas automatizadas em áudio.", status: "orange", statusText: "Não Elaborado" },
+                    { type: "PR", name: "Acompanhamento de Funil de Vendas", desc: "Verificar leads que abandonaram o carrinho de áudio.", status: "orange", statusText: "Não Elaborado" },
+                    { type: "PDCA", name: "Calibração de CTAs Comerciais", desc: "Testar gatilhos de urgência vs. gatilhos de benefícios adicionais.", status: "yellow", statusText: "Parcial" }
+                ]
+            },
+            seap: {
+                title: "COMITÊ SEAP (Estratégia & Aplicação)",
+                desc: "Responsável pelo alinhamento estratégico das ideias inovadoras, gestão acadêmica integrada e otimização dos fluxos operacionais, reduzindo a fricção e retrabalho.",
+                badge: "Estratégia",
+                roles: [
+                    "<strong>Analista de Otimização Organizacional:</strong> Desenha novos playbooks de onboarding e processos de autonomia tática.",
+                    "<strong>Gestor Acadêmico H_NTC:</strong> Conecta a grade curricular de Estatística II e POO para servir de alicerce técnico aos produtos."
+                ],
+                skills: [
+                    "Modelagem de Processos Organizacionais (Notion)",
+                    "Cálculos de ROI e Prejuízos por Fricção",
+                    "Planejamento de Cronograma Ágil (Milestones)"
+                ],
+                stack: ["Notion Enterprise", "Mapeadores Organizacionais", "Sheets"],
+                gps: [
+                    { type: "POP", name: "Onboarding Autônomo H_NTC", desc: "Playbook para integração de novos membros em até 6 horas.", status: "green", statusText: "Elaborado" },
+                    { type: "PDCA", name: "Análise de Fricção de Equipe", desc: "Verificar e reduzir as paradas do time de TI para liberar acessos.", status: "yellow", statusText: "Parcial" },
+                    { type: "PR", name: "Rotina de Auditoria de Processos", desc: "Análise quinzenal de tarefas pendentes e gargalos no fluxo.", status: "green", statusText: "Elaborado" }
+                ]
+            },
+            nack: {
+                title: "COMITÊ NACK (Mídias & Tráfego)",
+                desc: "Responsável pela conversão e crescimento das audiências, administrando os formatos inovadores de criativos e calibrando o orçamento de tráfego pago baseado em dados de conversão estatísticos.",
+                badge: "Tráfego",
+                roles: [
+                    "<strong>Gestor de Performance de Campanhas:</strong> Monitora KPIs, taxas de cliques (CTR) e custo por aquisição de lead.",
+                    "<strong>Editor e Roteirista de Performance:</strong> Transforma os insights da Natec em anúncios dinâmicos de alta retenção."
+                ],
+                skills: [
+                    "Edição Rápida Baseada em Retenção",
+                    "Estatística de Testes A/B (Amostragem de Criativos)",
+                    "Gestão de Tráfego Pago (Meta Ads / TikTok Ads)"
+                ],
+                stack: ["Meta Ads Manager", "TikTok Business", "Google Analytics", "Notion Database"],
+                gps: [
+                    { type: "POP", name: "Roteiro Técnico Formato X", desc: "Produção padronizada de vídeos em formato de câmera dupla.", status: "yellow", statusText: "Parcial" },
+                    { type: "PDCA", name: "Teste de Hipótese de Criativos", desc: "Verificar estatisticamente se o Criativo A converte mais que o Criativo B.", status: "orange", statusText: "Não Elaborado" },
+                    { type: "PR", name: "Acompanhamento de Orçamento Diário", desc: "Rotina de calibração de verbas para evitar queima de caixa desnecessária.", status: "green", statusText: "Elaborado" }
+                ]
+            }
+        };
+
+        let doughnutChartInst = null;
+
+        // Função para calcular métricas globais baseando-se no objeto JSON
+        function calculateGlobalMetrics() {
+            let greenCount = 0;
+            let yellowCount = 0;
+            let orangeCount = 0;
+
+            Object.values(sectorsData).forEach(sector => {
+                sector.gps.forEach(item => {
+                    if (item.status === 'green') greenCount++;
+                    if (item.status === 'yellow') yellowCount++;
+                    if (item.status === 'orange') orangeCount++;
+                });
+            });
+
+            const total = greenCount + yellowCount + orangeCount;
+            // Cálculo ponderado: Verde = 100%, Amarelo = 50%, Laranja = 0%
+            const readinessPct = total > 0 ? (((greenCount * 1 + yellowCount * 0.5) / total) * 100) : 0;
+
+            document.getElementById('cnt-green').innerText = greenCount;
+            document.getElementById('cnt-yellow').innerText = yellowCount;
+            document.getElementById('cnt-orange').innerText = orangeCount;
+            document.getElementById('readiness-pct').innerText = `${readinessPct.toFixed(0)}%`;
+            document.getElementById('readiness-bar').style.width = `${readinessPct.toFixed(0)}%`;
+
+            return [greenCount, yellowCount, orangeCount];
+        }
+
+        // Função para gerenciar a renderização do gráfico de rosca
+        function renderChart() {
+            const dataCounts = calculateGlobalMetrics();
+            const ctx = document.getElementById('statusDoughnut').getContext('2d');
+
+            if (doughnutChartInst) {
+                doughnutChartInst.destroy();
+            }
+
+            doughnutChartInst = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Elaborado (POP/PDCA/PR)', 'Parcialmente Elaborado', 'Não Elaborado'],
+                    datasets: [{
+                        data: dataCounts,
+                        backgroundColor: ['#10b981', '#f59e0b', '#f97316'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        // Função para selecionar um setor e exibir detalhes no painel dinâmico
+        function selectSector(sectorKey) {
+            // Remover estilos ativos anteriores
+            document.querySelectorAll('.sector-card').forEach(card => {
+                card.classList.remove('active-sector-card');
+            });
+
+            // Adicionar destaque na caixa selecionada
+            const activeCard = document.getElementById(`card-${sectorKey}`);
+            if (activeCard) {
+                activeCard.classList.add('active-sector-card');
+            }
+
+            const data = sectorsData[sectorKey];
+            if (!data) return;
+
+            // Atualização dos textos básicos
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-desc').innerText = data.desc;
+            document.getElementById('detail-badge').innerText = data.badge;
+
+            // Renderizar cargos
+            const rolesList = document.getElementById('detail-roles');
+            rolesList.innerHTML = '';
+            data.roles.forEach(role => {
+                const li = document.createElement('li');
+                li.className = 'border-b border-gray-100 pb-2 last:border-b-0 text-gray-700';
+                li.innerHTML = role;
+                rolesList.appendChild(li);
+            });
+
+            // Renderizar competências (skills)
+            const skillsList = document.getElementById('detail-skills');
+            skillsList.innerHTML = '';
+            data.skills.forEach(skill => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center gap-2 text-gray-700';
+                li.innerHTML = `<span class="text-emerald-500 font-bold">&#x2714;</span> ${skill}`;
+                skillsList.appendChild(li);
+            });
+
+            // Renderizar Stack Tecnológica
+            const stackContainer = document.getElementById('detail-stack');
+            stackContainer.innerHTML = '';
+            data.stack.forEach(tool => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 bg-gray-200/60 text-gray-800 text-xs font-bold rounded-lg border border-gray-300/30';
+                span.innerText = tool;
+                stackContainer.appendChild(span);
+            });
+
+            // Renderizar lista do GPS (POP, PDCA, PR)
+            const gpsContainer = document.getElementById('detail-gps-list');
+            gpsContainer.innerHTML = '';
+            data.gps.forEach(doc => {
+                let colorClass = 'border-l-emerald-500 bg-emerald-50 text-emerald-950 border-emerald-100';
+                let badgeColor = 'bg-emerald-500 text-white';
+                if (doc.status === 'yellow') {
+                    colorClass = 'border-l-amber-500 bg-amber-50 text-amber-950 border-amber-100';
+                    badgeColor = 'bg-amber-500 text-white';
+                } else if (doc.status === 'orange') {
+                    colorClass = 'border-l-orange-500 bg-orange-50 text-orange-950 border-orange-100';
+                    badgeColor = 'bg-orange-500 text-white';
+                }
+
+                const docCard = document.createElement('div');
+                docCard.className = `p-4 rounded-xl border border-l-4 ${colorClass} shadow-2xs flex flex-col justify-between`;
+                docCard.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider opacity-75">${doc.type}</span>
+                            <span class="text-[9px] px-2 py-0.5 rounded-full font-bold ${badgeColor}">${doc.statusText}</span>
+                        </div>
+                        <h5 class="font-bold text-xs">${doc.name}</h5>
+                        <p class="text-[10px] opacity-80 mt-1 leading-relaxed">${doc.desc}</p>
+                    </div>
+                `;
+                gpsContainer.appendChild(docCard);
+            });
+        }
+
+        // Inicialização do sistema
+        document.addEventListener('DOMContentLoaded', () => {
+            renderChart();
+            // Inicia exibindo o Hub Central por padrão
+            selectSector('hub_ntc');
+        });
+    </script>
+</body>
+</html>

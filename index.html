@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTC OS | Portal de Acesso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #020617; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .bg-grid {
+            background-image: linear-gradient(rgba(16,185,129,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card { background: rgba(15,23,42,0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.07); transition: all 0.25s ease; }
+        .glass-card:hover { transform: translateY(-3px); border-color: rgba(16,185,129,0.5); box-shadow: 0 12px 32px -8px rgba(16,185,129,0.2); }
+        .glow-green { box-shadow: inset 0 0 30px rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.35); }
+        .glow-green:hover { border-color: rgba(16,185,129,0.7); box-shadow: inset 0 0 30px rgba(16,185,129,0.08), 0 12px 40px -8px rgba(16,185,129,0.3); }
+        .mono { font-family: 'Fira Code', monospace; }
+        .badge { font-family: 'Fira Code', monospace; font-size: 9px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; }
+        .file-path { font-family: 'Fira Code', monospace; font-size: 10px; color: #334155; }
+        .dot-pulse { width: 6px; height: 6px; border-radius: 50%; background: #10b981; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+        .sep { border-color: rgba(255,255,255,0.06); }
+    </style>
+</head>
+<body class="min-h-screen bg-grid p-6 md:p-10">
+
+    <div class="fixed top-1/4 left-1/3 w-[500px] h-[500px] bg-emerald-600/5 rounded-full blur-[160px] pointer-events-none"></div>
+    <div class="fixed bottom-1/4 right-1/4 w-[400px] h-[400px] bg-blue-600/5 rounded-full blur-[160px] pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto">
+
+        <!-- HEADER -->
+        <header class="text-center mb-14">
+            <div class="inline-flex items-center justify-center w-14 h-14 bg-slate-900 border border-slate-700/80 rounded-2xl mb-5 shadow-2xl">
+                <i data-lucide="circuit-board" class="text-emerald-500 w-7 h-7"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black tracking-tighter mb-2">
+                HUB NTC <span class="text-emerald-500 mono" style="font-size:0.65em">_OS</span>
+            </h1>
+            <p class="text-slate-500 mono" style="font-size:12px">Portal de Operações, Vendas e Gestão Corporativa</p>
+            <div class="flex items-center justify-center gap-2 mt-4">
+                <div class="dot-pulse" id="status-dot"></div>
+                <span class="text-emerald-500 text-xs mono" id="status-label">servidor ativo — localhost:3000</span>
+            </div>
+        </header>
+
+        <!-- 01: SISTEMAS INTERNOS -->
+        <div class="flex items-center gap-3 mb-4">
+            <span class="mono text-slate-500" style="font-size:10px;letter-spacing:.15em;text-transform:uppercase">01 // Sistemas Internos</span>
+            <div class="flex-1 h-px bg-slate-800"></div>
+            <span class="badge bg-emerald-950 text-emerald-400">ACESSO RESTRITO</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+            <a href="ntc_os_dashboard.html" class="glass-card glow-green rounded-2xl p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <i data-lucide="layout-dashboard" class="w-7 h-7 text-emerald-400"></i>
+                    <span class="badge bg-emerald-950 text-emerald-400">ERP + CRM</span>
+                </div>
+                <h3 class="text-lg font-bold mb-1">NTC OS — Dashboard</h3>
+                <p class="file-path mb-3">ntc_os_dashboard.html</p>
+                <p class="text-sm text-slate-400 leading-relaxed">Pipeline A.R.R., handoffs entre braços e gestão de tarefas AFZ por role (Head / PR). Acesso das equipes operacionais.</p>
+            </a>
+            <a href="dashboard_interno_ntc_os.html" class="glass-card glow-green rounded-2xl p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <i data-lucide="monitor-dot" class="w-7 h-7 text-teal-400"></i>
+                    <span class="badge bg-teal-950 text-teal-400">INTRANET</span>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Dashboard Interno NTC OS</h3>
+                <p class="file-path mb-3">dashboard_interno_ntc_os.html</p>
+                <p class="text-sm text-slate-400 leading-relaxed">Versão expandida do painel interno com módulos adicionais de controle operacional e Kanban AFZ completo.</p>
+            </a>
+        </div>
+
+        <!-- 02: AUTORIDADE COMERCIAL -->
+        <div class="flex items-center gap-3 mb-4">
+            <span class="mono text-slate-500" style="font-size:10px;letter-spacing:.15em;text-transform:uppercase">02 // Autoridade Comercial</span>
+            <div class="flex-1 h-px bg-slate-800"></div>
+            <span class="badge bg-blue-950 text-blue-400">EXTERNO / B2B</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+            <a href="dashboard_interativo_nata_cardoso.html" class="glass-card rounded-2xl p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <i data-lucide="briefcase" class="w-7 h-7 text-blue-400"></i>
+                    <span class="badge bg-blue-950 text-blue-400">PORTFÓLIO PM4</span>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Dashboard Natã Cardoso</h3>
+                <p class="file-path mb-3">dashboard_interativo_nata_cardoso.html</p>
+                <p class="text-sm text-slate-400 leading-relaxed">Apresentação interativa de autoridade técnica e trajetória. Usado em fechamentos Enterprise (PM4) e prospecção outbound de alto ticket.</p>
+            </a>
+            <a href="apresenta_o_profissional_integrada.html" class="glass-card rounded-2xl p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <i data-lucide="user-check" class="w-7 h-7 text-sky-400"></i>
+                    <span class="badge bg-sky-950 text-sky-400">PERFIL INTEGRADO</span>
+                </div>
+                <h3 class="text-lg font-bold mb-1">Apresentação Profissional</h3>
+                <p class="file-path mb-3">apresenta_o_profissional_integrada.html</p>
+                <p class="text-sm text-slate-400 leading-relaxed">Versão integrada do perfil profissional para compartilhamento em contextos de prospecção e qualificação comercial.</p>
+            </a>
+        </div>
+
+        <!-- 03: LANDING PAGES -->
+        <div class="flex items-center gap-3 mb-4">
+            <span class="mono text-slate-500" style="font-size:10px;letter-spacing:.15em;text-transform:uppercase">03 // Landing Pages de Captação</span>
+            <div class="flex-1 h-px bg-slate-800"></div>
+            <span class="badge bg-slate-800 text-slate-400">PÚBLICO</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+            <a href="landing_page_hub_ntc.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="network" class="w-5 h-5 text-yellow-500"></i>
+                    <span class="badge bg-yellow-950 text-yellow-500">HUB</span>
+                </div>
+                <div><h3 class="font-bold text-sm">Hub NTC</h3><p class="file-path mt-1">landing_page_hub_ntc.html</p></div>
+                <p class="text-xs text-slate-500">Home institucional do ecossistema.</p>
+            </a>
+            <a href="ncs_vendas.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="bar-chart-2" class="w-5 h-5 text-blue-500"></i>
+                    <span class="badge bg-blue-950 text-blue-400">NCS</span>
+                </div>
+                <div><h3 class="font-bold text-sm">NCS RevOps</h3><p class="file-path mt-1">ncs_vendas.html</p></div>
+                <p class="text-xs text-slate-500">Consultoria B2B. Pacotes PM1–PM4.</p>
+            </a>
+            <a href="oni_tech.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="terminal" class="w-5 h-5 text-emerald-500"></i>
+                    <span class="badge bg-emerald-950 text-emerald-400">ONI</span>
+                </div>
+                <div><h3 class="font-bold text-sm">ONI Tech</h3><p class="file-path mt-1">oni_tech.html</p></div>
+                <p class="text-xs text-slate-500">Engenharia SaaS e automações.</p>
+            </a>
+            <a href="seap_vendas.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-400"></i>
+                    <span class="badge bg-indigo-950 text-indigo-400">SEAP</span>
+                </div>
+                <div><h3 class="font-bold text-sm">SEAP Educação</h3><p class="file-path mt-1">seap_vendas.html</p></div>
+                <p class="text-xs text-slate-500">LMS, Cursin e trilhas SIEDAP.</p>
+            </a>
+            <a href="natec_vendas.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="video" class="w-5 h-5 text-orange-500"></i>
+                    <span class="badge bg-orange-950 text-orange-400">NATEC</span>
+                </div>
+                <div><h3 class="font-bold text-sm">NaTEC Media</h3><p class="file-path mt-1">natec_vendas.html</p></div>
+                <p class="text-xs text-slate-500">Produtora audiovisual. Colagem.</p>
+            </a>
+        </div>
+
+        <!-- 04: FERRAMENTAS ONI -->
+        <div class="flex items-center gap-3 mb-4">
+            <span class="mono text-slate-500" style="font-size:10px;letter-spacing:.15em;text-transform:uppercase">04 // Ferramentas ONI Systems</span>
+            <div class="flex-1 h-px bg-slate-800"></div>
+            <span class="badge bg-emerald-950 text-emerald-400">OPERACIONAL</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+            <a href="oni_sys_engine_v3.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="cpu" class="w-5 h-5 text-emerald-400"></i>
+                    <span class="badge bg-emerald-950 text-emerald-400">v3</span>
+                </div>
+                <div><h3 class="font-bold text-sm">ONI Engine — Compilador Cognitivo</h3><p class="file-path mt-1">oni_sys_engine_v3.html</p></div>
+                <p class="text-xs text-slate-500">Compilador de ativos e segregação por Notebooks LLM. Esteira cognitiva do ecossistema.</p>
+            </a>
+            <a href="oni_sys_parser_de_m_dias.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="file-scan" class="w-5 h-5 text-teal-400"></i>
+                    <span class="badge bg-teal-950 text-teal-400">PARSER</span>
+                </div>
+                <div><h3 class="font-bold text-sm">ONI Parser de Mídias</h3><p class="file-path mt-1">oni_sys_parser_de_m_dias.html</p></div>
+                <p class="text-xs text-slate-500">Transcrição, triagem e classificação de ativos de mídia. Etapa 1 do Modelo Borboleta.</p>
+            </a>
+            <a href="arquitetura_e_sgbd_h_ntc.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="database" class="w-5 h-5 text-violet-400"></i>
+                    <span class="badge bg-violet-950 text-violet-400">SGBD</span>
+                </div>
+                <div><h3 class="font-bold text-sm">Arquitetura & SGBD</h3><p class="file-path mt-1">arquitetura_e_sgbd_h_ntc.html</p></div>
+                <p class="text-xs text-slate-500">Engenharia de sistemas, RBAC e modelagem relacional do banco de dados.</p>
+            </a>
+        </div>
+
+        <!-- 05: INTELIGÊNCIA ESTRATÉGICA -->
+        <div class="flex items-center gap-3 mb-4">
+            <span class="mono text-slate-500" style="font-size:10px;letter-spacing:.15em;text-transform:uppercase">05 // Inteligência Estratégica</span>
+            <div class="flex-1 h-px bg-slate-800"></div>
+            <span class="badge bg-slate-800 text-slate-400">HUB NTC R&D</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+            <a href="gps_estrat_gico_h_ntc_v2.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="compass" class="w-5 h-5 text-amber-400"></i>
+                    <span class="badge bg-amber-950 text-amber-400">v2</span>
+                </div>
+                <div><h3 class="font-bold text-sm">GPS Estratégico v2</h3><p class="file-path mt-1">gps_estrat_gico_h_ntc_v2.html</p></div>
+                <p class="text-xs text-slate-500">Painel topológico dos polos e maturidade estratégica.</p>
+            </a>
+            <a href="gps_estrat_gico_h_ntc.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="map" class="w-5 h-5 text-amber-400"></i>
+                    <span class="badge bg-slate-800 text-slate-400">v1</span>
+                </div>
+                <div><h3 class="font-bold text-sm">GPS Estratégico v1</h3><p class="file-path mt-1">gps_estrat_gico_h_ntc.html</p></div>
+                <p class="text-xs text-slate-500">Versão inicial do painel de posicionamento estratégico.</p>
+            </a>
+            <a href="auditoria_h_ntc.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="scan-search" class="w-5 h-5 text-rose-400"></i>
+                    <span class="badge bg-rose-950 text-rose-400">AUDITORIA</span>
+                </div>
+                <div><h3 class="font-bold text-sm">Auditoria Cognitiva</h3><p class="file-path mt-1">auditoria_h_ntc.html</p></div>
+                <p class="text-xs text-slate-500">Síntese do perfil criativo-analítico e padrões de aprendizado.</p>
+            </a>
+            <a href="auditoria_de_estrutura_organizacional.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="sitemap" class="w-5 h-5 text-pink-400"></i>
+                    <span class="badge bg-pink-950 text-pink-400">ORG</span>
+                </div>
+                <div><h3 class="font-bold text-sm">Diagnóstico Organizacional</h3><p class="file-path mt-1">auditoria_de_estrutura_organizacional.html</p></div>
+                <p class="text-xs text-slate-500">Calculadora de desperdício operacional e método H_NTC.</p>
+            </a>
+        </div>
+
+        <!-- 06: IDENTIDADE -->
+        <div class="flex items-center gap-3 mb-4">
+            <span class="mono text-slate-500" style="font-size:10px;letter-spacing:.15em;text-transform:uppercase">06 // Identidade & Documentação</span>
+            <div class="flex-1 h-px bg-slate-800"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+            <a href="brandbook_hub_ntc.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="palette" class="w-5 h-5 text-fuchsia-400"></i>
+                    <span class="badge bg-fuchsia-950 text-fuchsia-400">BRANDBOOK</span>
+                </div>
+                <div><h3 class="font-bold text-sm">Brandbook Hub NTC</h3><p class="file-path mt-1">brandbook_hub_ntc.html</p></div>
+                <p class="text-xs text-slate-500">Identidade visual oficial. Logo, paleta cromática e hierarquia textual. Guia mestre para todos os materiais do ecossistema.</p>
+            </a>
+            <a href="arquitetura_e_sgbd_h_ntc__1_.html" class="glass-card rounded-xl p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <i data-lucide="layers" class="w-5 h-5 text-violet-400"></i>
+                    <span class="badge bg-violet-950 text-violet-400">SGBD v2</span>
+                </div>
+                <div><h3 class="font-bold text-sm">Arquitetura SGBD — Rev. 2</h3><p class="file-path mt-1">arquitetura_e_sgbd_h_ntc__1_.html</p></div>
+                <p class="text-xs text-slate-500">Revisão do mapeamento de sistemas, estrutura de pastas e controle de acesso baseado em funções.</p>
+            </a>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="border-t sep pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-7 h-7 bg-slate-900 border border-slate-700 rounded-lg flex items-center justify-center">
+                    <i data-lucide="circuit-board" class="text-emerald-500 w-4 h-4"></i>
+                </div>
+                <span class="text-slate-600 text-sm mono">HUB NTC _OS — v1.0.0</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="/api/health" target="_blank" class="text-slate-600 hover:text-emerald-500 transition text-xs flex items-center gap-1.5 mono">
+                    <i data-lucide="activity" class="w-3 h-3"></i> /api/health
+                </a>
+                <a href="/api/leads" target="_blank" class="text-slate-600 hover:text-emerald-500 transition text-xs flex items-center gap-1.5 mono">
+                    <i data-lucide="users" class="w-3 h-3"></i> /api/leads
+                </a>
+                <span class="text-slate-700 text-xs mono">20 módulos mapeados</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+        window.addEventListener('load', function() {
+            fetch('/api/health')
+                .catch(function() {
+                    var dot = document.getElementById('status-dot');
+                    var label = document.getElementById('status-label');
+                    if (dot) dot.style.background = '#f59e0b';
+                    if (label) { label.textContent = 'arquivo local — rode server.js para ativar as APIs'; label.style.color = '#f59e0b'; }
+                });
+        });
+    </script>
+</body>
+</html>

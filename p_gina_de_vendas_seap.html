@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEAP / Cursin | Educação Corporativa Data-Driven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Tema SEAP: Indigo (Educação, Futuro), Fundo Clean/Light */
+        :root {
+            --seap-primary: #6366f1; /* Indigo 500 */
+            --seap-accent: #4338ca; /* Indigo 700 */
+            --seap-bg: #f8fafc; /* Slate 50 */
+            --seap-card: #ffffff;
+            --text-main: #0f172a; /* Slate 900 */
+        }
+        body {
+            background-color: var(--seap-bg);
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        
+        .glass-nav {
+            background: rgba(248, 250, 252, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .edu-card {
+            background: var(--seap-card);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .edu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--seap-primary);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.1), 0 10px 10px -5px rgba(99, 102, 241, 0.04);
+        }
+
+        /* Efeito de linhas de aprendizado no fundo */
+        .edu-grid {
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Progress Bar Simlation */
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .animate-progress {
+            animation: progress 2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased edu-grid">
+
+    <nav class="fixed w-full z-50 top-0 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="bg-indigo-100 border border-indigo-200 p-2 rounded-lg flex items-center justify-center">
+                        <i data-lucide="graduation-cap" class="text-indigo-600 h-6 w-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-2xl tracking-tighter block leading-none">SEAP</span>
+                        <span class="text-[10px] text-indigo-700 font-bold tracking-widest uppercase block mt-1">Cursin / Hub NTC</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#solucao" class="text-slate-600 hover:text-indigo-600 transition text-sm font-medium">SIEDAP</a>
+                    <a href="#servicos" class="text-slate-600 hover:text-indigo-600 transition text-sm font-medium">Cursin</a>
+                    <a href="#catalogo" class="text-slate-600 hover:text-indigo-600 transition text-sm font-medium">Catálogo</a>
+                    <button onclick="openModal('PPD ou SIEDAP')" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-500/20 flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        Acessar Portal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-200 bg-indigo-50 text-indigo-700 mb-6">
+                    <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+                    <span class="text-xs font-bold tracking-widest uppercase">Conhecimento obsoleto é o maior gargalo operacional</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 leading-[1.1] text-slate-950">
+                    Nós não apenas ensinamos. <br>
+                    <span class="text-indigo-600">Nós instalamos hábitos de performance.</span>
+                </h1>
+                
+                <p class="text-xl text-slate-600 mb-10 leading-relaxed max-w-2xl mx-auto font-medium">
+                    Do PPD (Posicionamento Profissional) à Universidade Corporativa (SIEDAP). O braço educacional do Hub NTC auditando e elevando o desempenho das suas pessoas através de dados.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="openModal('Matrícula SEAP')" class="bg-indigo-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-indigo-700 transition shadow-xl shadow-indigo-500/30 flex items-center justify-center gap-2">
+                        Iniciar Trilha de Aprendizado <i data-lucide="rocket" class="w-5 h-5"></i>
+                    </button>
+                    <a href="#servicos" class="bg-white border border-slate-200 text-slate-900 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 transition shadow-sm flex items-center justify-center gap-2">
+                        Ver Catálogo Cursin <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 max-w-5xl mx-auto px-6">
+            <div class="bg-white p-2 rounded-2xl shadow-2xl border border-slate-100">
+                <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 relative overflow-hidden">
+                    <h3 class="font-bold text-sm text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="bar-chart-3" class="text-indigo-600"></i> Painel de Retenção do Colaborador (Looker Style)</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-lg border border-slate-200">
+                            <div class="text-xs text-slate-500 mb-1">Módulos Concluídos</div>
+                            <div class="text-3xl font-black text-indigo-600">82%</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-slate-200">
+                            <div class="text-xs text-slate-500 mb-1">Tempo Médio p/ Conclusão</div>
+                            <div class="text-3xl font-black text-slate-950">14min</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-slate-200">
+                            <div class="text-xs text-slate-500 mb-1">Retenção de Conteúdo</div>
+                            <div class="text-3xl font-black text-emerald-600">91%</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-slate-200">
+                            <div class="text-xs text-slate-500 mb-1">Impacto no KPI (RevOps)</div>
+                            <div class="text-3xl font-black text-indigo-600">+15%</div>
+                        </div>
+                    </div>
+                    <div class="w-full bg-slate-200 h-1.5 mt-6 rounded-full overflow-hidden">
+                        <div class="bg-indigo-600 h-full animate-progress rounded-full" style="width: 82%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="w-12 h-12 bg-red-100 border border-red-200 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 text-red-600"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6 text-slate-950 leading-tight">Você investe em software.<br><span class="text-slate-500 text-2xl">Mas as suas pessoas ainda trabalham como em 2015.</span></h2>
+                    <p class="text-slate-600 mb-6 text-lg">
+                        O gargalo não é a ferramenta, é a cultura e o hábito. Equipes sem treinamento adequado em <strong>Gestão de Tempo (Método AFZ)</strong> e <strong>IA Aplicada</strong> geram latência de dados, desorganização e perda de receita.
+                    </p>
+                    <p class="text-slate-600 mb-8 text-lg">
+                        SEAP é o elo entre a estratégia do NCS e a tecnologia da ONI. Nós capacitamos o seu time para usar a máquina no máximo desempenho.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <i data-lucide="clock-3" class="w-8 h-8 text-red-600 mb-3"></i>
+                        <h4 class="font-bold text-slate-950 mb-1">Latência de Execução</h4>
+                        <p class="text-xs text-slate-600">A equipe demora para agir em tarefas críticas (NCS).</p>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <i data-lucide="database-zap" class="w-8 h-8 text-red-600 mb-3"></i>
+                        <h4 class="font-bold text-slate-950 mb-1">Gargalo de Automação</h4>
+                        <p class="text-xs text-slate-600">Ninguém sabe configurar ou usar o n8n/IA (ONI).</p>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <i data-lucide="users" class="w-8 h-8 text-red-600 mb-3"></i>
+                        <h4 class="font-bold text-slate-950 mb-1">Desalinhamento de POPs</h4>
+                        <p class="text-xs text-slate-600">Cada funcionário faz o processo do seu jeito.</p>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <i data-lucide="timer" class="w-8 h-8 text-red-600 mb-3"></i>
+                        <h4 class="font-bold text-slate-950 mb-1">Baixa Produtividade</h4>
+                        <p class="text-xs text-slate-600">Esgotamento da equipe por má gestão do tempo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 text-slate-950">Ecossistema Educacional</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg">Do microlearning B2C à Universidade Corporativa B2B. Tecnologia e didática alinhadas ao desempenho.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <div class="edu-card p-8 rounded-2xl group flex flex-col h-full relative overflow-hidden bg-white">
+                    <div class="absolute top-0 right-0 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg uppercase tracking-widest">B2B ENTERPRISE</div>
+                    <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center border border-indigo-200 mb-6 group-hover:scale-110 transition">
+                        <i data-lucide="building-2" class="w-6 h-6 text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-slate-950">SIEDAP (Universidade Corporativa)</h3>
+                    <p class="text-slate-600 text-sm mb-6 flex-grow">Implementamos o ambiente virtual oficial da sua empresa. Uma plataforma "Netflix Style" para treinar, onbordingar e avaliar sua equipe de forma contínua.</p>
+                    <ul class="space-y-2 mb-8 text-sm text-slate-700">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-500"></i> Dashboards de Retenção (Looker/BI)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-500"></i> Trilhas de POPs Customizadas (NCS)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-500"></i> Controle de Acesso e Provas de Nível</li>
+                    </ul>
+                    <button onclick="openModal('SIEDAP B2B')" class="text-indigo-600 font-bold uppercase tracking-widest text-xs hover:text-indigo-500 flex items-center gap-2 mt-auto">
+                        Falar com Consultor B2B <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="edu-card p-8 rounded-2xl group flex flex-col h-full relative overflow-hidden bg-white">
+                    <div class="absolute top-0 right-0 bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-bl-lg uppercase tracking-widest">B2C MICROLEARNING</div>
+                    <div class="w-14 h-14 bg-slate-100 rounded-xl flex items-center justify-center border border-slate-200 mb-6 group-hover:scale-110 transition">
+                        <i data-lucide="smartphone" class="w-6 h-6 text-slate-950"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-slate-950">Cursin / Microlearning</h3>
+                    <p class="text-slate-600 text-sm mb-6 flex-grow">Aprenda pelo celular. Pílulas de conhecimento rápido (vídeos/áudios de até 5min) focado nas habilidades do futuro para profissionais e líderes.</p>
+                    <ul class="space-y-2 mb-8 text-sm text-slate-700">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-500"></i> Trilha Método AFZ (Gestão de Tempo)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-500"></i> IA Aplicada p/ Vendas (Hormozi Style)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-500"></i> PPD M0 (Posicionamento Profissional)</li>
+                    </ul>
+                    <button onclick="openModal('Cursin B2C')" class="text-indigo-600 font-bold uppercase tracking-widest text-xs hover:text-indigo-500 flex items-center gap-2 mt-auto">
+                        Ver Catálogo Completo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <i data-lucide="graduation-cap" class="text-indigo-500 h-8 w-8"></i>
+                <span class="font-bold text-2xl tracking-tighter block leading-none text-white">SEAP / <span class="font-normal text-indigo-400">Cursin</span></span>
+            </div>
+            <p class="text-slate-500 text-sm text-center md:text-left font-medium">
+                Braço Educacional e de Desempenho do **Hub NTC**.<br>
+                Convertendo Conhecimento em Hábito de Alta Performance.
+            </p>
+        </div>
+    </footer>
+
+    <div id="lead-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white border border-slate-100 rounded-2xl w-full max-w-lg p-1 relative transform scale-95 transition-transform duration-300 shadow-2xl" id="modal-content">
+            <div class="relative bg-white p-8 rounded-xl h-full w-full">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                
+                <div class="text-center mb-8">
+                    <div class="w-12 h-12 bg-indigo-50 border border-indigo-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="bookmark-plus" class="w-6 h-6 text-indigo-600"></i>
+                    </div>
+                    <h3 id="modal-title" class="text-3xl font-extrabold text-slate-950 mb-2 tracking-tighter uppercase">Acessar Portal</h3>
+                    <p id="modal-desc" class="text-slate-600 text-sm">Fale-nos um pouco sobre a sua dor educacional. O nosso consultor entrará em contacto para desenhar a sua trilha (PPD ou B2B).</p>
+                </div>
+
+                <form onsubmit="submitForm(event)" class="space-y-5">
+                    <input type="hidden" id="modal-origem" value="PPD ou SIEDAP">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Nome Completo</label>
+                            <input type="text" name="nome" required class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-950 focus:outline-none focus:border-indigo-500 transition text-sm">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">WhatsApp (Com DDD)</label>
+                            <input type="tel" name="whatsapp" required placeholder="(51) 99999-9999" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-950 focus:outline-none focus:border-indigo-500 transition text-sm">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">Qual é a sua necessidade?</label>
+                            <select name="necessidade" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-950 focus:outline-none focus:border-indigo-500 transition text-sm appearance-none">
+                                <option>Quero o PPD M0 (Posicionamento Pessoal)</option>
+                                <option>Preciso treinar minha Equipe (SIEDAP B2B)</option>
+                                <option>Aprender Gestão de Tempo (Método AFZ)</option>
+                                <option>Aprender IA para Negócios (Cursin)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-lg hover:bg-indigo-700 transition flex justify-center items-center gap-2 uppercase tracking-wide">
+                            Solicitar Acesso à Trilha <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const modal = document.getElementById('lead-modal');
+        const modalContent = document.getElementById('modal-content');
+        
+        function openModal(interesse = 'PPD ou SIEDAP') {
+            const title = document.getElementById('modal-title');
+            const origem = document.getElementById('modal-origem');
+            origem.value = interesse;
+            
+            if(interesse === 'SIEDAP B2B') { title.innerText = "PROJETO B2B"; }
+            else if (interesse === 'Cursin B2C') { title.innerText = "CATÁLOGO CURSIN"; }
+            else if (interesse === 'Matrícula SEAP') { title.innerText = "INICIAR TRILHA"; }
+            else { title.innerText = "ACESSAR PORTAL"; }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.remove('opacity-0'); modalContent.classList.remove('scale-95'); }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0'); modalContent.classList.add('scale-95');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> REGISTRANDO...';
+            lucide.createIcons();
+            
+            // Lógica de Envio para a API do NTC OS
+            const formData = new FormData(e.target);
+            const data = {
+                nome: formData.get('nome'),
+                whatsapp: formData.get('whatsapp'),
+                necessidade: formData.get('necessidade'),
+                origem: formData.get('modal-origem') // Nome da página para RevOps
+            };
+
+            // SIMULAÇÃO DE ENVIO (FUTURAMENTE: fetch('/api/webhook/leads/seap', { method: 'POST', body: JSON.stringify(data) }))
+            console.log("SEAP Lead Capturado (A.R.R):", data);
+
+            setTimeout(() => {
+                alert("Briefing Recebido! O consultor do SEAP entrará em contacto consigo pelo WhatsApp em breve.");
+                closeModal();
+                btn.innerHTML = originalText; e.target.reset();
+            }, 2000);
+        }
+
+        modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+    </script>
+</body>
+</html>

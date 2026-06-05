@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub NTC | Ecossistema de Inteligência e Dados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Paleta Hub NTC: Fundos escuros, verdes orgânicos e toques dourados premium */
+        :root {
+            --color-gold: #D4AF37;
+            --color-gold-hover: #F3E5AB;
+            --color-green-dark: #0a110d;
+            --color-green-accent: #14291d;
+            --color-card-bg: #0f1c15;
+        }
+        body {
+            background-color: var(--color-green-dark);
+            color: #f3f4f6;
+            font-family: 'Inter', system-ui, sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .text-gold { color: var(--color-gold); }
+        .bg-gold { background-color: var(--color-gold); }
+        .border-gold { border-color: var(--color-gold); }
+        .bg-accent { background-color: var(--color-green-accent); }
+        .bg-card { background-color: var(--color-card-bg); }
+        
+        /* Efeitos visuais para conversão */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.15);
+            border-color: var(--color-gold);
+        }
+        
+        .pulse-gold {
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* Ocultar scrollbar mas permitir scroll */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-green-dark); }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-500 selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 bg-[#0a110d]/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="hexagon" class="text-gold h-8 w-8"></i>
+                    <span class="font-bold text-2xl tracking-wider">HUB <span class="text-gold">NTC</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#dores" class="text-gray-300 hover:text-gold transition text-sm font-medium">O Problema</a>
+                    <a href="#ecossistema" class="text-gray-300 hover:text-gold transition text-sm font-medium">Ecossistema</a>
+                    <a href="#iscas" class="text-gray-300 hover:text-gold transition text-sm font-medium">Materiais Gratuitos</a>
+                    <a href="#autoridade" class="text-gray-300 hover:text-gold transition text-sm font-medium">Quem Somos</a>
+                    <button onclick="openModal('diagnostico')" class="bg-gold text-black px-6 py-2.5 rounded-lg font-bold hover:bg-yellow-400 transition shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                        Auditoria Gratuita
+                    </button>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-300 hover:text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-card border-b border-gray-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#dores" class="block px-3 py-2 text-gray-300 hover:text-gold">O Problema</a>
+                <a href="#ecossistema" class="block px-3 py-2 text-gray-300 hover:text-gold">Ecossistema</a>
+                <a href="#iscas" class="block px-3 py-2 text-gray-300 hover:text-gold">Materiais Gratuitos</a>
+                <button onclick="openModal('diagnostico')" class="w-full text-left mt-2 bg-gold text-black px-3 py-3 rounded-md font-bold">Auditoria Gratuita</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Conversão Direta) -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden border-b border-gray-800">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+CjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxIiBmaWxsPSJyZ2JhKDIxMiwgMTc1LCA1NSwgMC4wNSkiLz4KPC9zdmc+')] opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent border border-gray-700 mb-6">
+                    <span class="flex h-2 w-2 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-sm font-medium text-gray-300">Ciência de Dados & RevOps</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                    O seu comercial perde vendas por <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-600 to-yellow-300">desorganização?</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 leading-relaxed max-w-3xl mx-auto">
+                    Transformamos o caos da sua operação em uma máquina previsível. Integramos <strong>processos, dados e automação de IA</strong> para zerar a latência do seu atendimento e escalar seu negócio.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="openModal('diagnostico')" class="bg-gold text-black px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-400 transition transform hover:scale-105 flex items-center justify-center gap-2 pulse-gold">
+                        Quero Mapear Meus Processos <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <a href="#iscas" class="bg-card border border-gray-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:border-gold hover:text-gold transition flex items-center justify-center gap-2">
+                        Acessar Ferramentas Grátis <i data-lucide="download" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                <p class="mt-6 text-sm text-gray-500 flex items-center justify-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-green-500"></i> Metodologia validada em operações reais.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Dores (Agitando o Problema) -->
+    <section id="dores" class="py-20 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Por que a sua empresa não escala?</h2>
+                <p class="text-gray-400">O sangue nos olhos do seu time de vendas não resolve a falta de processos.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6 border border-red-900/30 bg-red-900/10 rounded-2xl">
+                    <i data-lucide="clock" class="w-10 h-10 text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Latência de Atendimento</h3>
+                    <p class="text-gray-400 text-sm">O lead chega quente, mas a demora na resposta faz a conversão despencar. O tempo de resposta destrói o fluxo da venda.</p>
+                </div>
+                <div class="p-6 border border-red-900/30 bg-red-900/10 rounded-2xl">
+                    <i data-lucide="file-spreadsheet" class="w-10 h-10 text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Dados em Planilhas Soltas</h3>
+                    <p class="text-gray-400 text-sm">Ninguém sabe de onde vêm as vendas ou onde os clientes estão travando no funil. Decisões são tomadas no "achismo".</p>
+                </div>
+                <div class="p-6 border border-red-900/30 bg-red-900/10 rounded-2xl">
+                    <i data-lucide="users-round" class="w-10 h-10 text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Ausência de POP</h3>
+                    <p class="text-gray-400 text-sm">Cada funcionário atende de um jeito. Sem um Procedimento Operacional Padrão, o seu negócio não funciona sem você.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O Ecossistema (Solução B2B/B2C) -->
+    <section id="ecossistema" class="py-24 bg-black border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-gray-800 text-gold text-xs font-bold mb-4 uppercase tracking-wider">A Solução</div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">O Ecossistema <span class="text-gold">Hub NTC</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Nós não vendemos apenas conselhos. Nós auditamos, implementamos os sistemas e treinamos a sua equipe.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- NCS -->
+                <div class="bg-card p-8 rounded-2xl border border-gray-700 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition"><i data-lucide="briefcase" class="w-24 h-24 text-gold"></i></div>
+                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-6 border border-gray-600 group-hover:border-gold">
+                        <span class="font-bold text-gold">01</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-1">NCS</h3>
+                    <p class="text-xs text-gold font-bold mb-4 uppercase tracking-wide">Consultoria B2B (Pacote PM1-PM4)</p>
+                    <p class="text-gray-400 text-sm mb-6">Auditoria estrutural em 7 etapas. Criação de Procedimentos Padrões (POP), mapeamento do funil A.R.R. e implementação da cultura RevOps.</p>
+                    <button onclick="openModal('ncs')" class="text-sm font-bold text-white group-hover:text-gold flex items-center gap-1 transition">Ver Planos <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+
+                <!-- ONI -->
+                <div class="bg-card p-8 rounded-2xl border border-gray-700 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition"><i data-lucide="cpu" class="w-24 h-24 text-gold"></i></div>
+                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-6 border border-gray-600 group-hover:border-gold">
+                        <span class="font-bold text-gold">02</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-1">ONI</h3>
+                    <p class="text-xs text-gold font-bold mb-4 uppercase tracking-wide">Tecnologia & Automação (n8n)</p>
+                    <p class="text-gray-400 text-sm mb-6">Implementação de SGBD, integração de CRMs via webhooks e criação de Agentes de IA para zerar o tempo de resposta do seu WhatsApp.</p>
+                    <button onclick="openModal('oni')" class="text-sm font-bold text-white group-hover:text-gold flex items-center gap-1 transition">Ver Sistemas <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+
+                <!-- SEAP -->
+                <div class="bg-card p-8 rounded-2xl border border-gray-700 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition"><i data-lucide="graduation-cap" class="w-24 h-24 text-gold"></i></div>
+                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-6 border border-gray-600 group-hover:border-gold">
+                        <span class="font-bold text-gold">03</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-1">SEAP</h3>
+                    <p class="text-xs text-gold font-bold mb-4 uppercase tracking-wide">Educação Corporativa & PPD</p>
+                    <p class="text-gray-400 text-sm mb-6">Área de membros "Netflix Style". Trilhas de microlearning (Cursin), gestão do tempo (Matriz Eisenhower) e recolocação (PPD M0).</p>
+                    <button onclick="openModal('seap')" class="text-sm font-bold text-white group-hover:text-gold flex items-center gap-1 transition">Ver Cursos <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+
+                <!-- NaTEC -->
+                <div class="bg-card p-8 rounded-2xl border border-gray-700 card-hover group relative overflow-hidden lg:col-span-1 md:col-span-2">
+                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-6 border border-gray-600 group-hover:border-gold">
+                        <span class="font-bold text-gold">04</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-1">NaTEC</h3>
+                    <p class="text-xs text-gold font-bold mb-4 uppercase tracking-wide">Mídia & Publicidade</p>
+                    <p class="text-gray-400 text-sm mb-4">A máquina de tração. Gravamos suas operações, aplicamos a estratégia de "Colagem" e distribuímos nas redes sociais para gerar autoridade B2B.</p>
+                </div>
+
+                <!-- KATI / NACK -->
+                <div class="bg-card p-8 rounded-2xl border border-gray-700 card-hover group relative overflow-hidden lg:col-span-2 md:col-span-2">
+                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-6 border border-gray-600 group-hover:border-gold">
+                        <span class="font-bold text-gold">05</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-1">Kati Ofertas & NACK</h3>
+                            <p class="text-xs text-gold font-bold mb-4 uppercase tracking-wide">E-commerce & Afiliação</p>
+                            <p class="text-gray-400 text-sm">Pesquisa de tendências globais e plataforma de distribuição para parceiros e afiliados lucrarem junto com o ecossistema.</p>
+                        </div>
+                        <i data-lucide="shopping-bag" class="w-16 h-16 text-gray-700 hidden sm:block"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Iscas Digitais (Geração de Leads B2B e B2C) -->
+    <section id="iscas" class="py-20 relative">
+        <!-- Divisor criativo -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] transform rotate-180">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[50px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" class="fill-[#000000]"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Teste nossa inteligência <span class="text-gold">gratuitamente.</span></h2>
+                    <p class="text-gray-400 mb-8 text-lg">Antes de falarmos de negócios complexos, acesse os frameworks iniciais que desenvolvemos. Organize sua vida ou sua empresa hoje mesmo.</p>
+                    
+                    <div class="space-y-4">
+                        <!-- Card Isca 1 -->
+                        <div class="flex items-start gap-4 p-5 rounded-xl border border-gray-700 bg-card hover:border-gold transition group cursor-pointer" onclick="openModal('isca-notion')">
+                            <div class="bg-gray-800 p-3 rounded-lg text-gold group-hover:bg-gold group-hover:text-black transition">
+                                <i data-lucide="layout-template" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Pack de Gestão ONI (Notion)</h4>
+                                <p class="text-sm text-gray-500 mt-1">Templates completos para gestão do tempo (Eisenhower), controle financeiro e repositório de dados.</p>
+                                <span class="text-xs text-gold font-bold mt-2 inline-block">BAIXAR 100% GRÁTIS &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Isca 2 -->
+                        <div class="flex items-start gap-4 p-5 rounded-xl border border-gray-700 bg-card hover:border-gold transition group cursor-pointer" onclick="openModal('isca-ppd')">
+                            <div class="bg-gray-800 p-3 rounded-lg text-gold group-hover:bg-gold group-hover:text-black transition">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Análise Curricular PPD M0</h4>
+                                <p class="text-sm text-gray-500 mt-1">Posicionamento Profissional no Digital. Envie seu CV e receba um diagnóstico para acelerar sua carreira.</p>
+                                <span class="text-xs text-gold font-bold mt-2 inline-block">SOLICITAR ANÁLISE &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mockup Visual -->
+                <div class="lg:w-1/2 relative w-full aspect-video md:aspect-square lg:aspect-video bg-gradient-to-tr from-gray-900 to-[#14291d] rounded-3xl border border-gray-700 flex flex-col items-center justify-center p-8 overflow-hidden">
+                    <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                    <i data-lucide="database" class="w-20 h-20 text-gold/50 mb-6 animate-bounce"></i>
+                    <h3 class="text-2xl font-bold text-center z-10">Biblioteca de Conhecimento</h3>
+                    <p class="text-gray-400 text-center mt-2 z-10">Acesse o banco de dados do Hub NTC.</p>
+                    
+                    <!-- Falsas janelas flutuantes para dar ar de sistema -->
+                    <div class="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm p-3 rounded-lg border border-gray-700 text-xs text-gray-300">
+                        <i data-lucide="check-circle-2" class="w-3 h-3 inline text-green-500 mr-1"></i> SGBD Atualizado
+                    </div>
+                    <div class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm p-3 rounded-lg border border-gray-700 text-xs text-gray-300">
+                        <i data-lucide="activity" class="w-3 h-3 inline text-gold mr-1"></i> API Ativa
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Natã Cardoso (A Autoridade) -->
+    <section id="autoridade" class="py-24 bg-[#0a110d] border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-5/12">
+                    <!-- Placeholder premium para a foto do Natã -->
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-yellow-600 to-green-900 rounded-[2.5rem] blur-xl opacity-30 animate-pulse"></div>
+                        <div class="aspect-[4/5] rounded-3xl bg-gray-900 border border-gray-700 overflow-hidden relative z-10 flex items-center justify-center">
+                            <div class="text-center p-6">
+                                <i data-lucide="user-square-2" class="w-24 h-24 text-gray-700 mx-auto mb-4"></i>
+                                <p class="text-gray-500 font-medium text-sm">Inserir foto profissional corporativa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-7/12">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-gray-800 text-gold text-xs font-bold mb-4 uppercase tracking-wider">A Mente por trás do Código</div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Natã Cardoso</h2>
+                    <p class="text-xl text-gold mb-6 font-semibold border-b border-gray-800 pb-4">Diretor Geral do Hub NTC • Cientista de Dados</p>
+                    
+                    <p class="text-gray-400 mb-6 text-lg leading-relaxed">
+                        Empreendendo desde os 9 anos de idade, Natã une a vivência dura da rua e do balcão de vendas com o rigor analítico da Ciência de Dados e Inteligência Artificial.
+                    </p>
+                    <p class="text-gray-400 mb-8 text-lg leading-relaxed">
+                        Criador do método <strong>AFZ (A Fazer / Metas / Disciplina)</strong>. Sua missão não é vender palestras motivacionais, mas sim instalar infraestruturas lógicas que transformam processos comerciais caóticos em máquinas de lucro previsível.
+                    </p>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-card p-4 rounded-xl border border-gray-800">
+                            <p class="text-3xl font-extrabold text-white mb-1">+1.2M</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">Gerenciados em Vendas</p>
+                        </div>
+                        <div class="bg-card p-4 rounded-xl border border-gray-800">
+                            <p class="text-3xl font-extrabold text-white mb-1">05</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">Braços Empresariais</p>
+                        </div>
+                        <div class="bg-card p-4 rounded-xl border border-gray-800 hidden md:block">
+                            <p class="text-3xl font-extrabold text-white mb-1">100%</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">Foco em Dados (Data-Driven)</p>
+                        </div>
+                    </div>
+
+                    <a href="https://linkedin.com/in/SEU_LINKEDIN" target="_blank" class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-5 py-2.5 rounded-lg font-bold transition">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i> Conectar no LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#050806] border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="hexagon" class="text-gold h-6 w-6"></i>
+                    <span class="font-bold text-xl tracking-wider">HUB <span class="text-gold">NTC</span></span>
+                </div>
+                <p class="text-gray-500 mb-6 text-sm max-w-sm">Organizando dados, estruturando processos e escalando resultados. A evolução do seu negócio não aceita desculpas, aceita métricas.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-gold transition bg-gray-900 p-2 rounded-full"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-gold transition bg-gray-900 p-2 rounded-full"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-gold transition bg-gray-900 p-2 rounded-full"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Ecossistema</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-gold transition">NCS (Consultoria)</a></li>
+                    <li><a href="#" class="hover:text-gold transition">ONI (Tecnologia)</a></li>
+                    <li><a href="#" class="hover:text-gold transition">SEAP (Educação)</a></li>
+                    <li><a href="#" class="hover:text-gold transition">NaTEC (Produtora)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Contato Direto</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-gold"></i> (51) 99242-2337</li>
+                    <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-gold"></i> natacardosonc@gmail.com</li>
+                    <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold"></i> Porto Alegre, RS</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+            <p>&copy; 2026 Hub NTC. Todos os direitos reservados.</p>
+            <div class="mt-4 md:mt-0 space-x-4">
+                <a href="#" class="hover:text-gray-300">Termos de Uso</a>
+                <a href="#" class="hover:text-gray-300">Política de Privacidade (LGPD)</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5551992422337?text=Olá,%20gostaria%20de%20solicitar%20uma%20auditoria%20do%20Hub%20NTC." target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition transform hover:scale-110 z-50 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    </a>
+
+    <!-- Modal de Captura de Lead (Integrar com n8n depois) -->
+    <div id="lead-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-card border border-gray-700 rounded-2xl w-full max-w-md p-8 relative transform scale-95 transition-transform duration-300" id="modal-content">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="zap" class="w-6 h-6 text-gold"></i>
+                </div>
+                <h3 id="modal-title" class="text-2xl font-bold text-white mb-2">Desbloquear Acesso</h3>
+                <p id="modal-desc" class="text-gray-400 text-sm">Preencha os dados abaixo para receber o material e o contato da nossa equipe via WhatsApp.</p>
+            </div>
+
+            <form onsubmit="submitForm(event)" class="space-y-4">
+                <input type="hidden" id="modal-origem" value="">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Nome Completo</label>
+                    <input type="text" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">WhatsApp</label>
+                    <input type="tel" required placeholder="(51) 99999-9999" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Cargo / Empresa (Opcional)</label>
+                    <input type="text" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition">
+                </div>
+                <button type="submit" class="w-full bg-gold text-black font-bold py-3.5 rounded-lg hover:bg-yellow-400 transition mt-6 flex justify-center items-center gap-2">
+                    Acessar Agora <i data-lucide="check" class="w-5 h-5"></i>
+                </button>
+                <p class="text-[10px] text-gray-500 text-center mt-4">Ao enviar, você concorda com nossas políticas e permite o contato via WhatsApp.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializa ícones
+        lucide.createIcons();
+
+        // Lógica do Modal de Captura
+        const modal = document.getElementById('lead-modal');
+        const modalContent = document.getElementById('modal-content');
+        
+        function openModal(origem) {
+            const title = document.getElementById('modal-title');
+            const desc = document.getElementById('modal-desc');
+            document.getElementById('modal-origem').value = origem;
+
+            // Personaliza o modal com base em onde o usuário clicou
+            if(origem === 'diagnostico' || origem === 'ncs') {
+                title.innerText = "Auditoria Gratuita (NCS)";
+                desc.innerText = "Fale com o Natã. Vamos mapear os gargalos do seu funil comercial.";
+            } else if (origem === 'isca-notion') {
+                title.innerText = "Baixar Templates ONI";
+                desc.innerText = "Receba os links exclusivos dos templates de gestão no seu WhatsApp.";
+            } else if (origem === 'isca-ppd' || origem === 'seap') {
+                title.innerText = "Análise Curricular PPD";
+                desc.innerText = "Envie seus dados para iniciarmos o processo de análise de carreira.";
+            } else {
+                title.innerText = "Falar com Especialista";
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            // Simulação de carregamento
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Processando...';
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                // Aqui no futuro você conectará o Webhook do n8n via fetch()
+                // fetch('https://seu-n8n.com/webhook/lead-captura', { method: 'POST', body: ... })
+                
+                alert("Dados recebidos com sucesso! Nossa automação (ou a equipe) entrará em contato em breve.");
+                closeModal();
+                btn.innerHTML = originalText;
+                e.target.reset();
+            }, 1500);
+        }
+
+        // Fechar modal ao clicar fora dele
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

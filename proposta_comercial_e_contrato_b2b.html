@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta B2B | Estruturação RevOps e Aceleração</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --ncs-blue: #2563eb;
+            --ncs-dark: #1e3a8a;
+            --ncs-light: #eff6ff;
+            --text-main: #1e293b;
+        }
+        body {
+            background-color: #f8fafc;
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .page-container {
+            max-w: 210mm; /* A4 Width approx */
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        @media print {
+            body { background: white; }
+            .page-container { box-shadow: none; max-w: 100%; }
+            .no-print { display: none; }
+            .print-break { page-break-before: always; }
+        }
+        .clause-number {
+            font-weight: 700;
+            color: var(--ncs-dark);
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body class="py-8">
+
+    <!-- Action Bar (Não sai na impressão) -->
+    <div class="max-w-[210mm] mx-auto mb-4 flex justify-end gap-4 no-print">
+        <button onclick="window.print()" class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium flex items-center gap-2 hover:bg-slate-700 transition">
+            <i data-lucide="printer" class="w-4 h-4"></i> Imprimir / Gerar PDF
+        </button>
+        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium flex items-center gap-2 hover:bg-blue-700 transition">
+            <i data-lucide="send" class="w-4 h-4"></i> Enviar para Assinatura
+        </button>
+    </div>
+
+    <!-- Documento Principal -->
+    <div class="page-container rounded-xl overflow-hidden border border-slate-200">
+        
+        <!-- Header -->
+        <header class="bg-slate-900 text-white p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/20 rounded-full blur-3xl"></div>
+            <div class="flex justify-between items-start relative z-10">
+                <div>
+                    <div class="flex items-center gap-3 mb-8">
+                        <i data-lucide="hexagon" class="text-blue-500 w-8 h-8"></i>
+                        <span class="font-black text-2xl tracking-tight">HUB NTC <span class="text-blue-400 font-mono text-sm">/ NCS</span></span>
+                    </div>
+                    <h1 class="text-3xl font-bold mb-2">Proposta de Estruturação<br>e Aceleração Comercial (RevOps)</h1>
+                    <p class="text-slate-400">Desenvolvido exclusivamente para: <strong>Lydia - Aceleração de Leads</strong></p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm font-mono text-slate-400 mb-1">DATA</p>
+                    <p class="font-medium text-white mb-4" id="current-date">Maio, 2026</p>
+                    <p class="text-sm font-mono text-slate-400 mb-1">CONSULTOR RESPONSÁVEL</p>
+                    <p class="font-medium text-white">Natã Cardoso</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-12 space-y-12">
+            
+            <!-- 1. O Desafio e a Solução -->
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-200 pb-2">
+                    <i data-lucide="target" class="text-blue-600"></i> 1. Visão Estratégica e Solução
+                </h2>
+                <p class="text-slate-600 mb-4 leading-relaxed">
+                    A operação de vendas modernas não é apenas baseada no volume de contatos, mas na inteligência da cadência e na precisão da qualificação. O objetivo desta parceria é aplicar a metodologia <strong>NCS (Núcleo de Consultoria e Serviços)</strong> para transformar a prospecção da Lydia numa máquina previsível de agendamentos e fechamentos.
+                </p>
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                    <h3 class="font-bold text-blue-900 mb-2">O nosso foco atuará em 3 pilares:</h3>
+                    <ul class="space-y-2 text-sm text-blue-800">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i> <strong>Prospecção Algorítmica:</strong> Captação ativa focada em ICP (Ideal Customer Profile) utilizando dados e ferramentas de inteligência.</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i> <strong>Qualificação BANT Adaptada:</strong> Filtro cirúrgico nas primeiras interações para garantir que o Closer só receba leads com dores reais e orçamento.</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i> <strong>Gestão de Handoff:</strong> Redução a zero da perda de informação entre o momento em que o lead diz "sim" e a reunião de fechamento.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 2. Escopo de Entregas -->
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-200 pb-2">
+                    <i data-lucide="layers" class="text-blue-600"></i> 2. Escopo de Serviços (Entregáveis)
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="border border-slate-200 p-5 rounded-xl">
+                        <h3 class="font-bold text-slate-900 mb-3 flex items-center gap-2"><i data-lucide="phone-outgoing" class="w-4 h-4 text-blue-500"></i> Operação Front-line (SDR)</h3>
+                        <ul class="text-sm text-slate-600 space-y-2">
+                            <li>• Prospecção ativa multicanal (LinkedIn/WhatsApp).</li>
+                            <li>• Execução da cadência de Follow-up (7 dias).</li>
+                            <li>• Sondagem e agendamento de reuniões qualificadas.</li>
+                            <li>• Manutenção de relacionamento no funil.</li>
+                        </ul>
+                    </div>
+                    <div class="border border-slate-200 p-5 rounded-xl">
+                        <h3 class="font-bold text-slate-900 mb-3 flex items-center gap-2"><i data-lucide="settings-2" class="w-4 h-4 text-emerald-500"></i> Engenharia RevOps</h3>
+                        <ul class="text-sm text-slate-600 space-y-2">
+                            <li>• Criação e otimização de Scripts de Abordagem.</li>
+                            <li>• Desenho do POP (Procedimento Operacional).</li>
+                            <li>• Estruturação de dados no CRM para previsibilidade.</li>
+                            <li>• Análise semanal de gargalos de conversão.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Carga Horária e Modelo -->
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-200 pb-2">
+                    <i data-lucide="clock" class="text-blue-600"></i> 3. Modelo de Atuação (Híbrido)
+                </h2>
+                <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                    Para garantir o máximo de eficiência e proteção jurídica de prestação de serviços (sem vínculo empregatício), o escopo será executado num formato híbrido de alta performance:
+                </p>
+                <div class="flex gap-4">
+                    <div class="flex-1 bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <p class="text-3xl font-black text-slate-900 mb-1">16h <span class="text-sm font-normal text-slate-500">/semana</span></p>
+                        <p class="text-xs font-bold text-slate-700 uppercase">Operação Remota</p>
+                        <p class="text-[10px] text-slate-500 mt-1">Prospecção, CRM, Follow-ups.</p>
+                    </div>
+                    <div class="flex-1 bg-slate-50 p-4 rounded-lg border border-slate-200 text-center">
+                        <p class="text-3xl font-black text-slate-900 mb-1">04h <span class="text-sm font-normal text-slate-500">/semana</span></p>
+                        <p class="text-xs font-bold text-slate-700 uppercase">Presencial (Tecnopuc)</p>
+                        <p class="text-[10px] text-slate-500 mt-1">Alinhamento, Estratégia, Reuniões.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Investimento e Remuneração -->
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-200 pb-2">
+                    <i data-lucide="coins" class="text-blue-600"></i> 4. Condições Comerciais
+                </h2>
+                <div class="bg-slate-900 text-white p-6 rounded-xl shadow-lg">
+                    <div class="grid md:grid-cols-2 gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-700">
+                        <div class="space-y-4">
+                            <h3 class="text-blue-400 font-mono text-xs uppercase tracking-widest">Base de Operação (Retainer)</h3>
+                            <p class="text-4xl font-black">R$ 2.500<span class="text-lg text-slate-400 font-normal">/mês</span></p>
+                            <p class="text-sm text-slate-400">Fee fixo mensal referente à garantia da carga horária, setup de inteligência NCS e gestão do funil.</p>
+                        </div>
+                        <div class="pt-6 md:pt-0 md:pl-8 space-y-4">
+                            <h3 class="text-emerald-400 font-mono text-xs uppercase tracking-widest">Acelerador (Variável)</h3>
+                            <div class="space-y-2">
+                                <p class="text-lg font-bold flex items-center gap-2"><i data-lucide="plus" class="text-emerald-500 w-4 h-4"></i> R$ [A Definir] <span class="text-sm font-normal text-slate-400">por Reunião Agendada</span></p>
+                                <p class="text-lg font-bold flex items-center gap-2"><i data-lucide="plus" class="text-emerald-500 w-4 h-4"></i> [ X ]% <span class="text-sm font-normal text-slate-400">sobre Negócios Fechados</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">*Os percentuais exatos do acelerador serão definidos em conjunto após avaliação do Ticket Médio (LTV) da Lydia na reunião de Kickoff.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quebra de página para impressão -->
+            <div class="print-break"></div>
+
+            <!-- 5. Termos Legais e Contrato -->
+            <section class="text-xs text-slate-600 leading-relaxed text-justify space-y-4">
+                <h2 class="text-xl font-bold text-slate-900 mb-4 border-b border-slate-200 pb-2">
+                    5. Minuta Legal e Normas Internacionais
+                </h2>
+                
+                <p><span class="clause-number">5.1. NATUREZA DA RELAÇÃO:</span> As Partes declaram que o presente instrumento não estabelece qualquer vínculo empregatício, societário ou de representação comercial. O HUB NTC (Contratada) atua de forma independente e autônoma na modalidade B2B (PJ).</p>
+                
+                <p><span class="clause-number">5.2. PRAZO E RENOVAÇÃO:</span> O presente acordo possui um ciclo inicial de estruturação de <strong>03 (três) meses</strong>. Ao fim do período, havendo interesse mútuo e atingimento dos KPIs, o contrato é renovado automaticamente por períodos iguais ou superiores, com revisão de metas do comissionamento.</p>
+                
+                <p><span class="clause-number">5.3. RESCISÃO (QUEBRA DE CONTRATO):</span> O contrato pode ser rescindido por qualquer uma das partes, sem incidência de multa, mediante aviso prévio formalizado por escrito com <strong>30 (trinta) dias</strong> de antecedência. Durante o aviso prévio, os serviços e pagamentos mantêm-se normais para garantir um handoff seguro.</p>
+                
+                <p><span class="clause-number">5.4. PROTEÇÃO DE DADOS (LGPD / GDPR):</span> A Contratada compromete-se a tratar todos os dados de <i>leads</i> e clientes finais da Lydia estritamente em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Os dados gerados durante a prospecção pertencem exclusivamente à Lydia.</p>
+
+                <p><span class="clause-number">5.5. PROPRIEDADE INTELECTUAL E CONFIDENCIALIDADE (NDA):</span> Os métodos de estruturação, <i>frameworks</i> (NCS, AFZ), planilhas de gestão e arquiteturas operacionais fornecidas pelo HUB NTC são de sua propriedade intelectual exclusiva. A Lydia compromete-se a não replicar ou comercializar os frameworks de estruturação sem autorização. Todas as informações estratégicas da Lydia são tratadas sob estrito Acordo de Confidencialidade (NDA), não podendo ser partilhadas com concorrentes.</p>
+            </section>
+
+            <!-- Assinaturas -->
+            <section class="pt-12 mt-12 border-t border-slate-200">
+                <div class="grid grid-cols-2 gap-12">
+                    <div class="text-center">
+                        <div class="w-full h-px bg-slate-300 mb-2"></div>
+                        <p class="font-bold text-slate-900 text-sm">Natã Cardoso</p>
+                        <p class="text-xs text-slate-500">Hub NTC | Consultor RevOps (Contratada)</p>
+                        <p class="text-xs text-slate-400 mt-1">CNPJ: [Inserir CNPJ]</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-full h-px bg-slate-300 mb-2"></div>
+                        <p class="font-bold text-slate-900 text-sm">Representante Legal</p>
+                        <p class="text-xs text-slate-500">Lydia - Aceleração de Leads (Contratante)</p>
+                        <p class="text-xs text-slate-400 mt-1">CNPJ: [Inserir CNPJ Lydia]</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        // Atualiza a data automaticamente
+        const dateOptions = { month: 'long', year: 'numeric' };
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR', dateOptions).replace(/^\w/, (c) => c.toUpperCase());
+    </script>
+</body>
+</html>

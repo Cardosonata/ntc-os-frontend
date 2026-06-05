@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brandbook | Identidade e Cultura Hub NTC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #020617; color: #f8fafc; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .font-mono { font-family: 'Fira Code', monospace; }
+        
+        .glass-card { 
+            background: rgba(15, 23, 42, 0.6); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255,255,255,0.1); 
+        }
+
+        /* Efeito Malha de Dados */
+        .data-grid {
+            background-image: 
+                radial-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px),
+                radial-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Animação Logo NCS Infinito */
+        .infinity-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 4s ease-in-out infinite alternate;
+        }
+        @keyframes draw {
+            0% { stroke-dashoffset: 1000; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        /* Cores da Paleta */
+        .swatch-hub { background-color: #10b981; } /* Emerald */
+        .swatch-ncs { background-color: #3b82f6; } /* Blue */
+        .swatch-oni { background-color: #14b8a6; } /* Teal */
+        .swatch-seap { background-color: #6366f1; } /* Indigo */
+        .swatch-natec { background-color: #ea580c; } /* Orange */
+        .swatch-kati { background-color: #eab308; } /* Yellow */
+    </style>
+</head>
+<body class="data-grid relative">
+
+    <!-- Efeitos de Luz de Fundo -->
+    <div class="fixed top-0 left-1/4 w-[500px] h-[500px] bg-emerald-900/20 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-0 right-1/4 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+
+    <nav class="sticky top-0 z-50 glass-card border-b-0 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i data-lucide="hexagon" class="text-emerald-500 w-6 h-6"></i>
+                <span class="font-black text-xl tracking-tight">HUB NTC <span class="text-emerald-500 font-mono font-normal text-sm">/brandbook</span></span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-mono text-slate-400">
+                <a href="#conceito" class="hover:text-emerald-400">01. Conceito</a>
+                <a href="#cores" class="hover:text-emerald-400">02. Paletas</a>
+                <a href="#tipografia" class="hover:text-emerald-400">03. Tipografia</a>
+                <a href="#cultura" class="hover:text-emerald-400">04. Cultura & Tom</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Header -->
+        <header class="text-center py-20 border-b border-slate-800">
+            <h1 class="text-5xl md:text-7xl font-black tracking-tighter mb-6 uppercase">
+                O DNA dos <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-500">Dados</span>
+            </h1>
+            <p class="text-xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed">
+                Este é o repositório oficial da identidade visual, cultura e normas de comunicação do Ecossistema NTC. Minimalista. Memorável. Escalável.
+            </p>
+        </header>
+
+        <!-- 01. Conceito da Marca -->
+        <section id="conceito" class="py-20 border-b border-slate-800">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-xs font-mono text-emerald-500 mb-2 tracking-widest">01. CONCEITO DA LOGO</h2>
+                    <h3 class="text-4xl font-bold mb-6">O Dado & O Infinito</h3>
+                    <div class="space-y-4 text-slate-400">
+                        <p>
+                            A genialidade da marca reside no duplo sentido da palavra <strong>"Dado"</strong>. Em estatística, representa a nossa base analítica. No plano físico, é um poliedro onde suas faces representam probabilidades.
+                        </p>
+                        <p>
+                            <strong>Os 5 Pontos do Dado:</strong> Representam perfeitamente os 5 pilares do ecossistema atuando em conjunto (NCS, ONI, SEAP, NaTEC, KATI).
+                        </p>
+                        <p>
+                            <strong>A Assinatura NCS:</strong> A fonte cursiva minimalista corta a forma geométrica numa diagonal ascendente (representando crescimento). As curvas do <em>'c'</em> e do <em>'s'</em> se entrelaçam formando sutilmente o símbolo do infinito (∞), que ilustra o ciclo contínuo do método RevOps (Melhoria Perpétua).
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- SVG Conceitual da Logo Gerado com Código -->
+                <div class="glass-card rounded-3xl p-12 flex items-center justify-center relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-emerald-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                    
+                    <svg viewBox="0 0 200 200" class="w-64 h-64 drop-shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+                        <!-- O Dado / Hexágono Isométrico (Representando o Cubo) -->
+                        <polygon points="100,10 180,50 180,150 100,190 20,150 20,50" fill="none" stroke="#1e293b" stroke-width="4"/>
+                        <!-- Linhas internas do cubo -->
+                        <line x1="100" y1="100" x2="100" y2="190" stroke="#1e293b" stroke-width="4"/>
+                        <line x1="100" y1="100" x2="20" y2="50" stroke="#1e293b" stroke-width="4"/>
+                        <line x1="100" y1="100" x2="180" y2="50" stroke="#1e293b" stroke-width="4"/>
+                        
+                        <!-- Os 5 Pontos (Nós do Hub) -->
+                        <circle cx="100" cy="10" r="6" fill="#10b981"/>
+                        <circle cx="180" cy="50" r="6" fill="#3b82f6"/>
+                        <circle cx="180" cy="150" r="6" fill="#ea580c"/>
+                        <circle cx="20" cy="150" r="6" fill="#6366f1"/>
+                        <circle cx="20" cy="50" r="6" fill="#eab308"/>
+
+                        <!-- Assinatura NCS (Diagonal Ascendente + Infinito Implícito) -->
+                        <path class="infinity-path" d="M 40,140 C 60,110 80,120 100,100 C 130,70 160,80 140,100 C 120,120 100,110 120,90 C 140,70 170,80 180,60" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. Paletas de Cores -->
+        <section id="cores" class="py-20 border-b border-slate-800">
+            <h2 class="text-xs font-mono text-emerald-500 mb-2 tracking-widest text-center">02. IDENTIDADE CROMÁTICA</h2>
+            <h3 class="text-4xl font-bold mb-12 text-center">O Espectro do Ecossistema</h3>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- Hub NTC -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col group">
+                    <div class="h-24 w-full rounded-xl swatch-hub mb-4 group-hover:scale-105 transition-transform origin-bottom shadow-[0_0_20px_rgba(16,185,129,0.4)]"></div>
+                    <h4 class="font-bold text-sm mb-1">Hub NTC</h4>
+                    <p class="text-xs font-mono text-slate-400 mb-2">Emerald #10b981</p>
+                    <p class="text-[10px] text-slate-500">Crescimento, Dados, Visão Global.</p>
+                </div>
+                <!-- NCS -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col group">
+                    <div class="h-24 w-full rounded-xl swatch-ncs mb-4 group-hover:scale-105 transition-transform origin-bottom shadow-[0_0_20px_rgba(59,130,246,0.4)]"></div>
+                    <h4 class="font-bold text-sm mb-1">NCS</h4>
+                    <p class="text-xs font-mono text-slate-400 mb-2">Corporate #3b82f6</p>
+                    <p class="text-[10px] text-slate-500">Confiança B2B, Processos, Lógica.</p>
+                </div>
+                <!-- ONI -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col group">
+                    <div class="h-24 w-full rounded-xl swatch-oni mb-4 group-hover:scale-105 transition-transform origin-bottom shadow-[0_0_20px_rgba(20,184,166,0.4)]"></div>
+                    <h4 class="font-bold text-sm mb-1">ONI Tech</h4>
+                    <p class="text-xs font-mono text-slate-400 mb-2">Teal #14b8a6</p>
+                    <p class="text-[10px] text-slate-500">Código, Matriz, Hiperautomação.</p>
+                </div>
+                <!-- SEAP -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col group">
+                    <div class="h-24 w-full rounded-xl swatch-seap mb-4 group-hover:scale-105 transition-transform origin-bottom shadow-[0_0_20px_rgba(99,102,241,0.4)]"></div>
+                    <h4 class="font-bold text-sm mb-1">SEAP</h4>
+                    <p class="text-xs font-mono text-slate-400 mb-2">Indigo #6366f1</p>
+                    <p class="text-[10px] text-slate-500">Transformação, Educação, Futuro.</p>
+                </div>
+                <!-- NaTEC -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col group">
+                    <div class="h-24 w-full rounded-xl swatch-natec mb-4 group-hover:scale-105 transition-transform origin-bottom shadow-[0_0_20px_rgba(234,88,12,0.4)]"></div>
+                    <h4 class="font-bold text-sm mb-1">NaTEC</h4>
+                    <p class="text-xs font-mono text-slate-400 mb-2">Orange #ea580c</p>
+                    <p class="text-[10px] text-slate-500">Ação, Energia, Botão REC (Criatividade).</p>
+                </div>
+                <!-- KATI -->
+                <div class="glass-card rounded-2xl p-4 flex flex-col group">
+                    <div class="h-24 w-full rounded-xl swatch-kati mb-4 group-hover:scale-105 transition-transform origin-bottom shadow-[0_0_20px_rgba(234,179,8,0.4)]"></div>
+                    <h4 class="font-bold text-sm mb-1">KATI</h4>
+                    <p class="text-xs font-mono text-slate-400 mb-2">Yellow #eab308</p>
+                    <p class="text-[10px] text-slate-500">Varejo, Alerta de Ofertas, Atenção.</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 glass-card p-6 rounded-2xl flex items-center gap-6">
+                <div class="w-16 h-16 rounded-full bg-slate-950 border-2 border-slate-800 shrink-0"></div>
+                <div>
+                    <h4 class="font-bold mb-1">Cores Neutras (Backgrounds)</h4>
+                    <p class="text-sm text-slate-400 font-mono">Dark Slate #020617 | O vazio infinito de onde os dados emergem. Usado em 90% dos fundos dos nossos sites para transmitir sofisticação.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Tipografia -->
+        <section id="tipografia" class="py-20 border-b border-slate-800">
+            <h2 class="text-xs font-mono text-emerald-500 mb-2 tracking-widest text-center">03. HIERARQUIA TEXTUAL</h2>
+            <h3 class="text-4xl font-bold mb-12 text-center">A Voz Escrita</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Fonte 1 -->
+                <div class="glass-card p-8 rounded-3xl">
+                    <div class="flex justify-between items-center mb-8 border-b border-slate-800 pb-4">
+                        <h4 class="text-2xl font-bold">Inter</h4>
+                        <span class="text-xs font-mono bg-slate-800 px-2 py-1 rounded">Primária</span>
+                    </div>
+                    <p class="text-5xl font-black mb-4">Aa Bb Cc</p>
+                    <p class="text-xl font-medium mb-4">A clareza antes da beleza.</p>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Utilizada em títulos (Headings), parágrafos e botões. É uma fonte "Sans-Serif" altamente legível, inspirada em corporações de tecnologia como Apple e Stripe. Transmite seriedade e confiança institucional.
+                    </p>
+                </div>
+
+                <!-- Fonte 2 -->
+                <div class="glass-card p-8 rounded-3xl">
+                    <div class="flex justify-between items-center mb-8 border-b border-slate-800 pb-4">
+                        <h4 class="text-2xl font-bold font-mono">Fira Code</h4>
+                        <span class="text-xs font-mono bg-emerald-900/30 text-emerald-400 border border-emerald-500/30 px-2 py-1 rounded">Secundária / Tech</span>
+                    </div>
+                    <p class="text-5xl font-mono font-bold mb-4">{"< />"}</p>
+                    <p class="text-xl font-mono mb-4">console.log('Hub NTC');</p>
+                    <p class="text-sm text-slate-400 leading-relaxed font-sans">
+                        Fonte Monoespaçada. Utilizada exclusivamente em etiquetas, metadados, identificadores técnicos e dashboards da ONI. Ela injeta o "DNA Hacker" da Ciência de Dados na estética visual da marca.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Cultura & Tom de Comunicação -->
+        <section id="cultura" class="py-20">
+            <h2 class="text-xs font-mono text-emerald-500 mb-2 tracking-widest text-center">04. DIRETRIZES GERAIS</h2>
+            <h3 class="text-4xl font-bold mb-12 text-center">Cultura, Normas e Tom de Voz</h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl hover:border-emerald-500/50 transition">
+                    <i data-lucide="message-square-dashed" class="text-emerald-500 w-8 h-8 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Tom "Gaucho-Tech"</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        A marca não esconde suas raízes, ela as eleva. O tom de voz mescla o rigor e a frieza dos dados com a hospitalidade, energia e firmeza da cultura do Rio Grande do Sul. É um atendimento próximo, forte e sem enrolação ("direto ao ponto").
+                    </p>
+                </div>
+                
+                <div class="glass-card p-6 rounded-2xl hover:border-blue-500/50 transition">
+                    <i data-lucide="zap" class="text-blue-500 w-8 h-8 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Foco no Problema</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        O Hub NTC não vê problemas, vê possibilidades de automação. Na comunicação escrita (Copys), nunca vitimizamos o cliente. Nós expomos a "latência", mostramos o "sangramento" do funil e oferecemos o "torniquete" de dados.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl hover:border-orange-500/50 transition">
+                    <i data-lucide="layout-grid" class="text-orange-500 w-8 h-8 mb-4"></i>
+                    <h4 class="font-bold text-lg mb-2">Regra do Minimalismo</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Nas artes da NaTEC e nas apresentações do NCS: Menos texto, mais gráficos. O espaço negativo (fundo preto) é nosso aliado. O design deve respirar. Se não tiver função (A Fazer, Meta ou Disciplina), remova da tela.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-800 bg-[#01040f] py-8 text-center text-sm font-mono text-slate-500">
+        <p>Hub NTC // Brandbook & Culture Guide // v1.0.0</p>
+        <p class="mt-2 text-[10px]">Desenvolvido por ONI_Tech</p>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTC OS — Dashboard Interno</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --ntc-green: #1D9E75;
+  --ntc-green-light: #E1F5EE;
+  --ntc-amber: #BA7517;
+  --ntc-amber-light: #FAEEDA;
+  --ntc-blue: #185FA5;
+  --ntc-blue-light: #E6F1FB;
+  --ntc-red: #A32D2D;
+  --ntc-red-light: #FCEBEB;
+  --ntc-purple: #534AB7;
+  --ntc-purple-light: #EEEDFE;
+  --ntc-coral: #993C1D;
+  --ntc-coral-light: #FAECE7;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-background-tertiary: #f1f5f9;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-tertiary: #64748b;
+  --color-border-secondary: #cbd5e1;
+  --color-border-tertiary: #e2e8f0;
+  --border-radius-md: 6px;
+  --border-radius-lg: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { margin: 0; padding: 0; background-color: var(--color-background-tertiary); }
+
+.ntcos-root {
+  font-family: var(--font-sans);
+  background: var(--color-background-tertiary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: var(--color-background-primary);
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 28px; height: 28px;
+  background: var(--ntc-green);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px;
+}
+
+.brand-name {
+  font-size: 15px; font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: -0.3px;
+  text-decoration: none;
+}
+
+.brand-version {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  padding: 2px 6px;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-mono);
+}
+
+.role-switcher {
+  display: flex;
+  gap: 6px;
+  background: var(--color-background-secondary);
+  padding: 3px;
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-tertiary);
+}
+
+.role-btn {
+  padding: 4px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--color-text-secondary);
+  background: transparent;
+}
+
+.role-btn.active {
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  border: 0.5px solid var(--color-border-secondary);
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--color-background-primary);
+  border-right: 0.5px solid var(--color-border-tertiary);
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-section {
+  padding: 0 8px;
+  margin-bottom: 8px;
+}
+
+.sidebar-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--border-radius-md);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.1s;
+  color: var(--color-text-secondary);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+}
+
+.nav-item:hover { background: var(--color-background-secondary); }
+.nav-item.active {
+  background: var(--ntc-green-light);
+  color: #085041;
+  font-weight: 500;
+}
+
+.nav-item .ti { font-size: 16px; }
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  background: var(--ntc-red-light);
+  color: var(--ntc-red);
+  padding: 1px 5px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.nav-badge.green {
+  background: var(--ntc-green-light);
+  color: #085041;
+}
+
+.main {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.page-sub {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.kpi-label {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+}
+
+.kpi-delta {
+  font-size: 11px;
+  color: var(--ntc-green);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.kpi-delta.neg { color: var(--ntc-red); }
+
+.section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.card-title .ti { font-size: 16px; color: var(--color-text-secondary); }
+
+.card-action {
+  font-size: 12px;
+  color: var(--ntc-blue);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-weight: 500;
+}
+
+.kanban-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kanban-stage {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-tertiary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stage-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.stage-dot.yellow { background: #EF9F27; }
+.stage-dot.blue   { background: #378ADD; }
+.stage-dot.purple { background: #7F77DD; }
+
+.lead-card {
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.lead-name {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.lead-meta {
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lead-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.badge-pm2 { background: var(--ntc-green-light); color: #085041; }
+.badge-pm1 { background: var(--ntc-blue-light); color: var(--ntc-blue); }
+.badge-sla { background: var(--ntc-red-light); color: var(--ntc-red); }
+
+.bant-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.bant-pip {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border-tertiary);
+}
+.bant-pip.ok { background: var(--ntc-green); }
+
+.afz-section { margin-bottom: 16px; }
+
+.afz-header {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  font-size: 13px;
+}
+
+.task-item:last-child { border-bottom: none; }
+
+.task-check {
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  border: 0.5px solid var(--color-border-secondary);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background: var(--color-background-secondary);
+  cursor: pointer;
+}
+
+.task-done .task-check {
+  background: var(--ntc-green);
+  border-color: var(--ntc-green);
+  color: #fff;
+}
+
+.task-title {
+  flex: 1;
+  color: var(--color-text-primary);
+}
+
+.task-done .task-title {
+  color: var(--color-text-tertiary);
+  text-decoration: line-through;
+}
+
+.task-branch {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.branch-ncs { background: var(--ntc-green-light); color: #085041; }
+.branch-oni { background: var(--ntc-blue-light); color: var(--ntc-blue); }
+
+.prio-q1 { color: #E24B4A; }
+.prio-q2 { color: #378ADD; }
+
+.handoff-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  font-size: 13px;
+}
+
+.handoff-item:last-child { border-bottom: none; }
+
+.handoff-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.ho-oni { background: var(--ntc-blue-light); color: var(--ntc-blue); }
+.ho-natec { background: var(--ntc-coral-light); color: var(--ntc-coral); }
+
+.handoff-body { flex: 1; }
+.handoff-title { font-weight: 600; color: var(--color-text-primary); margin-bottom: 3px; }
+.handoff-sub { color: var(--color-text-tertiary); font-size: 12px; }
+.handoff-status {
+  font-size: 10px; padding: 3px 8px; border-radius: 8px; font-weight: 600; height: fit-content;
+}
+.hs-pending { background: var(--ntc-amber-light); color: var(--ntc-amber); }
+.hs-done { background: var(--ntc-green-light); color: #085041; }
+
+.focus-bar-wrap { margin-bottom: 16px; }
+.focus-bar-label {
+  display: flex; justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.focus-bar-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  overflow: hidden;
+}
+.focus-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ntc-green);
+  transition: width 0.3s;
+}
+
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600;
+}
+
+.av-natec { background: var(--ntc-coral-light); color: var(--ntc-coral); }
+.av-ncs   { background: var(--ntc-green-light); color: #085041; }
+
+.warn-banner {
+  background: var(--ntc-amber-light);
+  border: 0.5px solid #FAC775;
+  border-radius: var(--border-radius-md);
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--ntc-amber);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="ntcos-root">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon"><i class="ti ti-circuit-board" aria-hidden="true"></i></div>
+      <a href="index.html" class="brand-name hover:text-emerald-600 transition">NTC OS</a>
+      <span class="brand-version">v1.0-beta</span>
+    </div>
+    <div class="role-switcher">
+      <button class="role-btn active" id="btn-head" onclick="switchRole('head')">
+        <i class="ti ti-crown" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>Head NCS
+      </button>
+      <button class="role-btn" id="btn-pr" onclick="switchRole('pr')">
+        <i class="ti ti-palette" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>PR NaTEC
+      </button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Overview</div>
+        <button class="nav-item active" onclick="switchView('dashboard')">
+          <i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard
+        </button>
+      </div>
+      <div class="sidebar-section" id="nav-crm">
+        <div class="sidebar-label">CRM (A.R.R.)</div>
+        <button class="nav-item" onclick="switchView('pipeline')">
+          <i class="ti ti-funnel" aria-hidden="true"></i> Pipeline
+          <span class="nav-badge" id="badge-leads">7</span>
+        </button>
+        <button class="nav-item" onclick="switchView('handoffs')">
+          <i class="ti ti-arrows-exchange" aria-hidden="true"></i> Handoffs
+          <span class="nav-badge" id="badge-handoffs">2</span>
+        </button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">ERP (AFZ)</div>
+        <button class="nav-item" onclick="switchView('tasks')">
+          <i class="ti ti-checkbox" aria-hidden="true"></i> Tarefas
+          <span class="nav-badge green" id="badge-tasks">3</span>
+        </button>
+        <button class="nav-item" id="nav-pops" onclick="switchView('pops')">
+          <i class="ti ti-file-text" aria-hidden="true"></i> POPs
+        </button>
+      </div>
+      
+      <div class="mt-auto sidebar-section pt-4 border-t border-slate-200">
+        <a href="index.html" class="nav-item text-slate-500 hover:text-red-500">
+          <i class="ti ti-door-exit" aria-hidden="true"></i> Sair para Portal
+        </a>
+      </div>
+    </nav>
+
+    <main class="main">
+
+      <div class="view active" id="view-dashboard">
+        <div class="page-header">
+          <div>
+            <div class="page-title" id="dash-title">Head NCS — Painel Estratégico</div>
+            <div class="page-sub" id="dash-sub">Pipeline A.R.R. · Método AFZ · Handoffs ativos</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="avatar av-ncs" id="dash-avatar">NC</div>
+          </div>
+        </div>
+
+        <div id="warn-sla" class="warn-banner">
+          <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+          <span><strong>SLA violado</strong> — Lead "Escola Alpha" sem primeiro contato há 3h 12min.</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="ti ti-users" aria-hidden="true" style="font-size:14px;color:var(--color-text-tertiary)"></i><span id="kpi1-label">Leads ativos</span></div>
+            <div class="kpi-value" id="kpi1-val">7</div>
+            <div class="kpi-delta" id="kpi1-delta">↑ +3 esta semana</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="ti ti-chart-line" aria-hidden="true" style="font-size:14px;color:var(--color-text-tertiary)"></i><span id="kpi2-label">Win Rate</span></div>
+            <div class="kpi-value" id="kpi2-val">68%</div>
+            <div class="kpi-delta" id="kpi2-delta">↑ vs 52% mês anterior</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="ti ti-clock" aria-hidden="true" style="font-size:14px;color:var(--color-text-tertiary)"></i><span id="kpi3-label">Cycle Time</span></div>
+            <div class="kpi-value" id="kpi3-val">11.4d</div>
+            <div class="kpi-delta" id="kpi3-delta">Meta: &lt; 14 dias ✓</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><i class="ti ti-coin" aria-hidden="true" style="font-size:14px;color:var(--color-text-tertiary)"></i><span id="kpi4-label">Receita Won</span></div>
+            <div class="kpi-value" id="kpi4-val">R$38k</div>
+            <div class="kpi-delta neg" id="kpi4-delta">↓ Meta: R$50k/mês</div>
+          </div>
+        </div>
+
+        <div class="section-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-funnel" aria-hidden="true"></i>Pipeline A.R.R.</div>
+              <button class="card-action" onclick="switchView('pipeline')">Ver tudo →</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div>
+                <div class="kanban-stage"><span class="stage-dot yellow"></span>Ação — Contato (SLA 2h)</div>
+                <div class="kanban-col">
+                  <div class="lead-card">
+                    <div style="display:flex;justify-content:space-between;align-items:start">
+                      <div class="lead-name">Escola Alpha LTDA</div>
+                      <span class="lead-badge badge-sla">SLA ⚠</span>
+                    </div>
+                    <div class="lead-meta"><span>Lucas O.</span><span>3h sem contato</span></div>
+                    <div class="bant-row">
+                      <div class="bant-pip"></div><div class="bant-pip"></div>
+                      <div class="bant-pip"></div><div class="bant-pip"></div>
+                    </div>
+                  </div>
+                  <div class="lead-card">
+                    <div style="display:flex;justify-content:space-between;align-items:start">
+                      <div class="lead-name">Contabilidade RS</div>
+                      <span class="lead-badge badge-pm1">PM1</span>
+                    </div>
+                    <div class="lead-meta"><span>Ana P.</span><span>40min atrás</span></div>
+                    <div class="bant-row">
+                      <div class="bant-pip"></div><div class="bant-pip"></div>
+                      <div class="bant-pip"></div><div class="bant-pip"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="kanban-stage"><span class="stage-dot purple"></span>Reação — Proposta Enviada</div>
+                <div class="lead-card">
+                  <div style="display:flex;justify-content:space-between;align-items:start">
+                    <div class="lead-name">MedGroup Clínicas</div>
+                    <span class="lead-badge badge-pm2">PM2</span>
+                  </div>
+                  <div class="lead-meta"><span>Valor: R$12k</span><span>BANT: 3/4</span></div>
+                  <div class="bant-row">
+                    <div class="bant-pip ok"></div><div class="bant-pip ok"></div>
+                    <div class="bant-pip ok"></div><div class="bant-pip"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-checkbox" aria-hidden="true"></i>Tarefas AFZ — Hoje</div>
+              <button class="card-action" onclick="switchView('tasks')">Ver board →</button>
+            </div>
+            <div class="afz-section">
+              <div class="afz-header"><span class="prio-q1">●</span> Q1 Urgente + Importante</div>
+              <div class="task-item">
+                <div class="task-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+                <div class="task-title" id="t1">Enviar proposta MedGroup (PM2)</div>
+                <span class="task-branch branch-ncs">NCS</span>
+              </div>
+              <div class="task-item task-done">
+                <div class="task-check"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></div>
+                <div class="task-title">Ativar handoff ONI — cliente Cia Diesel</div>
+                <span class="task-branch branch-oni">ONI</span>
+              </div>
+            </div>
+            <div class="afz-section">
+              <div class="afz-header"><span class="prio-q2">●</span> Q2 Importante · Planejar</div>
+              <div class="task-item">
+                <div class="task-check"></div>
+                <div class="task-title">Revisar POP-COM-001 (Funil B2B)</div>
+                <span class="task-branch branch-ncs">NCS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>Handoffs pendentes</div>
+              <button class="card-action" onclick="switchView('handoffs')">Gerenciar →</button>
+            </div>
+            <div class="handoff-item">
+              <div class="handoff-icon ho-oni"><i class="ti ti-code" aria-hidden="true"></i></div>
+              <div class="handoff-body">
+                <div class="handoff-title">NCS → ONI: Setup Cia Diesel</div>
+                <div class="handoff-sub">Configurar n8n + Workspace · PM2</div>
+              </div>
+              <span class="handoff-status hs-pending">Pendente</span>
+            </div>
+            <div class="handoff-item">
+              <div class="handoff-icon ho-natec"><i class="ti ti-video" aria-hidden="true"></i></div>
+              <div class="handoff-body">
+                <div class="handoff-title">NCS → NaTEC: Case mídia Hoepers</div>
+                <div class="handoff-sub">Roteirizar vlog de resultado</div>
+              </div>
+              <span class="handoff-status hs-done">Aceito</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="ti ti-focus" aria-hidden="true"></i>Horas de Foco — Mês</div>
+            </div>
+            <div class="focus-bar-wrap">
+              <div class="focus-bar-label"><span>Horas deep-work</span><span>31.5h / 40h</span></div>
+              <div class="focus-bar-track"><div class="focus-bar-fill" style="width:78%"></div></div>
+            </div>
+            <div class="focus-bar-wrap">
+              <div class="focus-bar-label"><span>Módulos SEAP concluídos</span><span>4 / 6</span></div>
+              <div class="focus-bar-track"><div class="focus-bar-fill" style="width:66%;background:#7F77DD"></div></div>
+            </div>
+            <div class="focus-bar-wrap">
+              <div class="focus-bar-label"><span>Leads convertidos</span><span>3 / 5 (meta)</span></div>
+              <div class="focus-bar-track"><div class="focus-bar-fill" style="width:60%;background:#378ADD"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+var currentRole = 'head';
+var currentView = 'dashboard';
+
+function switchRole(role) {
+  currentRole = role;
+  document.getElementById('btn-head').classList.toggle('active', role === 'head');
+  document.getElementById('btn-pr').classList.toggle('active', role === 'pr');
+
+  var navCrm = document.getElementById('nav-crm');
+  var warn = document.getElementById('warn-sla');
+  var title = document.getElementById('dash-title');
+  var sub = document.getElementById('dash-sub');
+  var avatar = document.getElementById('dash-avatar');
+
+  if (role === 'head') {
+    navCrm.style.display = '';
+    warn.style.display = 'flex';
+    title.textContent = 'Head NCS — Painel Estratégico';
+    sub.textContent = 'Pipeline A.R.R. · Método AFZ · Handoffs ativos';
+    avatar.textContent = 'NC';
+    avatar.className = 'avatar av-ncs';
+    document.getElementById('kpi1-label').textContent = 'Leads ativos';
+    document.getElementById('kpi1-val').textContent = '7';
+    document.getElementById('kpi1-delta').textContent = '↑ +3 esta semana';
+    document.getElementById('kpi2-label').textContent = 'Win Rate';
+    document.getElementById('kpi2-val').textContent = '68%';
+    document.getElementById('kpi2-delta').textContent = '↑ vs 52% mês anterior';
+    document.getElementById('kpi3-label').textContent = 'Cycle Time';
+    document.getElementById('kpi3-val').textContent = '11.4d';
+    document.getElementById('kpi3-delta').textContent = 'Meta: < 14 dias ✓';
+    document.getElementById('kpi4-label').textContent = 'Receita Won';
+    document.getElementById('kpi4-val').textContent = 'R$38k';
+    document.getElementById('kpi4-delta').textContent = '↓ Meta: R$50k/mês';
+    document.getElementById('kpi4-delta').className = 'kpi-delta neg';
+    document.getElementById('badge-leads').style.display = '';
+    document.getElementById('badge-handoffs').style.display = '';
+    document.getElementById('t1').textContent = 'Enviar proposta MedGroup (PM2)';
+  } else {
+    navCrm.style.display = 'none';
+    warn.style.display = 'none';
+    title.textContent = 'PR NaTEC — Painel Operacional';
+    sub.textContent = 'Foco · Produção · Colagens em andamento';
+    avatar.textContent = 'NT';
+    avatar.className = 'avatar av-natec';
+    document.getElementById('kpi1-label').textContent = 'Horas foco/mês';
+    document.getElementById('kpi1-val').textContent = '24h';
+    document.getElementById('kpi1-delta').textContent = '↑ +6h vs mês anterior';
+    document.getElementById('kpi2-label').textContent = 'Vídeos entregues';
+    document.getElementById('kpi2-val').textContent = '9';
+    document.getElementById('kpi2-delta').textContent = 'Meta mensal: 12';
+    document.getElementById('kpi2-delta').className = 'kpi-delta neg';
+    document.getElementById('kpi3-label').textContent = 'Módulos SEAP';
+    document.getElementById('kpi3-val').textContent = '5/8';
+    document.getElementById('kpi3-delta').textContent = 'Prazo: 30/06';
+    document.getElementById('kpi3-delta').className = 'kpi-delta';
+    document.getElementById('kpi4-label').textContent = 'Colagens ativas';
+    document.getElementById('kpi4-val').textContent = '3';
+    document.getElementById('kpi4-delta').textContent = 'Clients: Diesel, SEAP, Hub';
+    document.getElementById('kpi4-delta').className = 'kpi-delta';
+    document.getElementById('badge-leads').style.display = 'none';
+    document.getElementById('badge-handoffs').style.display = 'none';
+    document.getElementById('t1').textContent = 'Corte: vlog Cia Diesel (handoff NCS)';
+  }
+}
+
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll('.nav-item').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  event.currentTarget && event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>

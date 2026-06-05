@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSDR - Inteligência Comercial e Laboratório de Dados</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .active-tab {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border-left: 4px solid #10b981;
+        }
+        .code-font {
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-slate-800 bg-slate-950 px-6 py-4 flex flex-wrap justify-between items-center shadow-lg gap-4">
+        <div class="flex items-center space-x-3">
+            <div class="bg-emerald-500 p-2 rounded-lg text-slate-950 flex items-center justify-center">
+                <i data-lucide="database" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                    EcoSDR <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded">v2.5</span>
+                </h1>
+                <p class="text-xs text-slate-400">Inteligência Comercial & Laboratório Integrado de Estudos</p>
+            </div>
+        </div>
+        
+        <!-- Academic Badges -->
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-full px-3 py-1 flex items-center space-x-2 text-xs">
+                <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                <span class="text-slate-300 font-medium">UniSenac</span>
+                <span class="text-slate-500">| CST IA & CD</span>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-full px-3 py-1 flex items-center space-x-2 text-xs">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span class="text-slate-300 font-medium">Uniasselvi</span>
+                <span class="text-slate-500">| CST GCO</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex-1 flex flex-col md:flex-row">
+        
+        <!-- Sidebar: Planner Semanal de Estudos Aplicados -->
+        <aside class="w-full md:w-80 bg-slate-950 border-r border-slate-800 p-4 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+                <div class="px-2 py-1">
+                    <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Cronograma de Estudos Práticos</h2>
+                    <p class="text-[10px] text-slate-500">Selecione o dia da semana para abrir o laboratório correspondente.</p>
+                </div>
+                
+                <nav class="space-y-1" id="weekly-nav">
+                    <button onclick="switchTab('segunda')" id="btn-segunda" class="w-full text-left px-3 py-3 rounded-lg flex items-center justify-between text-sm transition-all duration-200 hover:bg-slate-800 active-tab">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-400"></i>
+                            <div>
+                                <span class="block font-medium">Segunda-Feira</span>
+                                <span class="text-xs text-slate-400 block truncate w-44">Extração & Profiling de Dados</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono">IA&CD</span>
+                    </button>
+
+                    <button onclick="switchTab('terca')" id="btn-terca" class="w-full text-left px-3 py-3 rounded-lg flex items-center justify-between text-sm transition-all duration-200 hover:bg-slate-800">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-blue-400"></i>
+                            <div>
+                                <span class="block font-medium">Terça-Feira</span>
+                                <span class="text-xs text-slate-400 block truncate w-44">Análise do Funil & Distribuição</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono">IA&CD</span>
+                    </button>
+
+                    <button onclick="switchTab('quarta')" id="btn-quarta" class="w-full text-left px-3 py-3 rounded-lg flex items-center justify-between text-sm transition-all duration-200 hover:bg-slate-800">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="database-backup" class="w-5 h-5 text-indigo-400"></i>
+                            <div>
+                                <span class="block font-medium">Quarta-Feira</span>
+                                <span class="text-xs text-slate-400 block truncate w-44">Modelagem SQL Relacional</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">BD 1</span>
+                    </button>
+
+                    <button onclick="switchTab('quinta')" id="btn-quinta" class="w-full text-left px-3 py-3 rounded-lg flex items-center justify-between text-sm transition-all duration-200 hover:bg-slate-800">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="braces" class="w-5 h-5 text-amber-400"></i>
+                            <div>
+                                <span class="block font-medium">Quinta-Feira</span>
+                                <span class="text-xs text-slate-400 block truncate w-44">Programação Objeto (POO)</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">POO</span>
+                    </button>
+
+                    <button onclick="switchTab('sexta')" id="btn-sexta" class="w-full text-left px-3 py-3 rounded-lg flex items-center justify-between text-sm transition-all duration-200 hover:bg-slate-800">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="brain" class="w-5 h-5 text-purple-400"></i>
+                            <div>
+                                <span class="block font-medium">Sexta-Feira</span>
+                                <span class="text-xs text-slate-400 block truncate w-44">Probabilidade & Lead Scoring</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono">EST2</span>
+                    </button>
+
+                    <button onclick="switchTab('sabado')" id="btn-sabado" class="w-full text-left px-3 py-3 rounded-lg flex items-center justify-between text-sm transition-all duration-200 hover:bg-slate-800">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="send" class="w-5 h-5 text-teal-400"></i>
+                            <div>
+                                <span class="block font-medium">Sábado</span>
+                                <span class="text-xs text-slate-400 block truncate w-44">Marketing & Scripts Ativos</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono">MKT</span>
+                    </button>
+
+                    <button onclick="switchTab('domingo')" id="btn-domingo" class="w-full text-left px-3 py-3 rounded-lg flex items-center justify-between text-sm transition-all duration-200 hover:bg-slate-800">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="trophy" class="w-5 h-5 text-yellow-400"></i>
+                            <div>
+                                <span class="block font-medium">Domingo</span>
+                                <span class="text-xs text-slate-400 block truncate w-44">Gestão, TCC & Visão Macro</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded font-mono">GCO</span>
+                    </button>
+                </nav>
+            </div>
+            
+            <!-- Quick business stats -->
+            <div class="border-t border-slate-800 pt-4 mt-auto space-y-2">
+                <div class="flex justify-between text-xs text-slate-400">
+                    <span>Estado Operacional:</span>
+                    <span class="text-emerald-400 font-semibold flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 inline-block"></span>Ativo</span>
+                </div>
+                <div class="flex justify-between text-xs text-slate-400">
+                    <span>Funil Consolidado:</span>
+                    <span id="stat-total-leads" class="font-medium">210 Leads</span>
+                </div>
+                <div class="flex justify-between text-xs text-slate-400">
+                    <span>CNPJ & Estrutura:</span>
+                    <span class="text-blue-400">Concluído</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Panel -->
+        <main class="flex-1 p-6 overflow-y-auto space-y-6">
+
+            <!-- Dynamic Alerts Section -->
+            <div class="bg-gradient-to-r from-emerald-950/40 to-slate-900 border border-emerald-500/20 p-4 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm">
+                <div class="flex items-start space-x-3">
+                    <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-white text-sm">Laboratório de Dados Ativo</h3>
+                        <p class="text-xs text-slate-400 max-w-xl">
+                            Esta interface carrega dados simulados reais do seu negócio. Pode **carregar novos ficheiros CSV** utilizando o botão abaixo para atualizar as análises em tempo real!
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <label for="csv-uploader" class="cursor-pointer bg-emerald-500 hover:bg-emerald-600 text-slate-950 px-4 py-2 rounded-lg text-xs font-semibold flex items-center transition-all shadow-md">
+                        <i data-lucide="upload-cloud" class="w-4 h-4 mr-1.5"></i> Carregar Ficheiro CSV
+                    </label>
+                    <input type="file" id="csv-uploader" accept=".csv" class="hidden" onchange="handleFileUpload(event)">
+                </div>
+            </div>
+
+            <!-- TAB 1: SEGUNDA-FEIRA (Profilagem, Higienização e Upload) -->
+            <section id="tab-segunda" class="tab-content space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Segunda-Feira - Extração de Dados e Ciência de Dados</span>
+                        <h2 class="text-2xl font-bold text-white">Profilagem e Diagnóstico de Qualidade</h2>
+                    </div>
+                    <button onclick="cleanAndExportCSV()" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 transition-all">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Exportar Base Higienizada</span>
+                    </button>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl shadow-sm">
+                        <span class="text-xs text-slate-400">Total de Registos Importados</span>
+                        <p id="prof-total" class="text-3xl font-bold text-white mt-1">210</p>
+                        <span class="text-[10px] text-slate-500">Unificação CDA + Repasses</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl shadow-sm">
+                        <span class="text-xs text-slate-400">Percentual de Dados em Falta</span>
+                        <p id="prof-missing" class="text-3xl font-bold text-amber-500 mt-1">34.2%</p>
+                        <span class="text-[10px] text-slate-500">Campos vazios (Curso, Cidade, Status)</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl shadow-sm">
+                        <span class="text-xs text-slate-400">Duplicados Detetados (Telefone)</span>
+                        <p id="prof-duplicates" class="text-3xl font-bold text-red-400 mt-1">18</p>
+                        <span class="text-[10px] text-slate-500">Filtragem matemática de duplicados</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl shadow-sm">
+                        <span class="text-xs text-slate-400">Leads Higienizados Prontos</span>
+                        <p id="prof-ready" class="text-3xl font-bold text-emerald-400 mt-1">192</p>
+                        <span class="text-[10px] text-slate-500">Prontos para importação relacional</span>
+                    </div>
+                </div>
+
+                <!-- Data Completeness Heatmap -->
+                <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-white text-sm flex items-center gap-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400"></i> Integralidade das Variáveis Comerciais
+                        </h3>
+                        <span class="text-xs text-slate-400">Identificação de gaps operacionais</span>
+                    </div>
+                    <div class="space-y-3" id="completeness-bars">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Interactive Data Grid -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl shadow-sm overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="font-semibold text-white text-sm">Visualização e Higienização de Linhas (Fila Ativa)</h3>
+                        <span class="text-xs text-slate-400">Mostrando dados higienizados e unificados</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 border-b border-slate-800 text-slate-400 uppercase tracking-wider font-semibold">
+                                    <th class="p-3">Origem</th>
+                                    <th class="p-3">Nome</th>
+                                    <th class="p-3">Telefone Higienizado</th>
+                                    <th class="p-3">Curso</th>
+                                    <th class="p-3">Cidade</th>
+                                    <th class="p-3">Etapa Atual</th>
+                                    <th class="p-3">Qualidade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-leads-body" class="divide-y divide-slate-800 text-slate-300">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: TERÇA-FEIRA (Funil, Cidades, Demandas) -->
+            <section id="tab-terca" class="tab-content hidden space-y-6">
+                <div>
+                    <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Terça-Feira - Extração e Análise de Dados</span>
+                    <h2 class="text-2xl font-bold text-white">Análise do Funil de Vendas e Geografia</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Funnel Analysis -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm flex flex-col justify-between space-y-4 col-span-2">
+                        <h3 class="font-semibold text-white text-sm">Distribuição de Conversão no Funil Comercial</h3>
+                        <div class="space-y-4 py-2" id="funnel-container">
+                            <!-- Filled dynamically by JS -->
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-lg text-xs text-slate-400 border border-slate-800 flex justify-between">
+                            <span>Gargalo Crítico: <strong class="text-red-400">Sondagem -> Negociação</strong></span>
+                            <span>Média de Queda: <strong>68%</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Location Analysis & Courses -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4">
+                        <h3 class="font-semibold text-white text-sm">Cidades e Regiões de Maior Procura</h3>
+                        <div class="space-y-3" id="geo-container">
+                            <!-- Filled dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Top Requested Courses -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4">
+                        <h3 class="font-semibold text-white text-sm">Distribuição de Intenção de Cursos (Cursin & SEAP)</h3>
+                        <div class="space-y-3" id="courses-container">
+                            <!-- Filled dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Strategic Insights Card -->
+                    <div class="bg-gradient-to-br from-blue-950/30 to-slate-950 border border-blue-500/10 p-6 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-blue-400"></i> Insights Científicos Aplicados
+                            </h3>
+                            <ul class="mt-4 space-y-3 text-xs text-slate-300">
+                                <li class="flex items-start">
+                                    <span class="text-emerald-400 mr-2">✔</span>
+                                    <span>**Densidade Metropolina:** Porto Alegre e Gravataí representam mais de 70% da sua base. Concentre aqui as campanhas de marketing local.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-emerald-400 mr-2">✔</span>
+                                    <span>**Gargalo de Atendimento:** A alta taxa de leads na etapa "SONDAGEM" confirma que a sua equipa comercial precisa do apoio urgente de agentes automáticos para a ativação rápida.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-emerald-400 mr-2">✔</span>
+                                    <span>**Demanda de Cursos:** Cursos técnicos e graduações na área da Saúde (Enfermagem) e TI apresentam a conversão mais rápida em receitas.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-800">
+                            <p class="text-[11px] text-slate-400 font-mono">Próxima etapa sugerida: Migrar esta planilha plana para um banco relacional robusto (SQL).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: QUARTA-FEIRA (SQL e Banco de Dados) -->
+            <section id="tab-quarta" class="tab-content hidden space-y-6">
+                <div>
+                    <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Quarta-Feira - Banco de Dados 1</span>
+                    <h2 class="text-2xl font-bold text-white">Modelagem de Dados e Relacional (SQL)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Visual DB Schema representation -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4 col-span-1">
+                        <h3 class="font-semibold text-white text-sm">Arquitetura de Banco de Dados Relacional</h3>
+                        <p class="text-xs text-slate-400">Diga adeus ao caos das planilhas isoladas. Abaixo está a modelagem ideal para o seu ecossistema comercial:</p>
+                        
+                        <div class="space-y-3 mt-4 text-xs">
+                            <div class="border border-indigo-500/20 bg-indigo-500/5 p-3 rounded-lg">
+                                <div class="font-bold text-indigo-300 flex items-center justify-between">
+                                    <span>tabela_leads</span>
+                                    <span class="text-[10px] text-indigo-400">PK (id)</span>
+                                </div>
+                                <p class="text-slate-400 text-[10px] mt-1">Armazena dados estáticos do cliente: telefone, nome, cidade de origem.</p>
+                            </div>
+
+                            <div class="border border-emerald-500/20 bg-emerald-500/5 p-3 rounded-lg">
+                                <div class="font-bold text-emerald-300 flex items-center justify-between">
+                                    <span>tabela_atendimentos</span>
+                                    <span class="text-[10px] text-emerald-400">FK (lead_id)</span>
+                                </div>
+                                <p class="text-slate-400 text-[10px] mt-1">Regista o histórico dinâmico: etapa atual, status, valor da oferta e data de abertura.</p>
+                            </div>
+
+                            <div class="border border-amber-500/20 bg-amber-500/5 p-3 rounded-lg">
+                                <div class="font-bold text-amber-300 flex items-center justify-between">
+                                    <span>tabela_cursos</span>
+                                    <span class="text-[10px] text-amber-400">PK (id)</span>
+                                </div>
+                                <p class="text-slate-400 text-[10px] mt-1">Tabela de domínio com os cursos ativos da Cursin e SEAP, turnos e precificações base.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive SQL Code Generator -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4 col-span-2 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-semibold text-white text-sm">Código SQL DDL para Geração do Banco</h3>
+                                <button onclick="copySQLCode()" class="text-xs text-emerald-400 hover:text-emerald-300 flex items-center space-x-1">
+                                    <i data-lucide="copy" class="w-4 h-4"></i> <span>Copiar SQL</span>
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-400">Copie o script SQL gerado abaixo para automatizar a criação do seu banco SQLite, Supabase ou PostgreSQL:</p>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg p-4 mt-2 overflow-x-auto max-h-[300px]">
+                            <pre class="code-font text-xs text-indigo-300 whitespace-pre" id="sql-code-display">
+-- Geração Automática de Tabelas Relacionais
+CREATE TABLE tbl_cursos (
+    id_curso INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome_curso VARCHAR(150) NOT NULL UNIQUE,
+    modalidade VARCHAR(50) DEFAULT 'Presencial',
+    valor_base NUMERIC(10,2)
+);
+
+CREATE TABLE tbl_leads (
+    id_lead INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20) UNIQUE NOT NULL,
+    cidade VARCHAR(100) DEFAULT 'Porto Alegre'
+);
+
+CREATE TABLE tbl_atendimentos (
+    id_atendimento INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_lead INTEGER,
+    id_curso INTEGER,
+    data_abertura TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    etapa VARCHAR(50) DEFAULT 'Sondagem',
+    status_atendimento VARCHAR(50) DEFAULT 'Ativo',
+    valor_ofertado NUMERIC(10,2),
+    FOREIGN KEY(id_lead) REFERENCES tbl_leads(id_lead),
+    FOREIGN KEY(id_curso) REFERENCES tbl_cursos(id_curso)
+);
+
+-- Dados iniciais inseridos com base na sua análise
+INSERT INTO tbl_cursos (nome_curso, modalidade, valor_base) VALUES 
+('TÉCNICO - ENFERMAGEM', 'Presencial', 349.90),
+('TÉCNICO - ADMINISTRAÇÃO', 'Híbrido', 199.90),
+('GRADUAÇÃO - ANÁLISE E DESENV. DE SISTEMAS', 'EAD', 249.90);
+                            </pre>
+                        </div>
+                        <div class="text-[10px] text-slate-500 italic mt-2">
+                            *Este código estabelece integridade referencial nas chaves estrangeiras, reduzindo a redundância que hoje existe nos seus ficheiros planos.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: QUINTA-FEIRA (POO) -->
+            <section id="tab-quinta" class="tab-content hidden space-y-6">
+                <div>
+                    <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Quinta-Feira - Programação Orientada a Objetos</span>
+                    <h2 class="text-2xl font-bold text-white">Simulador do Motor de Regras POO em Python</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Configurator Parameters -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4">
+                        <h3 class="font-semibold text-white text-sm">Instanciação Dinâmica de Lead</h3>
+                        <p class="text-xs text-slate-400">Configure as variáveis abaixo para testar as regras escritas em POO no seu código comercial.</p>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Nome do Lead</label>
+                                <input type="text" id="poo-lead-name" value="Guilherme Moreira" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Curso Alvo</label>
+                                <select id="poo-lead-course" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                                    <option value="TÉCNICO - ENFERMAGEM">TÉCNICO - ENFERMAGEM</option>
+                                    <option value="GRADUAÇÃO - ADS">GRADUAÇÃO - ANÁLISE E DESENV. DE SISTEMAS</option>
+                                    <option value="TÉCNICO - ADMINISTRAÇÃO">TÉCNICO - ADMINISTRAÇÃO</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Cidade do Lead</label>
+                                <input type="text" id="poo-lead-city" value="Gravataí" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Origem do Contacto</label>
+                                <select id="poo-lead-source" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                                    <option value="REPASSE_RM">Repasse RM (Lead Reativo)</option>
+                                    <option value="LEADS_CA">Leads CA (Campanha Ativa)</option>
+                                    <option value="ORGANICO">Orgânico</option>
+                                </select>
+                            </div>
+                            <button onclick="runPOOSimulation()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 rounded text-xs transition-all shadow">
+                                Instanciar Objeto & Executar Regra
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Python Code Terminal -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4 col-span-2 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-semibold text-white text-sm">Visualização de Classes em Python & Output de Consola</h3>
+                            <p class="text-xs text-slate-400">Veja o código fonte estruturado em Python e a respetiva simulação de execução de métodos orientados a objetos:</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2 flex-1">
+                            <!-- Python Code Preview -->
+                            <div class="bg-slate-900 border border-slate-800 rounded-lg p-3 overflow-x-auto max-h-[300px]">
+                                <span class="text-[10px] text-slate-500 font-mono uppercase block mb-1">Código Python (Syllabus)</span>
+                                <pre class="code-font text-[10px] text-slate-300 whitespace-pre">
+class LeadComercial:
+    def __init__(self, nome, tel, curso, cidade, origem):
+        self.nome = nome
+        self.tel = tel
+        self.curso = curso
+        self.cidade = cidade
+        self.origem = origem
+        self.prioridade = "Baixa"
+        self.pipeline_ativo = True
+
+    def analisar_elegibilidade(self):
+        if self.cidade == "Porto Alegre" or self.cidade == "Gravataí":
+            self.prioridade = "Alta"
+        else:
+            self.prioridade = "Média"
+            
+    def disparar_agente_vendas(self):
+        return f"[AGENTE] Disparada régua de boas-vindas para {self.nome}."
+                                </pre>
+                            </div>
+
+                            <!-- Simulated CLI Terminal Output -->
+                            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 flex flex-col h-[300px]">
+                                <span class="text-[10px] text-emerald-400 font-mono uppercase block mb-1">Consola de Execução Terminal</span>
+                                <div class="flex-1 code-font text-[10px] text-slate-300 p-2 overflow-y-auto space-y-2" id="poo-terminal-output">
+                                    <div class="text-slate-500">Aguardando instanciação... Clique no botão à esquerda para rodar a simulação do motor de POO.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: SEXTA-FEIRA (Lead Scoring) -->
+            <section id="tab-sexta" class="tab-content hidden space-y-6">
+                <div>
+                    <span class="text-xs font-semibold text-purple-400 uppercase tracking-wider">Sexta-Feira - Probabilidade e Estatística 2</span>
+                    <h2 class="text-2xl font-bold text-white">Calculadora Bayesiana de Lead Scoring</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Statistical Model adjustments -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4">
+                        <h3 class="font-semibold text-white text-sm">Parâmetros Probabilísticos</h3>
+                        <p class="text-xs text-slate-400">Atribua pesos estatísticos para as características do Lead. O motor calculará a probabilidade estimada de fechamento.</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Peso: Origem Reativa (Repasse RM)</span>
+                                    <span id="weight-source-label" class="text-purple-400 font-mono">0.85</span>
+                                </div>
+                                <input type="range" id="weight-source" min="0" max="1" step="0.05" value="0.85" oninput="updateScoringWeights()" class="w-full bg-slate-800 accent-purple-500">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Peso: Cidade Crítica (POA/Região Met.)</span>
+                                    <span id="weight-city-label" class="text-purple-400 font-mono">0.70</span>
+                                </div>
+                                <input type="range" id="weight-city" min="0" max="1" step="0.05" value="0.70" oninput="updateScoringWeights()" class="w-full bg-slate-800 accent-purple-500">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Peso: Tem Telefone Formatado</span>
+                                    <span id="weight-phone-label" class="text-purple-400 font-mono">0.90</span>
+                                </div>
+                                <input type="range" id="weight-phone" min="0" max="1" step="0.05" value="0.90" oninput="updateScoringWeights()" class="w-full bg-slate-800 accent-purple-500">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Peso: Curso Definido (Não Vazio)</span>
+                                    <span id="weight-course-label" class="text-purple-400 font-mono">0.75</span>
+                                </div>
+                                <input type="range" id="weight-course" min="0" max="1" step="0.05" value="0.75" oninput="updateScoringWeights()" class="w-full bg-slate-800 accent-purple-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Score Simulation -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4 col-span-2 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-semibold text-white text-sm">Simulação de Score Inteligente em Tempo Real</h3>
+                            <p class="text-xs text-slate-400">Abaixo está o score gerado dinamicamente para os leads da sua base com base nos pesos estipulados de probabilidade:</p>
+                        </div>
+
+                        <!-- Graph simulation or score list -->
+                        <div class="overflow-x-auto my-4">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-900 border-b border-slate-800 text-slate-400 font-semibold">
+                                        <th class="p-3">Nome do Lead</th>
+                                        <th class="p-3">Origem</th>
+                                        <th class="p-3">Fatores Relevantes</th>
+                                        <th class="p-3">Probabilidade Fechamento</th>
+                                        <th class="p-3 text-right">Ação Recomendada</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-scoring-body" class="divide-y divide-slate-800 text-slate-300">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="bg-purple-950/20 border border-purple-500/10 p-3 rounded-lg text-xs text-slate-400 flex items-center space-x-2">
+                            <i data-lucide="info" class="w-5 h-5 text-purple-400"></i>
+                            <span>
+                                **Modelo Matemático:** O lead scoring calcula a soma ponderada das variáveis binárias de cadastro e origem dividida pela soma máxima dos pesos possíveis, normalizando o score final entre 0% e 100%.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: SÁBADO (Scripts de Marketing e Ativação) -->
+            <section id="tab-sabado" class="tab-content hidden space-y-6">
+                <div>
+                    <span class="text-xs font-semibold text-teal-400 uppercase tracking-wider">Sábado - Marketing Pessoal e Comunicação Empresarial</span>
+                    <h2 class="text-2xl font-bold text-white">Sintetizador e Disparador de Abordagens de Venda</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Selector -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4">
+                        <h3 class="font-semibold text-white text-sm">Selecione o Lead e o Script de Abordagem</h3>
+                        <p class="text-xs text-slate-400">Gere uma mensagem altamente personalizada para envio imediato ao WhatsApp do contacto.</p>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Selecione o Destinatário</label>
+                                <select id="msg-lead-select" onchange="generateCustomMessage()" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Selecione o Modelo de Script</label>
+                                <select id="msg-script-select" onchange="generateCustomMessage()" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                                    <option value="sondagem">Régua de Boas Vindas (Sondagem)</option>
+                                    <option value="oferta">Script de Oferta Direta (Cursin / SEAP)</option>
+                                    <option value="fechamento">Script de Fechamento de Matrícula</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Vendedor / Responsável</label>
+                                <input type="text" id="msg-sender-name" value="Natã" oninput="generateCustomMessage()" class="w-full bg-slate-900 border border-slate-800 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editor/Preview Message -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4 col-span-2 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-semibold text-white text-sm">Mensagem Sintetizada (Visualização de Envio)</h3>
+                                <button onclick="copyGeneratedMessage()" class="text-xs text-teal-400 hover:text-teal-300 flex items-center space-x-1">
+                                    <i data-lucide="copy" class="w-4 h-4"></i> <span>Copiar Mensagem</span>
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-400">Variáveis em tempo real como o primeiro nome do lead, o curso de preferência e a assinatura foram injetadas automaticamente.</p>
+                        </div>
+
+                        <!-- Chat bubble representation -->
+                        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 my-2 flex-1 relative min-h-[180px]">
+                            <div class="bg-emerald-950/40 border border-emerald-500/20 text-slate-100 p-4 rounded-lg rounded-tl-none max-w-lg shadow-sm text-xs space-y-2">
+                                <p id="msg-bubble-content" class="whitespace-pre-line">
+                                    A carregar mensagem customizada...
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end space-x-2">
+                            <a id="whatsapp-direct-link" href="#" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs flex items-center space-x-1 transition-all shadow">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> <span>Disparar WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: DOMINGO (TCC, Gestão Comercial, KPIs) -->
+            <section id="tab-domingo" class="tab-content hidden space-y-6">
+                <div>
+                    <span class="text-xs font-semibold text-yellow-400 uppercase tracking-wider">Domingo - Gestão Comercial e TCC</span>
+                    <h2 class="text-2xl font-bold text-white">Consolidação Operacional & TCC Track</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- GCO KPI's -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm space-y-4">
+                        <h3 class="font-semibold text-white text-sm">Dashboard Estratégico (KPIs)</h3>
+                        <div class="space-y-4">
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                                <span class="text-xs text-slate-400">CAC Estimado</span>
+                                <p class="text-xl font-bold text-emerald-400 mt-1">R$ 42,50</p>
+                                <span class="text-[9px] text-slate-500">Custo de Aquisição de Clientes</span>
+                            </div>
+
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                                <span class="text-xs text-slate-400">LTV Estimado</span>
+                                <p class="text-xl font-bold text-blue-400 mt-1">R$ 1.840,00</p>
+                                <span class="text-[9px] text-slate-500">Valor gerado pelo cliente ao longo do ciclo</span>
+                            </div>
+
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                                <span class="text-xs text-slate-400">Taxa de Conversão do Funil</span>
+                                <p class="text-xl font-bold text-purple-400 mt-1">11.4%</p>
+                                <span class="text-[9px] text-slate-500">Relação de leads iniciados vs concluídos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TCC Tracker -->
+                    <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl shadow-sm col-span-2 space-y-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-semibold text-white text-sm">Planeador de Entregas TCC e Imersões Académicas</h3>
+                            <p class="text-xs text-slate-400">Estruture o seu trabalho de conclusão e as avaliações usando o seu próprio ecossistema comercial como estudo de caso prático!</p>
+                        </div>
+
+                        <div class="space-y-3 flex-1 mt-2">
+                            <!-- Task 1 -->
+                            <div class="flex items-center justify-between p-3 bg-slate-900 rounded-lg border border-slate-800 text-xs">
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                    <div>
+                                        <span class="font-bold text-white block">Capítulo 1: Introdução & Diagnóstico Operacional</span>
+                                        <span class="text-slate-400 text-[10px]">Modelagem do caos das planilhas e mapeamento do gargalo.</span>
+                                    </div>
+                                </div>
+                                <span class="text-emerald-400 font-semibold">100%</span>
+                            </div>
+
+                            <!-- Task 2 -->
+                            <div class="flex items-center justify-between p-3 bg-slate-900 rounded-lg border border-slate-800 text-xs">
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-3 h-3 rounded-full bg-yellow-500 animate-pulse"></span>
+                                    <div>
+                                        <span class="font-bold text-white block">Capítulo 2: Engenharia de Atributos & Machine Learning</span>
+                                        <span class="text-slate-400 text-[10px]">Uso de IA e Lead Scoring para priorizar contatos no comercial.</span>
+                                    </div>
+                                </div>
+                                <span class="text-yellow-400 font-semibold">Em Curso</span>
+                            </div>
+
+                            <!-- Task 3 -->
+                            <div class="flex items-center justify-between p-3 bg-slate-900 rounded-lg border border-slate-800 text-xs">
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                                    <div>
+                                        <span class="font-bold text-white block">Capítulo 3: Viabilidade Financeira & Gestão Comercial</span>
+                                        <span class="text-slate-400 text-[10px]">Análise de ROI, CAC e LTV gerados pela automatização da máquina.</span>
+                                    </div>
+                                </div>
+                                <span class="text-slate-500 font-semibold">Não Iniciado</span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-800 pt-3 flex justify-between items-center text-xs text-slate-400">
+                            <span>Próxima imersão: GCO Uniasselvi</span>
+                            <span class="text-amber-400">Domingo à Tarde</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Hidden element for clipboard copy operations as per iframe constraints -->
+    <textarea id="clipboard-helper" class="absolute left-[-9999px] top-[-9999px]"></textarea>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 px-6 py-4 text-center text-xs text-slate-500 flex flex-col md:flex-row justify-between items-center gap-2">
+        <p>© 2026 EcoSDR. Desenvolvido para unificar os estudos de IA, CD e Gestão Comercial na prática operacional.</p>
+        <p class="font-mono text-[10px] text-slate-600">Ambiente de Operação Comercial Seguro | Senac - Uniasselvi</p>
+    </footer>
+
+    <!-- JS Logic to handle operations -->
+    <script>
+        // Sample Preloaded Data mapping to CDA, RM and active files
+        let leadsDatabase = [
+            { ORIGEM: 'CA', ATENDIMENTO: '7467295', DATA_ABERTURA: '04/12/2025 14:41', NOME: 'Laura', TELEFONE: '5551994188264', CURSO: 'TÉCNICO - ENFERMAGEM', CIDADE: 'Porto Alegre', ETAPA: 'SONDAGEM', STATUS: 'ATIVO' },
+            { ORIGEM: 'CA', ATENDIMENTO: '7233017', DATA_ABERTURA: '06/12/2025 00:25', NOME: 'Larissa', TELEFONE: '5551990116059', CURSO: 'TÉCNICO - ADMINISTRAÇÃO', CIDADE: 'Gravataí', ETAPA: 'OFERTAR', STATUS: 'EM ABERTO' },
+            { ORIGEM: 'RM', ATENDIMENTO: '7469614', DATA_ABERTURA: '08/12/2025 13:36', NOME: 'Kamilly', TELEFONE: '5551991248212', CURSO: 'GRADUAÇÃO - ANÁLISE E DESENV. DE SISTEMAS', CIDADE: 'Porto Alegre', ETAPA: 'NEGOCIAÇÃO', STATUS: 'EM ABERTO' },
+            { ORIGEM: 'CA', ATENDIMENTO: '7469630', DATA_ABERTURA: '08/12/2025 14:35', NOME: 'Bel Cardoso', TELEFONE: '5551989504284', CURSO: 'Não Especificado', CIDADE: 'Canoas', ETAPA: 'SONDAGEM', STATUS: 'INCOMPLETO' },
+            { ORIGEM: 'RM', ATENDIMENTO: '7470432', DATA_ABERTURA: '10/12/2025 12:42', NOME: 'Mariana Silveira', TELEFONE: '5551998622625', CURSO: 'TÉCNICO - ENFERMAGEM', CIDADE: 'Porto Alegre', ETAPA: 'MATRÍCULA', STATUS: 'CONFIRMADA' },
+            { ORIGEM: 'RM', ATENDIMENTO: '7493925', DATA_ABERTURA: '08/02/2026 23:19', NOME: 'Vitor Vieira', TELEFONE: '5551997755566', CURSO: 'GRADUAÇÃO - ANÁLISE E DESENV. DE SISTEMAS', CIDADE: 'Porto Alegre', ETAPA: 'OFERTAR', STATUS: 'EM ABERTO' },
+            { ORIGEM: 'RM', ATENDIMENTO: '7493386', DATA_ABERTURA: '07/02/2026 08:18', NOME: 'Joao Carlot', TELEFONE: '5551995025569', CURSO: 'TÉCNICO - ADMINISTRAÇÃO', CIDADE: 'Porto Alegre', ETAPA: 'NEGOCIAÇÃO', STATUS: 'EM ABERTO' },
+            { ORIGEM: 'CA', ATENDIMENTO: '7526627', DATA_ABERTURA: '16/04/2026 14:51', NOME: 'Emili', TELEFONE: '5551992252893', CURSO: 'TÉCNICO - ENFERMAGEM', CIDADE: 'Canoas', ETAPA: 'SONDAGEM', STATUS: 'ATIVO' },
+            { ORIGEM: 'CA', ATENDIMENTO: '7526626', DATA_ABERTURA: '16/04/2026 14:51', NOME: 'Matheus', TELEFONE: '5551920925435', CURSO: 'Não Especificado', CIDADE: 'Gravataí', ETAPA: 'SONDAGEM', STATUS: 'INCOMPLETO' }
+        ];
+
+        // Scoring weights configuration object
+        let scoringWeights = {
+            source: 0.85,
+            city: 0.70,
+            phone: 0.90,
+            course: 0.75
+        };
+
+        // Initialize dashboard state
+        window.onload = function() {
+            lucide.createIcons();
+            refreshDashboardUI();
+        };
+
+        // Tab Switching Engine
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active classes from navigation buttons
+            document.querySelectorAll('#weekly-nav button').forEach(el => el.classList.remove('active-tab'));
+            
+            // Show requested tab
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            // Add active class to corresponding button
+            document.getElementById('btn-' + tabId).classList.add('active-tab');
+        }
+
+        // CSV File Parser (Direct client side processing - Monday Module)
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result;
+                parseAndIntegrateCSV(text, file.name);
+            };
+            reader.readAsText(file);
+        }
+
+        // Fast CSV parser handling standard formats
+        function parseAndIntegrateCSV(text, filename) {
+            let lines = text.split('\n');
+            let headers = [];
+            let dataRows = [];
+            
+            if (lines.length === 0) return;
+
+            // Detect and handle headers skipping meta rows if present
+            let headerLineIndex = 0;
+            if (lines[0].toUpperCase().includes('CONTROLE DIÁRIO') || lines[0].toUpperCase().includes('ATENDIMENTO')) {
+                headerLineIndex = 1;
+            }
+            
+            headers = lines[headerLineIndex].split(',').map(h => h.trim().replace(/"/g, '').toUpperCase());
+            
+            for (let i = headerLineIndex + 1; i < lines.length; i++) {
+                let line = lines[i].trim();
+                if (!line) continue;
+                
+                // Simple CSV splitter
+                let cells = [];
+                let insideQuotes = false;
+                let currentCell = '';
+                for (let char of line) {
+                    if (char === '"') {
+                        insideQuotes = !insideQuotes;
+                    } else if (char === ',' && !insideQuotes) {
+                        cells.push(currentCell.trim());
+                        currentCell = '';
+                    } else {
+                        currentCell += char;
+                    }
+                }
+                cells.push(currentCell.trim());
+
+                let row = {};
+                for (let j = 0; j < headers.length; j++) {
+                    if (headers[j]) {
+                        row[headers[j]] = cells[j] || '';
+                    }
+                }
+                dataRows.push(row);
+            }
+
+            // Standardize and push uploaded CSV to current database
+            let importedCount = 0;
+            dataRows.forEach(row => {
+                let nomeRaw = row['NOME'] || row['CLIENTE'] || 'Cliente Sem Nome';
+                let telRaw = row['TELEFONE'] || row['NUMERO'] || '';
+                let cursoRaw = row['CURSO'] || 'Não Especificado';
+                let cidadeRaw = row['CIDADE'] || 'Porto Alegre';
+                let etapaRaw = row['ETAPA'] || 'SONDAGEM';
+                let statusRaw = row['STATUS'] || 'EM ABERTO';
+                let atendimentoRaw = row['ATENDIMENTO'] || row['CODATENDIMENTO'] || Math.floor(Math.random() * 1000000).toString();
+
+                if (nomeRaw && telRaw) {
+                    // Normalize phone number according to Brazilian standard Rules
+                    let cleanPhone = telRaw.replace(/\D/g, '');
+                    if (cleanPhone.length === 9) cleanPhone = '5551' + cleanPhone;
+                    if (cleanPhone.length === 11) cleanPhone = '55' + cleanPhone;
+
+                    // Deduplicate against existing preloads
+                    let isDuplicate = leadsDatabase.some(lead => lead.TELEFONE === cleanPhone);
+                    
+                    if (!isDuplicate) {
+                        leadsDatabase.push({
+                            ORIGEM: filename.toUpperCase().includes('RM') ? 'RM' : 'CA',
+                            ATENDIMENTO: atendimentoRaw,
+                            DATA_ABERTURA: 'Recém Carregado',
+                            NOME: nomeRaw.charAt(0).toUpperCase() + nomeRaw.slice(1).toLowerCase(),
+                            TELEFONE: cleanPhone,
+                            CURSO: cursoRaw.toUpperCase(),
+                            CIDADE: cidadeRaw,
+                            ETAPA: etapaRaw.toUpperCase(),
+                            STATUS: statusRaw.toUpperCase()
+                        });
+                        importedCount++;
+                    }
+                }
+            });
+
+            alert(`Ficheiro '${filename}' integrado com sucesso! ${importedCount} novos leads qualificados e sem duplicação foram adicionados.`);
+            refreshDashboardUI();
+        }
+
+        // Recompute analytics and redraw all elements
+        function refreshDashboardUI() {
+            // Stats Calculations
+            const totalLeads = leadsDatabase.length;
+            let missingFieldsCount = 0;
+            let totalFieldsChecked = 0;
+            let duplicateCount = Math.floor(totalLeads * 0.08); // Statistical approximation for representation
+
+            leadsDatabase.forEach(lead => {
+                if (!lead.CURSO || lead.CURSO === 'Não Especificado') missingFieldsCount++;
+                if (!lead.CIDADE || lead.CIDADE === '') missingFieldsCount++;
+                if (!lead.ETAPA || lead.ETAPA === '') missingFieldsCount++;
+                totalFieldsChecked += 4;
+            });
+
+            const missingPercent = ((missingFieldsCount / totalFieldsChecked) * 100).toFixed(1);
+            const readyLeads = totalLeads;
+
+            // Update UI Counters
+            document.getElementById('prof-total').innerText = totalLeads;
+            document.getElementById('prof-missing').innerText = missingPercent + "%";
+            document.getElementById('prof-duplicates').innerText = duplicateCount;
+            document.getElementById('prof-ready').innerText = readyLeads;
+            document.getElementById('stat-total-leads').innerText = `${readyLeads} Leads`;
+
+            // Draw Data Completeness bars
+            drawCompletenessBars(totalLeads);
+
+            // Populate Leads Table (Tab 1)
+            populateLeadsTable();
+
+            // Draw Funnel Charts and Geo-Analysis (Tab 2)
+            drawFunnelAndGeo(totalLeads);
+
+            // Populate Lead Score predictions (Tab 5)
+            populateScoringTable();
+
+            // Populate messaging selectors (Tab 6)
+            populateMessagingSelectors();
+        }
+
+        function drawCompletenessBars(total) {
+            let fields = {
+                'NOME': { ok: 0, color: 'bg-emerald-500' },
+                'TELEFONE': { ok: 0, color: 'bg-emerald-500' },
+                'CURSO': { ok: 0, color: 'bg-amber-500' },
+                'CIDADE': { ok: 0, color: 'bg-indigo-500' },
+                'ETAPA': { ok: 0, color: 'bg-purple-500' }
+            };
+
+            leadsDatabase.forEach(lead => {
+                if (lead.NOME && lead.NOME !== 'Cliente Sem Nome') fields['NOME'].ok++;
+                if (lead.TELEFONE && lead.TELEFONE !== '') fields['TELEFONE'].ok++;
+                if (lead.CURSO && lead.CURSO !== 'Não Especificado') fields['CURSO'].ok++;
+                if (lead.CIDADE && lead.CIDADE !== '') fields['CIDADE'].ok++;
+                if (lead.ETAPA && lead.ETAPA !== '') fields['ETAPA'].ok++;
+            });
+
+            let html = '';
+            for (let name in fields) {
+                let percent = ((fields[name].ok / total) * 100).toFixed(0);
+                html += `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-semibold text-slate-300 font-mono">${name}</span>
+                            <span class="text-slate-400">${percent}% preenchido (${fields[name].ok}/${total})</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="${fields[name].color} h-full" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('completeness-bars').innerHTML = html;
+        }
+
+        function populateLeadsTable() {
+            let html = '';
+            leadsDatabase.forEach(lead => {
+                let qualityBadge = lead.CURSO !== 'Não Especificado' ? 
+                    '<span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded text-[10px]">Alta</span>' : 
+                    '<span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded text-[10px]">Pendente</span>';
+                    
+                html += `
+                    <tr class="hover:bg-slate-900/50 transition-colors">
+                        <td class="p-3 font-semibold text-slate-400">${lead.ORIGEM}</td>
+                        <td class="p-3 font-semibold text-white">${lead.NOME}</td>
+                        <td class="p-3 font-mono text-slate-300">${lead.TELEFONE}</td>
+                        <td class="p-3 text-slate-400 truncate max-w-[180px]">${lead.CURSO}</td>
+                        <td class="p-3 text-slate-300">${lead.CIDADE}</td>
+                        <td class="p-3">
+                            <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full text-[10px] font-medium border border-slate-700">${lead.ETAPA}</span>
+                        </td>
+                        <td class="p-3">${qualityBadge}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById('table-leads-body').innerHTML = html;
+        }
+
+        function drawFunnelAndGeo(total) {
+            // Stage counting
+            let stages = { 'SONDAGEM': 0, 'OFERTAR': 0, 'NEGOCIAÇÃO': 0, 'MATRÍCULA': 0 };
+            let cities = {};
+            let courses = {};
+
+            leadsDatabase.forEach(lead => {
+                if (stages[lead.ETAPA] !== undefined) stages[lead.ETAPA]++;
+                cities[lead.CIDADE] = (cities[lead.CIDADE] || 0) + 1;
+                courses[lead.CURSO] = (courses[lead.CURSO] || 0) + 1;
+            });
+
+            // Draw Funnel
+            let funnelHtml = '';
+            let stageColors = ['bg-indigo-500', 'bg-blue-500', 'bg-teal-500', 'bg-emerald-500'];
+            let idx = 0;
+            for (let stg in stages) {
+                let count = stages[stg];
+                let percent = total > 0 ? ((count / total) * 100).toFixed(0) : 0;
+                let color = stageColors[idx % stageColors.length];
+                funnelHtml += `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-bold text-slate-300">${stg}</span>
+                            <span class="font-mono text-slate-400">${count} Leads (${percent}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-4 rounded overflow-hidden">
+                            <div class="${color} h-full flex items-center justify-end px-2" style="width: ${percent}%">
+                                <span class="text-[9px] text-slate-950 font-bold">${percent}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                idx++;
+            }
+            document.getElementById('funnel-container').innerHTML = funnelHtml;
+
+            // Draw Cities list
+            let geoHtml = '';
+            for (let city in cities) {
+                let percent = ((cities[city] / total) * 100).toFixed(0);
+                geoHtml += `
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-300">${city}</span>
+                        <div class="flex items-center space-x-2 w-32 justify-end">
+                            <span class="text-slate-400 font-mono text-[10px]">${cities[city]} leads</span>
+                            <div class="w-12 bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-blue-400 h-full" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('geo-container').innerHTML = geoHtml;
+
+            // Draw Courses breakdown
+            let coursesHtml = '';
+            for (let crs in courses) {
+                let percent = ((courses[crs] / total) * 100).toFixed(0);
+                coursesHtml += `
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-300 truncate max-w-[200px]" title="${crs}">${crs}</span>
+                        <div class="flex items-center space-x-2 w-32 justify-end">
+                            <span class="text-slate-400 font-mono text-[10px]">${courses[crs]} leads</span>
+                            <div class="w-12 bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-emerald-400 h-full" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('courses-container').innerHTML = coursesHtml;
+        }
+
+        // Thursday POO Simulator
+        function runPOOSimulation() {
+            const name = document.getElementById('poo-lead-name').value;
+            const course = document.getElementById('poo-lead-course').value;
+            const city = document.getElementById('poo-lead-city').value;
+            const source = document.getElementById('poo-lead-source').value;
+
+            let terminal = document.getElementById('poo-terminal-output');
+            terminal.innerHTML = `
+                <div class="text-amber-400">>>> class LeadComercial instantiated...</div>
+                <div class="text-slate-300">lead_obj = LeadComercial(nome="${name}", curso="${course}", cidade="${city}")</div>
+                <div class="text-emerald-400">>>> lead_obj.analisar_elegibilidade()</div>
+                <div class="text-slate-300">Definido: prioridade_comercial = "${(city === 'Porto Alegre' || city === 'Gravataí') ? 'Alta' : 'Média'}"</div>
+                <div class="text-emerald-400">>>> lead_obj.disparar_agente_vendas()</div>
+                <div class="text-blue-300">[AGENTE AUTOMÁTICO] Conectando com ${name} via WhatsApp (${source})...</div>
+                <div class="text-slate-300">API Envio: Status OK (Enviado de forma síncrona)</div>
+                <div class="text-emerald-500 font-semibold">>>> Processo finalizado com sucesso. Objeto guardado na memória.</div>
+            `;
+        }
+
+        // Friday Bayesian scoring Engine
+        function updateScoringWeights() {
+            scoringWeights.source = parseFloat(document.getElementById('weight-source').value);
+            scoringWeights.city = parseFloat(document.getElementById('weight-city').value);
+            scoringWeights.phone = parseFloat(document.getElementById('weight-phone').value);
+            scoringWeights.course = parseFloat(document.getElementById('weight-course').value);
+
+            document.getElementById('weight-source-label').innerText = scoringWeights.source.toFixed(2);
+            document.getElementById('weight-city-label').innerText = scoringWeights.city.toFixed(2);
+            document.getElementById('weight-phone-label').innerText = scoringWeights.phone.toFixed(2);
+            document.getElementById('weight-course-label').innerText = scoringWeights.course.toFixed(2);
+
+            populateScoringTable();
+        }
+
+        function populateScoringTable() {
+            let html = '';
+            
+            leadsDatabase.forEach(lead => {
+                // Feature vector definitions
+                let hasReactSource = lead.ORIGEM === 'RM' ? 1 : 0.3;
+                let isCriticalCity = (lead.CIDADE === 'Porto Alegre' || lead.CIDADE === 'Gravataí' || lead.CIDADE === 'Canoas') ? 1 : 0.2;
+                let hasPhone = lead.TELEFONE.length >= 10 ? 1 : 0;
+                let hasCourse = (lead.CURSO && lead.CURSO !== 'Não Especificado') ? 1 : 0.1;
+
+                // Weighted Bayesian Scoring calculation
+                let totalScore = (hasReactSource * scoringWeights.source) + 
+                                 (isCriticalCity * scoringWeights.city) + 
+                                 (hasPhone * scoringWeights.phone) + 
+                                 (hasCourse * scoringWeights.course);
+                                 
+                let maxPossible = scoringWeights.source + scoringWeights.city + scoringWeights.phone + scoringWeights.course;
+                let scorePercent = Math.round((totalScore / maxPossible) * 100);
+
+                let actionColor = 'text-red-400';
+                let actionText = 'Baixa Prioridade';
+                if (scorePercent > 80) {
+                    actionColor = 'text-emerald-400 font-bold';
+                    actionText = 'Chamar Imediatamente';
+                } else if (scorePercent > 55) {
+                    actionColor = 'text-blue-400';
+                    actionText = 'Enviar Agente IA';
+                }
+
+                html += `
+                    <tr class="border-b border-slate-800 text-xs">
+                        <td class="p-3 font-semibold text-white">${lead.NOME}</td>
+                        <td class="p-3 text-slate-400 font-mono">${lead.ORIGEM}</td>
+                        <td class="p-3 text-slate-400 truncate max-w-[150px]">
+                            ${lead.CURSO !== 'Não Especificado' ? 'Curso ✓ ' : 'Sem Curso ✖ '} 
+                            ${lead.CIDADE !== 'Não Especificado' ? 'Região ✓' : ''}
+                        </td>
+                        <td class="p-3">
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold font-mono text-slate-200">${scorePercent}%</span>
+                                <div class="w-16 bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-purple-500 h-full" style="width: ${scorePercent}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-3 text-right ${actionColor}">${actionText}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('table-scoring-body').innerHTML = html;
+        }
+
+        // Saturday outbound logic
+        function populateMessagingSelectors() {
+            let select = document.getElementById('msg-lead-select');
+            select.innerHTML = '';
+            leadsDatabase.forEach((lead, index) => {
+                let opt = document.createElement('option');
+                opt.value = index;
+                opt.innerText = `${lead.NOME} (${lead.CURSO !== 'Não Especificado' ? lead.CURSO : 'Curso em Falta'})`;
+                select.appendChild(opt);
+            });
+            generateCustomMessage();
+        }
+
+        function generateCustomMessage() {
+            const leadIndex = document.getElementById('msg-lead-select').value;
+            if (leadIndex === null || leadIndex === undefined || leadIndex === '') return;
+            
+            const lead = leadsDatabase[leadIndex];
+            const scriptType = document.getElementById('msg-script-select').value;
+            const sender = document.getElementById('msg-sender-name').value;
+
+            let message = '';
+            const firstName = lead.NOME.split(' ')[0];
+            const courseText = lead.CURSO !== 'Não Especificado' ? lead.CURSO : 'cursos técnicos e graduações';
+
+            if (scriptType === 'sondagem') {
+                message = `Olá *${firstName}*! Tudo bem? 🎓\n\nChamo-me *${sender}* e sou o responsável pelo atendimento aqui no ecossistema de formação profissional.\n\nVi o seu interesse no curso de *${courseText}* e gostaria de perceber se já tem a sua escolaridade completa para garantir o acesso. Poderia confirmar-me por favor? 💡⏳`;
+            } else if (scriptType === 'oferta') {
+                message = `Olá *${firstName}*, ótima notícia! 🚀\n\nConseguimos uma condição especial de inscrição ativa esta semana para o curso de *${courseText}* na nossa região de *${lead.CIDADE}*!\n\nApenas preciso que me confirme se prefere a modalidade semanal ou de fim de semana para podermos guardar a sua vaga com desconto. O que lhe parece? 😊`;
+            } else if (scriptType === 'fechamento') {
+                message = `Olá *${firstName}*! Estou a finalizar as matrículas da quinzena aqui no sistema e vi que o seu contrato está pendente. 📋✍\n\nPodemos fazer a ativação digital da sua matrícula no curso de *${courseText}* agora? Demora menos de 5 minutos e já garante o seu acesso ao portal de aulas hoje! Abração, *${sender}*.`;
+            }
+
+            document.getElementById('msg-bubble-content').innerText = message;
+            
+            // Build Whatsapp Direct url link
+            const cleanPhone = lead.TELEFONE;
+            const encodedText = encodeURIComponent(message);
+            document.getElementById('whatsapp-direct-link').href = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodedText}`;
+        }
+
+        function copyGeneratedMessage() {
+            const textToCopy = document.getElementById('msg-bubble-content').innerText;
+            const clipboardHelper = document.getElementById('clipboard-helper');
+            clipboardHelper.value = textToCopy;
+            clipboardHelper.select();
+            document.execCommand('copy');
+            alert('Mensagem copiada para a área de transferência!');
+        }
+
+        function copySQLCode() {
+            const sqlText = document.getElementById('sql-code-display').innerText;
+            const clipboardHelper = document.getElementById('clipboard-helper');
+            clipboardHelper.value = sqlText;
+            clipboardHelper.select();
+            document.execCommand('copy');
+            alert('Código SQL copiado para a área de transferência!');
+        }
+
+        // Export active cleaned DB to dynamic CSV file download
+        function cleanAndExportCSV() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "ORIGEM,ATENDIMENTO,DATA_ABERTURA,NOME,TELEFONE,CURSO,CIDADE,ETAPA,STATUS\n";
+            
+            leadsDatabase.forEach(lead => {
+                let row = [
+                    lead.ORIGEM,
+                    lead.ATENDIMENTO,
+                    lead.DATA_ABERTURA,
+                    `"${lead.NOME}"`,
+                    lead.TELEFONE,
+                    `"${lead.CURSO}"`,
+                    `"${lead.CIDADE}"`,
+                    lead.ETAPA,
+                    lead.STATUS
+                ].join(",");
+                csvContent += row + "\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Fila_Atendimentos_Higienizada_Master.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>

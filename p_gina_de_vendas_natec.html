@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaTEC | Produtora e Agência Criativa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Tema NaTEC: Preto Cinematográfico, Laranja/Vermelho (Ação/REC), toques de Néon */
+        :root {
+            --natec-primary: #ea580c; /* Orange 600 */
+            --natec-accent: #f97316; /* Orange 500 */
+            --natec-dark: #09090b; /* Zinc 950 */
+            --natec-card: #18181b; /* Zinc 900 */
+            --rec-red: #ef4444; /* Red 500 */
+        }
+        body {
+            background-color: var(--natec-dark);
+            color: #fafafa;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .glass-nav {
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(234, 88, 12, 0.15);
+        }
+
+        .media-card {
+            background: var(--natec-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .media-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: var(--natec-primary);
+            box-shadow: 0 20px 40px -10px rgba(234, 88, 12, 0.2);
+        }
+
+        /* Efeito de grade de fundo estilo "Estúdio" */
+        .studio-grid {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Animação do botão REC */
+        @keyframes blink-rec {
+            0% { opacity: 1; box-shadow: 0 0 10px rgba(239, 68, 68, 0.8); }
+            50% { opacity: 0.4; box-shadow: 0 0 0px rgba(239, 68, 68, 0); }
+            100% { opacity: 1; box-shadow: 0 0 10px rgba(239, 68, 68, 0.8); }
+        }
+        .animate-rec {
+            animation: blink-rec 2s infinite;
+        }
+
+        /* Marquee para logos/tags */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Timeline Mockup Line */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--natec-primary), transparent);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="bg-black border border-gray-800 p-2 rounded-lg flex items-center justify-center">
+                        <i data-lucide="aperture" class="text-orange-500 h-6 w-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-black text-2xl tracking-tighter block leading-none">NaTEC</span>
+                        <span class="text-[9px] text-gray-500 font-bold tracking-widest uppercase block mt-1">Produtora • Hub NTC</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#metodo" class="text-gray-400 hover:text-white transition text-sm font-medium">Máquina de Colagem</a>
+                    <a href="#servicos" class="text-gray-400 hover:text-white transition text-sm font-medium">Serviços</a>
+                    <a href="#portfolio" class="text-gray-400 hover:text-white transition text-sm font-medium">Formatos</a>
+                    <button onclick="openModal('Proposta Geral')" class="bg-orange-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-orange-700 transition shadow-[0_0_20px_rgba(234,88,12,0.3)] flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-white animate-rec"></div>
+                        Aperte o REC
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden studio-grid">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[rgba(9,9,11,0.8)] to-[#09090b]"></div>
+        
+        <!-- Elementos decorativos (Luzes de estúdio) -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-orange-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-red-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-800 bg-black/50 backdrop-blur-sm mb-8">
+                    <div class="w-2 h-2 rounded-full bg-red-500 animate-rec"></div>
+                    <span class="text-xs font-bold text-gray-300 tracking-widest uppercase">Atenção é o novo Ouro</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-black tracking-tighter mb-6 leading-[1.1] uppercase">
+                    Você tem o conhecimento. <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-500 to-red-500">Nós temos a audiência.</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-400 mb-10 leading-relaxed max-w-2xl mx-auto font-medium">
+                    Não venda apenas serviços. Venda <strong class="text-white">Autoridade</strong>. Transformamos a sua consultoria, palestra ou vivência em meses de conteúdo magnético através da nossa Máquina de Colagem.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="openModal('Orçamento Colagem')" class="bg-orange-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-700 transition shadow-[0_0_30px_rgba(234,88,12,0.4)] flex items-center justify-center gap-2">
+                        Criar meu Posicionamento <i data-lucide="video" class="w-5 h-5"></i>
+                    </button>
+                    <a href="#metodo" class="bg-transparent border border-gray-700 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/5 transition flex items-center justify-center gap-2">
+                        Entender o Método <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marquee de Tags -->
+        <div class="mt-24 marquee-container border-y border-gray-800 bg-black/50 py-4">
+            <div class="marquee-content flex gap-12 text-sm font-bold text-gray-600 uppercase tracking-widest">
+                <span class="flex items-center gap-2"><i data-lucide="scissors" class="w-4 h-4"></i> Cortes para TikTok</span>
+                <span class="flex items-center gap-2"><i data-lucide="clapperboard" class="w-4 h-4"></i> VSL Corporativa</span>
+                <span class="flex items-center gap-2"><i data-lucide="youtube" class="w-4 h-4"></i> Gestão de YouTube</span>
+                <span class="flex items-center gap-2"><i data-lucide="instagram" class="w-4 h-4"></i> Edição Retenção Max</span>
+                <span class="flex items-center gap-2"><i data-lucide="linkedin" class="w-4 h-4"></i> Copywriting B2B</span>
+                <span class="flex items-center gap-2"><i data-lucide="scissors" class="w-4 h-4"></i> Cortes para TikTok</span>
+                <span class="flex items-center gap-2"><i data-lucide="clapperboard" class="w-4 h-4"></i> VSL Corporativa</span>
+                <span class="flex items-center gap-2"><i data-lucide="youtube" class="w-4 h-4"></i> Gestão de YouTube</span>
+                <span class="flex items-center gap-2"><i data-lucide="instagram" class="w-4 h-4"></i> Edição Retenção Max</span>
+                <span class="flex items-center gap-2"><i data-lucide="linkedin" class="w-4 h-4"></i> Copywriting B2B</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- O Problema -->
+    <section class="py-24 bg-[#09090b]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <i data-lucide="alert-triangle" class="w-12 h-12 text-orange-500 mb-6"></i>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">Você tem 15 anos de experiência.<br><span class="text-gray-500 text-2xl">Mas um miúdo de 15 anos tem mais clientes que você.</span></h2>
+                    <p class="text-gray-400 mb-6 text-lg">
+                        Sabe porquê? Porque ele sabe jogar o jogo da atenção. O mercado não compra do "melhor", compra daquele que é <strong>visto com autoridade</strong>.
+                    </p>
+                    <p class="text-gray-400 mb-8 text-lg">
+                        Você não tem tempo para editar vídeos, escrever roteiros ou ficar a dançar no TikTok. Você precisa atender seus clientes e faturar. É aqui que o braço mediático do Hub NTC entra em ação.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="flex items-center gap-2 text-sm font-bold text-gray-300 bg-gray-900 px-4 py-2 rounded-lg border border-gray-800">
+                            <i data-lucide="x" class="text-red-500 w-4 h-4"></i> Sem dancinhas
+                        </div>
+                        <div class="flex items-center gap-2 text-sm font-bold text-gray-300 bg-gray-900 px-4 py-2 rounded-lg border border-gray-800">
+                            <i data-lucide="x" class="text-red-500 w-4 h-4"></i> Sem perda de tempo
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timeline/Workflow Visual -->
+                <div class="relative bg-[#18181b] p-8 rounded-2xl border border-gray-800">
+                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-orange-600/20 blur-2xl rounded-full"></div>
+                    <h3 class="text-xl font-bold mb-8 flex items-center gap-3"><i data-lucide="git-merge" class="text-orange-500"></i> A Máquina em Ação</h3>
+                    
+                    <div class="space-y-6 relative">
+                        <div class="absolute left-6 top-4 bottom-4 w-0.5 bg-gray-800"></div>
+                        
+                        <div class="flex gap-6 relative z-10">
+                            <div class="w-12 h-12 rounded-full bg-gray-900 border-2 border-orange-500 flex items-center justify-center flex-shrink-0 shadow-[0_0_15px_rgba(234,88,12,0.4)]">
+                                <i data-lucide="mic" class="w-5 h-5 text-orange-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">1h de Gravação Mensal</h4>
+                                <p class="text-sm text-gray-400">Gravamos a sua palestra, consultoria (NCS) ou fazemos uma entrevista guiada por nós.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6 relative z-10">
+                            <div class="w-12 h-12 rounded-full bg-gray-900 border-2 border-gray-700 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="scissors" class="w-5 h-5 text-gray-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">Fatiamento (Colagem)</h4>
+                                <p class="text-sm text-gray-400">A nossa IA e editores encontram os "Picos de Retenção" e transformam 1 hora em 15 vídeos curtos (Nuggets).</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6 relative z-10">
+                            <div class="w-12 h-12 rounded-full bg-gray-900 border-2 border-gray-700 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="type" class="w-5 h-5 text-gray-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">Pós-Produção Dinâmica</h4>
+                                <p class="text-sm text-gray-400">Legendas estilo Alex Hormozi, B-rolls, sound design e color grading cinematográfico.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6 relative z-10">
+                            <div class="w-12 h-12 rounded-full bg-orange-600 border-2 border-orange-400 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="rocket" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1">Distribuição Ominichannel</h4>
+                                <p class="text-sm text-gray-400">Publicamos no YouTube Shorts, Reels, TikTok e LinkedIn com a copy validada para conversão.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços / Catálogo NaTEC -->
+    <section id="servicos" class="py-24 bg-[#050505] border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Catálogo de Produção</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Mais do que edição de vídeo. Entregamos ativos de marketing que vendem para si 24 horas por dia.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Serviço 1 -->
+                <div class="media-card p-8 rounded-2xl group flex flex-col h-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition"><i data-lucide="scissors" class="w-32 h-32 text-orange-500"></i></div>
+                    <div class="w-14 h-14 bg-gray-900 rounded-xl flex items-center justify-center border border-gray-800 mb-6 group-hover:border-orange-500 transition">
+                        <i data-lucide="smartphone" class="w-6 h-6 text-orange-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Máquina de Colagem (Shorts)</h3>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">O nosso plano principal. Extraímos o supra-sumo do seu conhecimento e criamos dezenas de vídeos curtos otimizados para viralização e captação de leads.</p>
+                    <ul class="space-y-2 mb-8 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500"></i> Ganchos (Hooks) Retentivos</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500"></i> Legendas Dinâmicas</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500"></i> Pacotes de 15 a 30 vídeos/mês</li>
+                    </ul>
+                    <button onclick="openModal('Colagem Shorts')" class="text-orange-500 font-bold uppercase tracking-widest text-xs hover:text-orange-400 flex items-center gap-2 mt-auto">
+                        Pedir Orçamento <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Serviço 2 -->
+                <div class="media-card p-8 rounded-2xl group flex flex-col h-full relative overflow-hidden border-orange-500/30">
+                    <div class="absolute top-0 right-0 bg-orange-600 text-xs font-bold px-3 py-1 rounded-bl-lg">PREMIUM</div>
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition"><i data-lucide="monitor-play" class="w-32 h-32 text-orange-500"></i></div>
+                    <div class="w-14 h-14 bg-gray-900 rounded-xl flex items-center justify-center border border-gray-800 mb-6 group-hover:border-orange-500 transition">
+                        <i data-lucide="youtube" class="w-6 h-6 text-red-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">YouTube Mastery</h3>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">A televisão do século XXI. Criação de vídeos longos, ricos em conteúdo, para construir autoridade inquestionável no seu nicho B2B ou B2C.</p>
+                    <ul class="space-y-2 mb-8 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500"></i> Roteirização via IA Estratégica</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500"></i> Thumbnails CTR Alto (Click-through rate)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500"></i> Otimização de SEO (Tags/Descrições)</li>
+                    </ul>
+                    <button onclick="openModal('YouTube Mastery')" class="text-orange-500 font-bold uppercase tracking-widest text-xs hover:text-orange-400 flex items-center gap-2 mt-auto">
+                        Dominar o YouTube <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Serviço 3 -->
+                <div class="media-card p-8 rounded-2xl group flex flex-col h-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition"><i data-lucide="presentation" class="w-32 h-32 text-orange-500"></i></div>
+                    <div class="w-14 h-14 bg-gray-900 rounded-xl flex items-center justify-center border border-gray-800 mb-6 group-hover:border-orange-500 transition">
+                        <i data-lucide="briefcase" class="w-6 h-6 text-blue-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Corporate VSL & PPD</h3>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">Para empresas e diretores. Video Sales Letters (Vídeos de Vendas) de alta conversão para o serviço NCS e gestão de Posicionamento no LinkedIn (PPD).</p>
+                    <ul class="space-y-2 mb-8 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500"></i> Copywriting A.R.R. (Ação/Reação)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500"></i> Gravação In Loco (Empresas)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-orange-500"></i> Ghostwriting para LinkedIn</li>
+                    </ul>
+                    <button onclick="openModal('VSL e LinkedIn')" class="text-orange-500 font-bold uppercase tracking-widest text-xs hover:text-orange-400 flex items-center gap-2 mt-auto">
+                        Falar com Consultor <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Editor UI Mockup (Provas/Portfolio Visual) -->
+    <section id="portfolio" class="py-20 relative overflow-hidden bg-[#09090b]">
+        <!-- Glow effects -->
+        <div class="absolute left-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                
+                <div class="lg:w-5/12 z-10">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6">A Ciência da Retenção Visual</h2>
+                    <p class="text-gray-400 mb-6 text-lg">
+                        Não usamos templates genéricos. O ecossistema NaTEC analisa milissegundo a milissegundo as métricas de abandono do vídeo para aplicar os cortes exatos.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 bg-gray-900/50 p-3 rounded-lg border border-gray-800">
+                            <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center border border-gray-700">
+                                <span class="font-bold text-orange-500 text-xs">03s</span>
+                            </div>
+                            <p class="text-sm text-gray-300"><strong>Regra dos 3 segundos:</strong> Ganchos visuais e auditivos para travar o scroll.</p>
+                        </li>
+                        <li class="flex items-center gap-3 bg-gray-900/50 p-3 rounded-lg border border-gray-800">
+                            <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center border border-gray-700">
+                                <i data-lucide="type" class="w-4 h-4 text-orange-500"></i>
+                            </div>
+                            <p class="text-sm text-gray-300"><strong>Tipografia de Impacto:</strong> Palavras destacadas em cores quentes para reter atenção silenciosa.</p>
+                        </li>
+                        <li class="flex items-center gap-3 bg-gray-900/50 p-3 rounded-lg border border-gray-800">
+                            <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center border border-gray-700">
+                                <i data-lucide="music-4" class="w-4 h-4 text-orange-500"></i>
+                            </div>
+                            <p class="text-sm text-gray-300"><strong>Sound Design B2B:</strong> Efeitos sonoros sutis que induzem a tomada de decisão, sem parecerem infantis.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mockup de Interface de Edição Estilo Premiere/DaVinci -->
+                <div class="lg:w-7/12 w-full z-10">
+                    <div class="bg-[#18181b] rounded-xl border border-gray-700 overflow-hidden shadow-2xl">
+                        <!-- Top bar editor -->
+                        <div class="bg-[#0f0f11] px-4 py-2 flex items-center gap-2 border-b border-gray-800">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <span class="text-[10px] text-gray-500 font-mono ml-4">NaTEC_Projeto_Colagem_NCS.prproj</span>
+                        </div>
+                        
+                        <!-- Preview window -->
+                        <div class="aspect-video bg-black relative flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80" alt="Consultoria" class="opacity-50 w-full h-full object-cover">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <!-- Legenda Mockup -->
+                                <div class="bg-black/80 px-4 py-2 rounded shadow-lg transform -rotate-2">
+                                    <span class="text-white font-black text-2xl uppercase tracking-tight">O SEU COMERCIAL ESTÁ <span class="text-yellow-400">LATENTE</span></span>
+                                </div>
+                            </div>
+                            <!-- Player controls fake -->
+                            <div class="absolute bottom-4 flex items-center justify-center gap-4 w-full px-8">
+                                <i data-lucide="skip-back" class="w-4 h-4 text-gray-400"></i>
+                                <i data-lucide="play" class="w-6 h-6 text-orange-500 fill-orange-500"></i>
+                                <i data-lucide="skip-forward" class="w-4 h-4 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Timeline tracks -->
+                        <div class="bg-[#121214] p-4 space-y-2 h-40 overflow-hidden relative">
+                            <!-- Playhead line -->
+                            <div class="absolute left-1/3 top-0 bottom-0 w-0.5 bg-red-500 z-20">
+                                <div class="w-3 h-3 bg-red-500 absolute -top-1 -left-[5px] rotate-45"></div>
+                            </div>
+                            
+                            <!-- Track 1: Video -->
+                            <div class="flex gap-1 items-center">
+                                <div class="w-12 text-[10px] text-gray-500 font-mono">V1</div>
+                                <div class="h-8 bg-blue-900/50 rounded flex-grow flex gap-1 p-1">
+                                    <div class="bg-blue-600 w-1/3 rounded border border-blue-400/30 text-[8px] p-1 text-white truncate">Take 1_Hook</div>
+                                    <div class="bg-blue-600 w-2/3 rounded border border-blue-400/30 text-[8px] p-1 text-white truncate">Take 2_Conteudo</div>
+                                </div>
+                            </div>
+                            <!-- Track 2: Legendas -->
+                            <div class="flex gap-1 items-center">
+                                <div class="w-12 text-[10px] text-gray-500 font-mono">V2</div>
+                                <div class="h-6 bg-pink-900/30 rounded flex-grow flex gap-1 p-0.5 px-1">
+                                    <div class="bg-pink-600/80 w-1/4 rounded border border-pink-400/30"></div>
+                                    <div class="bg-pink-600/80 w-1/6 rounded border border-pink-400/30"></div>
+                                    <div class="bg-pink-600/80 w-1/2 rounded border border-pink-400/30"></div>
+                                </div>
+                            </div>
+                            <!-- Track 3: Audio -->
+                            <div class="flex gap-1 items-center">
+                                <div class="w-12 text-[10px] text-gray-500 font-mono">A1</div>
+                                <div class="h-8 bg-teal-900/30 rounded flex-grow p-1">
+                                    <div class="w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjIwIj48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyMCIgeT0iNCIgZmlsbD0icmdiYSg0NSwgMjEyLCAxOTEsIDAuNCkiLz48cmVjdCB4PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxMiIgeT0iOCIgZmlsbD0icmdiYSg0NSwgMjEyLCAxOTEsIDAuNCkiLz48L3N2Zz4=')]"></div>
+                                </div>
+                            </div>
+                            <!-- Track 4: SFX -->
+                            <div class="flex gap-1 items-center">
+                                <div class="w-12 text-[10px] text-gray-500 font-mono">A2</div>
+                                <div class="h-6 bg-yellow-900/30 rounded flex-grow p-1 relative">
+                                    <div class="absolute left-[33%] w-4 h-full bg-yellow-600/50 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer NaTEC -->
+    <footer class="bg-black border-t border-gray-800 py-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="aperture" class="text-orange-600 h-8 w-8"></i>
+                    <div>
+                        <span class="font-black text-2xl tracking-tighter block leading-none">NaTEC</span>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-10 bg-gray-800"></div>
+                <p class="text-gray-500 text-sm text-center md:text-left">
+                    Produtora Executiva e Criativa do <strong>Hub NTC</strong>.<br>
+                    Convertendo Conhecimento em Audiência e Capital.
+                </p>
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:bg-gray-800 transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:bg-gray-800 transition"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:bg-gray-800 transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5551992422337?text=Olá,%20acessei%20o%20site%20da%20NaTEC%20e%20gostaria%20de%20um%20orçamento%20para%20produção%20de%20conteúdo." target="_blank" class="fixed bottom-6 right-6 bg-orange-600 text-white p-4 rounded-full shadow-[0_0_20px_rgba(234,88,12,0.4)] hover:bg-orange-500 transition transform hover:scale-110 z-50 flex items-center justify-center">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- Modal de Captura Criativa -->
+    <div id="lead-modal" class="fixed inset-0 bg-black/95 backdrop-blur-xl z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-[#09090b] border border-gray-800 rounded-2xl w-full max-w-lg p-1 relative transform scale-95 transition-transform duration-300 shadow-[0_0_50px_rgba(234,88,12,0.15)] overflow-hidden" id="modal-content">
+            <!-- Borda animada mockada via css -->
+            <div class="absolute inset-0 bg-gradient-to-r from-orange-600 via-red-600 to-orange-600 opacity-20"></div>
+            
+            <div class="relative bg-[#18181b] p-8 rounded-xl h-full w-full">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                
+                <div class="text-center mb-8">
+                    <div class="w-12 h-12 bg-orange-900/30 border border-orange-500/50 rounded-xl flex items-center justify-center mx-auto mb-4 relative">
+                        <div class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-rec"></div>
+                        <i data-lucide="video" class="w-6 h-6 text-orange-500"></i>
+                    </div>
+                    <h3 id="modal-title" class="text-3xl font-black text-white mb-2 tracking-tighter uppercase">Iniciar Produção</h3>
+                    <p id="modal-desc" class="text-gray-400 text-sm">Fale-nos um pouco sobre a sua marca. O Diretor Criativo entrará em contacto para desenhar a sua estratégia (PPD).</p>
+                </div>
+
+                <form onsubmit="submitForm(event)" class="space-y-5">
+                    <input type="hidden" id="modal-origem" value="Geral">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2">
+                            <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">Nome / Marca</label>
+                            <input type="text" required class="w-full bg-[#09090b] border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition text-sm">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">WhatsApp (Com DDD)</label>
+                            <input type="tel" required placeholder="(51) 99999-9999" class="w-full bg-[#09090b] border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition text-sm">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">Qual é o seu objetivo principal?</label>
+                            <select class="w-full bg-[#09090b] border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition text-sm appearance-none">
+                                <option>Tornar-me Autoridade (PPD)</option>
+                                <option>Vender Consultoria / Serviços</option>
+                                <option>Gerar Leads B2B (Empresas)</option>
+                                <option>Edição de Vídeo Pontual</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-orange-600 text-white font-bold py-4 rounded-lg hover:bg-orange-700 transition flex justify-center items-center gap-2 uppercase tracking-wide">
+                            Solicitar Estratégia <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        const modal = document.getElementById('lead-modal');
+        const modalContent = document.getElementById('modal-content');
+        
+        function openModal(interesse = 'Geral') {
+            const title = document.getElementById('modal-title');
+            const origem = document.getElementById('modal-origem');
+            
+            origem.value = interesse;
+            
+            if(interesse === 'YouTube Mastery') {
+                title.innerText = "PROJETO YOUTUBE";
+            } else if (interesse === 'VSL e LinkedIn') {
+                title.innerText = "PROJETO CORPORATIVO";
+            } else if (interesse === 'Colagem Shorts') {
+                title.innerText = "MÁQUINA DE COLAGEM";
+            } else {
+                title.innerText = "INICIAR PRODUÇÃO";
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> RENDERIZANDO DADOS...';
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                alert("Briefing Recebido! O diretor da NaTEC entrará em contacto consigo pelo WhatsApp em breve.");
+                closeModal();
+                btn.innerHTML = originalText;
+                e.target.reset();
+            }, 2000);
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
